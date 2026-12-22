@@ -1,0 +1,98 @@
+{
+  "chapter": "Forward Kinematics",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Objectives — Forward Kinematics",
+        "text": [
+          "Know what forward kinematics computes and what it takes as input.",
+          "Recognise that it is a product of matrices — and which factor belongs to which joint.",
+          "Read a 4×4 transformation matrix: where the position sits and where the axes do.",
+          "Know which frame T0_i refers to — and why that frame is not the world."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "What it computes",
+        "text": [
+          "The input is the joint angles: q = (q₁ … q₆). Nothing else.",
+          "The output is the pose of the tool point — position and orientation.",
+          "This is the easy direction. It always has exactly one answer: one configuration, one pose.",
+          "The inverse is the hard one — one pose can have up to eight configurations, and some of them the robot is not allowed to drive. That is the subject of the Configurations module."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "It is a product",
+        "text": [
+          "Every joint contributes one transformation: where its successor sits and how it is rotated.",
+          "Applied one after another means multiplied: T0_3 = T0_1 · T1_2 · T2_3.",
+          "The order is not free. Matrices do not commute — A·B is not B·A — and here that is entirely concrete: rotating then translating ends up somewhere else than translating then rotating.",
+          "That is why the panel in the scene always shows the whole product and not just the result."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Reading a 4×4 matrix",
+        "text": [
+          "The fourth column is the position. Three numbers, in metres.",
+          "The first three columns are the frame's X, Y and Z axes — each a unit vector.",
+          "The last row is always (0 0 0 1). It carries no information and is only there so that matrices can be multiplied.",
+          "The most common mistake: swapping rows and columns. The result looks plausible and is the transposed rotation — the rotation the other way round."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Where almost everyone stumbles",
+        "text": [
+          "T0_i is the pose of joint i **relative to the robot's foot** — not in the world.",
+          "That sounds like a technicality and is not one: push the robot two metres to the left and every world coordinate changes, while not a single number in T0_i does. Nothing about the kinematics has changed.",
+          "The frames in the scene are still drawn in the world — where the arm actually is. The panel next to them shows the numbers in the foot frame.",
+          "Two reference frames in one picture. Anyone who does not know that looks for a mistake in the arithmetic, and there is none."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "One more confusion: the counting",
+        "text": [
+          "T0_0 is the foot frame itself. Its matrix is the identity.",
+          "T0_1 is the frame after the first joint. In the program, though, it sits at index 0 of the array.",
+          "This off-by-one is the most common source of error when programming kinematics — you read the neighbouring frame and never notice, because both look plausible.",
+          "The module therefore has exactly one method that turns the textbook index into the array position. If the shift happens in one place, it cannot happen differently in five places."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "SceneAction",
+      "data": {
+        "action": "frame_exploration",
+        "autoAdvance": false,
+        "title": "Try it — step through the frames",
+        "text": [
+          "Step through the highlighted frame and watch the panel's header grow longer: every joint adds a factor.",
+          "Then move one joint and watch which frames follow. Those before the joint stand still, those after it all move — that is the chain.",
+          "Watch the fourth column of the matrix while you rotate. Those three numbers are the position, and they change even when you only rotate — because the joint carries the rest of the arm around with it.",
+          "The exercise counts as done once you have highlighted at least three different frames and then gone back to \"all\"."
+        ]
+      }
+    }
+  ]
+}

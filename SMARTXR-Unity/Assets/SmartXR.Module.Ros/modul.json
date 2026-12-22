@@ -1,0 +1,83 @@
+{
+  "name": "Ros",
+  "beschreibung": "Die Bruecke zu einem ROS-2-Stapel ueber den ROS-TCP-Connector: Wegpunkte senden, Planung und Ausfuehrung ausloesen, die geplante Trajektorie empfangen, eine Gelenkstellung als Ziel schicken. Arbeitet ueber Gelenknamen und Transforms, nicht ueber ein bestimmtes Modell.",
+  "fassung": "0.1.0",
+  "braucht": {
+    "pakete": [
+      "com.github.hka-imp.blocks",
+      "com.github.hka-imp.robotkinematics",
+      "com.github.hka-imp.xrcontrols",
+      "com.unity.robotics.ros-tcp-connector"
+    ],
+    "assemblies": [
+      "SmartXR.Blocks",
+      "SmartXR.Kinematics",
+      "SmartXR.Kinematics.Drives",
+      "SmartXR.Input",
+      "Unity.Robotics.ROSTCPConnector",
+      "Unity.Robotics.ROSTCPConnector.Messages",
+      "Unity.Robotics.ROSTCPConnector.MessageGeneration"
+    ],
+    "optional": [
+      {
+        "paket": "com.github.hka-imp.showcase",
+        "assembly": "SmartXR.Ros.Showcase",
+        "stellt": [
+          "SmartXR.Showcase",
+          "SmartXR.Kinematics.Visuals"
+        ],
+        "wofuer": "Der Stand 'ROS interface' der Schau (RosStation): SO-101 folgt /joint_states, drei nummerierte Schritte Wegpunkte, Planen, Ausfuehren, Besitz des Arms ueber RosArmService. Bis zum 02.12. in ShowcaseIntegration (Assembly-CSharp).",
+        "ohne": "Die Komponenten des Moduls laufen unveraendert in eigenen Szenen; die Schau hat keinen ROS-Stand. Die Assembly verschwindet ueber defineConstraints SMARTXR_SHOWCASE.",
+        "anmerkung": "Gerufen wird der Stand aus ShowcaseIntegration, damit er seinen Platz im Ring behaelt."
+      }
+    ]
+  },
+  "vertraeglichkeit": {
+    "stufe": 1,
+    "stufe_bedeutet": "darstellend: Unity, keine XR-Assembly",
+    "stufe_anmerkung": "RobotJointGoalSender liest eine benannte Aktion (Roboter/ZielSenden), aber ueber InputContext.Pressed aus xrcontrols; das Modul selbst verweist weder auf das Input System noch auf XRI.",
+    "unity": {
+      "entwickelt": "6000.3.11f1",
+      "mindestens": "2023.1",
+      "hoechstens": null,
+      "begruendung": "FindAnyObjectByType (ab 2023.1) in RobotJointGoalSender."
+    },
+    "pipeline": {
+      "akzeptiert": [
+        "urp",
+        "hdrp",
+        "builtin"
+      ],
+      "strategie": "keine",
+      "strategie_bedeutet": "Zeichnet nichts.",
+      "materialien": []
+    },
+    "farbraum": "beliebig",
+    "koordinaten": {
+      "einheit": "m",
+      "hoch": "y",
+      "anmerkung": "Posen gehen in den Rahmen des Roboters und werden mit To<FLU>() des Connectors nach ROS umgerechnet (UnityWaypointSender)."
+    },
+    "xr": {
+      "braucht": false,
+      "begruendung": "Ausgeloest wird per Code, Kontextmenue oder ueber die Aktion Roboter/ZielSenden; die liefert xrcontrols."
+    },
+    "eingaben": [
+      {
+        "map": "Roboter",
+        "aktion": "ZielSenden",
+        "wofuer": "Aktuelle Gelenkstellung als Ziel an /unity_joint_goal schicken"
+      }
+    ],
+    "inhalt": {}
+  },
+  "prefab": null,
+  "prefab_anmerkung": "Kein Prefab: Der Stand ROS der Schau sendet und empfaengt ueber RosArmService (legt sich am Objekt der Verbindung selbst an), und RobotJointGoalSender legt sich ueber RuntimeInitializeOnLoadMethod selbst an.",
+  "tcs": [],
+  "einbau": [
+    "Pakete aus braucht.pakete im Projektmanifest eintragen (ros-tcp-connector per Git-URL).",
+    "Diesen Ordner nach Assets/ kopieren.",
+    "UnityWaypointSender, UnityPlanningTrigger, UnityExecuteTrigger und UnityTrajectoryReceiver an ein Objekt haengen; Themen stehen als Felder an den Komponenten.",
+    "ROS-Seite: der Stapel in SMART-XR-Docker/v4, Anleitung docs/Docker.md."
+  ]
+}

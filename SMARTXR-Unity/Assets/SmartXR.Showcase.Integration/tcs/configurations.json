@@ -1,0 +1,66 @@
+{
+  "chapter": "Configurations",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Objectives: Configurations",
+        "text": [
+          "Know the eight configurations of a six-axis arm and how they are named.",
+          "Understand why a computed posture is not always a drivable one.",
+          "Know how joint limits cut postures away, and why that depends on where the tool is.",
+          "Read the count the station shows and know what it says about the robot."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Same pose, different posture",
+        "text": [
+          "A six-axis arm reaches one tool pose in up to eight postures: shoulder front or back, elbow up or down, wrist normal or flipped. Two times two times two.",
+          "They are all exact. The tool is at the same place with the same orientation in every one of them; only the arm behind it differs.",
+          "The closed-form OPW solution gives all eight at once. Which one a robot uses is a choice, made by the program or by the controller."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Joint limits are not in the geometry",
+        "text": [
+          "The closed form knows the lengths of the arm but not its joint limits. A posture can be computed cleanly and still be impossible on the real machine.",
+          "Axis 2 of the KR 10 stops at +45 degrees, axis 3 at 156. A posture that asks for more is geometric only: shown in the count below, but not driven.",
+          "That is why the station separates drivable from geometric only. The second number is the robot's data sheet speaking."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Why the circle moved",
+        "text": [
+          "Over the column, shoulder back means axis 1 turned by 180 degrees, and axis 1 ends at 170. So over the column never more than two of eight were drivable.",
+          "Beside the column both shoulder postures fit inside the limits. The station searched for a circle where the count is as high as it can get, and tells you on the board what it found.",
+          "The count still depends on the point: the same circle has places with more and with fewer drivable postures. Watch it change as the target goes round."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "What to do with it",
+        "text": [
+          "A planner picks a configuration and keeps it. Changing configuration mid-path means passing through a singularity or a large swing of the arm.",
+          "The layout of a cell decides which postures are available at all: where the robot stands relative to the work, which limits are hit, where the cables run.",
+          "When a program says a point is unreachable, it often means unreachable in this configuration. Another posture, or another place for the robot, may solve it."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "chapter": "The Pose as a Matrix",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Objectives: The Pose as a Matrix",
+        "text": [
+          "Read a 4x4 homogeneous transformation matrix.",
+          "Know where the rotation sits, where the translation sits, and what the last row is for.",
+          "Know why a pose depends on the frame it is expressed in.",
+          "Understand why poses are written as matrices: so that they can be multiplied."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Four by four",
+        "text": [
+          "The top-left 3x3 block is the rotation. Its three columns are the axes of the tool frame, written in the base frame: first column x, second y, third z.",
+          "The right column is the translation: where the tool point is, in metres, in the base frame.",
+          "The bottom row is 0 0 0 1. It takes no part in the computation; it makes the matrix square so that two poses can be multiplied."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Columns are unit vectors",
+        "text": [
+          "Each rotation column has length 1, and the three are perpendicular to each other. Nine numbers, but only three degrees of freedom: the rest is bound by these conditions.",
+          "The determinant is +1. A matrix with -1 would be a mirror, and no robot can mirror its tool.",
+          "Watch the board: when the tool turns, the nine numbers move, and their column lengths stay 1."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "The frame matters",
+        "text": [
+          "The same tool at the same place has a different matrix when expressed in another frame. The board says Tool in base frame; in the world frame the numbers would be others.",
+          "The station's third frame, Base rotation at tool, sits at the tool point but keeps the base orientation. From the base frame to it is the translation column alone; from it to the tool frame is the rotation alone.",
+          "Switch the robot off and the three frames stand free. Then the matrix is a picture of two frames and nothing else."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Chaining",
+        "text": [
+          "Forward kinematics is a product: T from base to tool equals T1 times T2 times ... times T6 times the tool offset. Each factor is one joint's pose relative to the previous one.",
+          "Multiplication order matters. A factor on the right acts first, in the local frame; a factor on the left acts in the frame of the result.",
+          "That is why poses are matrices. Adding poses means nothing; multiplying them means chaining frames, and that is what an arm does."
+        ]
+      }
+    }
+  ]
+}

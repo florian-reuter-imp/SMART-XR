@@ -1,0 +1,78 @@
+{
+  "chapter": "Behind the Scenes – Robot Library",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals – Behind the Scenes (Library)",
+        "text": [
+          "Understand how robots are imported into Unity.",
+          "See how URDF, IK, and Docker-based services support the library.",
+          "Get an outlook on how Behaviour Trees could drive guided tours."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "URDF as Robot Description",
+        "text": [
+          "URDF (Unified Robot Description Format) describes links, joints, and visuals.",
+          "URDF files can be imported into Unity to create kinematic robot models.",
+          "In SMART-XR, the URDF importer is the bridge from robot definition to XR representation."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "IK Solvers in the Library",
+        "text": [
+          "IK solvers compute joint angles for desired end-effector poses.",
+          "They can run locally in Unity or remotely via MoveIt in a Docker container.",
+          "For the library, IK is mainly used to pose robots for demonstration and exploration."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Docker and Backend Services",
+        "text": [
+          "Docker can host services like MoveIt, ROS 2 bridges, or analysis tools.",
+          "The library scene can query these services for kinematic or workspace information.",
+          "This keeps heavy computation off the XR client while staying reproducible."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Outlook - Behaviour Trees for Presentation",
+        "text": [
+          "Planned, not built yet: Behaviour Trees as a way to script presentations.",
+          "They would drive idle motions, pointing and highlighting, and sequence camera moves, robot poses and hints.",
+          "The intention is to use an established tool (BehaviorTree.CPP with Groot2) rather than a home-grown one, so the same trees also work with the ROS stack."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Summary – Behind the Scenes (Library)",
+        "text": [
+          "URDF imports robot models into Unity.",
+          "IK solvers and MoveIt support posing and analysis.",
+          "Docker hosts backend services for reproducible computation.",
+          "Behaviour Trees are planned as the next building block for guided presentations."
+        ]
+      }
+    }
+  ]
+}

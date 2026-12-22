@@ -1,0 +1,21 @@
+{
+  "chapter": "Welcome",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "1. Scene - Robot Catalog",
+        "text": [
+          "Welcome to the SMART-XR robot catalog scene.",
+          "In this scene, you can explore a large library of URDF-based robots and spawn different robot models into the environment.",
+          "This allows you to compare different robot types, observe their structure, and develop a first understanding of their kinematics and motion capabilities.",
+          "You can also see example models that were created with the OC1 asset DREAMER on your left. The corresponding image of the object is displayed next to each object.",
+          "On the right side there is a functional CNC machine. In this scene you can inspect it. More interaction is in the following programming scene.",
+          "The goal of this scene is to provide an overview of different robotic systems and related digital assets before moving on to more interactive tasks in the following scenes.",
+          "These texts are available in English and German. Press F11, or the menu button on the left controller, to switch."
+        ]
+      }
+    }
+  ]
+}

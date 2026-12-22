@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>so101_bringup</name>
+  <version>0.0.1</version>
+  <description>Bringup launch files for SO-101 robot</description>
+
+  <maintainer email="florian.reuter@h-ka.de">Florian Reuter</maintainer>
+  <license>Apache-2.0</license>
+  <url type="repository">https://github.com/florian-reuter-imp/SMART-XR</url>
+
+  <exec_depend>ros2launch</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>ros_tcp_endpoint</exec_depend>
+  <exec_depend>lerobot_description</exec_depend>
+  <exec_depend>lerobot_moveit</exec_depend>
+  <exec_depend>lerobot_controller</exec_depend>
+  <exec_depend>unity_planner</exec_depend>
+  <exec_depend>so101_trajectory_executor</exec_depend>
+  <exec_depend>smartxr_bt</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>joint_trajectory_controller</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

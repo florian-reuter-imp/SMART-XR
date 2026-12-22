@@ -1,0 +1,84 @@
+{
+  "chapter": "Jacobi-Matrix und Analyse",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele – Jacobi-Matrix",
+        "text": [
+          "Verstehen, welche Rolle die Jacobi-Matrix in der Kinematik spielt.",
+          "Sehen, wie sie mit Singularitäten und Steifigkeit zusammenhängt.",
+          "Manipulierbarkeit und Konditionszahl lesen können – und wissen, welche der beiden Zahlen man überhaupt vergleichen darf."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Was ist die Jacobi-Matrix?",
+        "text": [
+          "Sie überträgt Gelenkgeschwindigkeiten auf die Geschwindigkeit des Werkzeugpunkts.",
+          "Ihre Einträge hängen von der aktuellen Gelenkstellung ab – sie ist keine Eigenschaft des Roboters, sondern seiner Pose.",
+          "Rang und Singulärwerte sagen, wie gut sich der Roboter in welche Richtung steuern lässt."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Das Geschwindigkeitsellipsoid",
+        "text": [
+          "Dreht man alle Gelenke mit gleichem Betrag, beschreibt der Werkzeugpunkt ein Ellipsoid möglicher Geschwindigkeiten.",
+          "Lange Achse = die Richtung, in die der Roboter leicht schnell wird.",
+          "Kurze Achse = dort braucht dieselbe Werkzeuggeschwindigkeit viel mehr Gelenkbewegung.",
+          "Das Produkt der Halbachsen ist die Manipulierbarkeit nach Yoshikawa. Sie wird null, wenn eine Achse zusammenfällt – also in einer Singularität.",
+          "Achtung, nicht mit dem Nachgiebigkeitsellipsoid verwechseln: Dort ist die lange Achse die weiche Richtung, hier die schnelle. Zwei verschiedene Fragen."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Vorsicht: Die Konditionszahl hängt an der Einheit",
+        "text": [
+          "Die 6×n-Matrix mischt zwei Arten von Zeilen: die oberen drei rechnen in Metern, die unteren drei in Radiant, also dimensionslos.",
+          "Folge: Rechnet man in Millimetern statt in Metern, werden die oberen drei Zeilen tausendmal größer – und die Konditionszahl ist eine andere.",
+          "Sie ist damit keine Eigenschaft des Roboters, sondern eine Eigenschaft der gewählten Einheit. Dasselbe gilt für die Manipulierbarkeit: Sie hat die Einheit m³ und ist zwischen Robotern verschiedener Größe nicht vergleichbar.",
+          "Drei Auswege: Verschiebung und Drehung getrennt ansehen (innerhalb eines Blocks sind die Einheiten gleich); mit einer Bezugslänge entdimensionieren; oder nur den kleinsten Singulärwert ansehen, der ohne Verhältnis auskommt.",
+          "In diesem Kurs wird getrennt angezeigt. Wo eine gemischte Zahl auftaucht, heißt sie absichtlich so – als Warnung."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "SceneAction",
+      "data": {
+        "action": "manipulability_exploration",
+        "autoAdvance": false,
+        "title": "Selbst ausprobieren – Manipulierbarkeit",
+        "text": [
+          "Fahre den Roboter durch verschiedene Stellungen und beobachte, wie sich das Ellipsoid und die Kennzahlen ändern.",
+          "Achte darauf, wo die Manipulierbarkeit groß ist – meist in der Mitte des Arbeitsraums, bei angewinkeltem Arm.",
+          "Schalte zwischen Metern und Millimetern um und sieh zu, welche Zahl sich ändert und welche nicht."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – Jacobi-Matrix und Analyse",
+        "text": [
+          "Die Jacobi-Matrix verbindet Gelenk- und kartesische Geschwindigkeiten und hängt an der Stellung.",
+          "Ihre Singulärwerte verraten Singularitäten und schwache Richtungen.",
+          "Der kleinste Singulärwert ist das verlässliche Maß für „nah an der Singularität“; Konditionszahlen nur innerhalb gleicher Einheiten vergleichen.",
+          "Gerechnet wird das hier in Unity, ohne ROS – aus derselben Kette, aus der auch die Rückwärtskinematik kommt."
+        ]
+      }
+    }
+  ]
+}

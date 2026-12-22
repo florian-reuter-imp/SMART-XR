@@ -1,0 +1,39 @@
+{
+    "name": "SmartXR.Workspace.Showcase",
+    "rootNamespace": "SmartXR.Workspace.Showcase",
+    "references": [
+        "SmartXR.Workspace",
+        "SmartXR.Kinematics",
+        "SmartXR.Kinematics.Visuals",
+        "SmartXR.Showcase",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_SHOWCASE",
+        "SMARTXR_TMP"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.github.hka-imp.showcase",
+            "expression": "",
+            "define": "SMARTXR_SHOWCASE"
+        },
+        {
+            "name": "com.unity.ugui",
+            "expression": "",
+            "define": "SMARTXR_TMP"
+        },
+        {
+            "name": "com.unity.textmeshpro",
+            "expression": "",
+            "define": "SMARTXR_TMP"
+        }
+    ],
+    "noEngineReferences": false
+}

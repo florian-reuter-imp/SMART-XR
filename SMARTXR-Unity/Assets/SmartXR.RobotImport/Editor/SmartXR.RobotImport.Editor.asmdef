@@ -1,0 +1,20 @@
+{
+    "name": "SmartXR.RobotImport.Editor",
+    "rootNamespace": "SmartXR.RobotImport",
+    "references": [
+        "Unity.Robotics.UrdfImporter",
+        "SmartXR.Kinematics",
+        "SmartXR.Kinematics.Drives"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

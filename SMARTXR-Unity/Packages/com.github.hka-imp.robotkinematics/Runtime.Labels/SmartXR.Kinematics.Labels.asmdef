@@ -1,0 +1,31 @@
+{
+    "name": "SmartXR.Kinematics.Labels",
+    "rootNamespace": "SmartXR.Kinematics.Labels",
+    "references": [
+        "SmartXR.Kinematics",
+        "SmartXR.Kinematics.Visuals",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_TMP"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.ugui",
+            "expression": "",
+            "define": "SMARTXR_TMP"
+        },
+        {
+            "name": "com.unity.textmeshpro",
+            "expression": "",
+            "define": "SMARTXR_TMP"
+        }
+    ],
+    "noEngineReferences": false
+}

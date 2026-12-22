@@ -1,0 +1,64 @@
+# Development override: run the stack from the live workspace in ./ws
+# instead of the copy baked into the image.
+#
+#   docker compose -f compose.yaml -f compose.dev.yaml up
+#
+# build_ws installs missing rosdep keys and runs a clean
+# `colcon build --symlink-install` into ./ws/build and ./ws/install, then
+# exits; sim starts after it succeeded. Python changes take effect on the
+# next restart of sim, C++ changes need build_ws again.
+#
+# Unlike the image, this also sees the generated robot packages in
+# ws/src/generated (tools/roboter-nach-ros.py).
+
+services:
+  build_ws:
+    image: smartxr-ros:${ROS_DISTRO:-humble}
+    build:
+      context: .
+      target: runtime
+      args:
+        ROS_DISTRO: ${ROS_DISTRO:-humble}
+        BASE_IMAGE: ${ROS_BASE_IMAGE:-ros:humble-ros-base-jammy@sha256:d9f14e84747bea639a65e00cf871d2c68ae55385d2acf6239614de0cadb41dcc}
+    environment:
+      ROS_DISTRO: ${ROS_DISTRO:-humble}
+      NO_GUI: "1"
+    volumes:
+      - ./ws:/ws
+    # The entrypoint sources /ws/install/setup.bash if a previous build
+    # exists. Building on top of a sourced, then deleted install confuses
+    # colcon, so the build runs in a fresh shell with only /opt/ros sourced.
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - >-
+        touch /ws/.building;
+        trap 'rm -f /ws/.building' EXIT;
+        set -e;
+        source /opt/ros/$${ROS_DISTRO}/setup.bash;
+        cd /ws;
+        rm -rf build install log;
+        apt-get update;
+        rosdep update --rosdistro $${ROS_DISTRO};
+        rosdep install --from-paths src --ignore-src -y --rosdistro $${ROS_DISTRO};
+        colcon build --symlink-install
+    restart: "no"
+
+  sim:
+    volumes:
+      - ./ws:/ws
+    # `docker compose up` starts sim only after build_ws finished. The start
+    # button in Docker Desktop runs `compose start`, which only waits until
+    # build_ws is running; sim then found install/ half deleted and exited.
+    # build_ws marks /ws/.building while it works, sim waits for that.
+    command:
+      - bash
+      - -lc
+      - >-
+        sleep 3;
+        while [ -e /ws/.building ]; do sleep 2; done;
+        source /opt/ros/$${ROS_DISTRO}/setup.bash &&
+        source /ws/install/setup.bash &&
+        exec ros2 launch so101_bringup sim_bringup.launch.py use_fake:=$${USE_FAKE}
+    depends_on:
+      build_ws:
+        condition: service_completed_successfully

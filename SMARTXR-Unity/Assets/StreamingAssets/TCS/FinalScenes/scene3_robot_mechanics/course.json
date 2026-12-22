@@ -1,0 +1,10 @@
+{
+  "course": "Robot Mechanics",
+  "chapters": [
+    "chapters/five_axis_arm.json",
+    "chapters/singularities.json",
+    "chapters/stiffness.json",
+    "chapters/jacobian.json",
+    "chapters/behind_the_scenes_mechanics.json"
+  ]
+}

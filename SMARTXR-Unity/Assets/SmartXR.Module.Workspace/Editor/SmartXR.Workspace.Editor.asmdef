@@ -1,0 +1,20 @@
+{
+    "name": "SmartXR.Workspace.Editor",
+    "rootNamespace": "SmartXR.Workspace.Editor",
+    "references": [
+        "SmartXR.Workspace",
+        "SmartXR.Kinematics",
+        "SmartXR.Kinematics.Visuals"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

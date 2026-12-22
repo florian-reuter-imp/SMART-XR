@@ -1,0 +1,85 @@
+{
+  "chapter": "Konventionen: URDF gegen DH",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele — Konventionen",
+        "text": [
+          "Verstehen, dass ein Roboter mehrere gleichwertige Beschreibungen hat.",
+          "Wissen, worin sich URDF und Denavit-Hartenberg unterscheiden — und worin nicht.",
+          "Erkennen, dass zwei richtige Beschreibungen dieselbe Flanschpose liefern müssen.",
+          "Wissen, wie man prüft, ob eine Beschreibung zum Roboter passt."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Zwei Beschreibungen, ein Arm",
+        "text": [
+          "URDF beschreibt einen Roboter als Baum von Gliedern und Gelenken. Jedes Gelenk sagt: hier sitze ich relativ zu meinem Vorgänger, und um diese Achse drehe ich. Frei wählbar, nah an der Konstruktionszeichnung.",
+          "Denavit-Hartenberg legt die Koordinatensysteme dagegen nach Regeln fest, damit jedes Gelenk mit vier Zahlen auskommt statt mit sechs.",
+          "Beide sind richtig. Sie beschreiben denselben Arm.",
+          "Der Preis bei DH: Die Koordinatensysteme sitzen dort, wo die Regel sie hinsetzt — manchmal mitten in der Luft, nicht an einer Stelle, die man am Bauteil zeigen könnte."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Warum das jemanden stört",
+        "text": [
+          "Die übliche Erzählung endet hier: Zwei Konventionen, andere Koordinatensysteme, fertig. Das erklärt aber nicht, warum man sich damit beschäftigen sollte.",
+          "Der Punkt ist dieser: Wenn beide denselben Arm beschreiben, **müssen** sie dieselbe Flanschpose ausrechnen. Bei jeder Stellung.",
+          "Tun sie es nicht, ist eine von beiden falsch. Und das sieht man den Koordinatensystemen nicht an — beide Bilder sehen plausibel aus.",
+          "Man sieht es nur, wenn man beide rechnet und die Ergebnisse vergleicht. Genau das macht dieses Modul sichtbar."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Der Unterschied sind zwei feste Transformationen",
+        "text": [
+          "Stimmen beide Beschreibungen, unterscheiden sie sich um genau zwei Dinge: eine feste Transformation am Fuß und eine am Werkzeug.",
+          "Am Fuß: Das DH-Modell hat seinen Nullpunkt dort, wo die Regel ihn hinsetzt — meist nicht da, wo die Konstruktion den Roboterfuß sieht.",
+          "Am Werkzeug: Der DH-Flansch liegt am Ende der Gelenkkette, der Werkzeugpunkt oft ein Stück davor oder dahinter.",
+          "Nichts Geheimnisvolles je Gelenk. Zwei Versätze, und dazwischen rechnen beide dasselbe. Das ist die Aussage, die das Modul in der Szene zeigt."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Wie man prüft, ob eine Beschreibung passt",
+        "text": [
+          "Nicht durch Hinsehen. Durch Nachrechnen.",
+          "Das Verfahren: Aus der Kette die DH-Kennwerte ableiten, dann mit diesen Kennwerten die Flanschpose für viele Stellungen ausrechnen und mit der Kette vergleichen. Der größte Abstand ist das Maß.",
+          "Genau das tut das Projekt beim Einlesen eines Roboters, und es sagt die Zahl auch: „Gegenrechnung 0,02 mm“ heißt, die Kennwerte stimmen. Steht dort ein Zentimeter, passt die Bauart nicht zu DH, und der numerische Löser übernimmt.",
+          "Von 229 Robotern der Bibliothek rechnen 80 geschlossen. Die anderen sind nicht kaputt — sie haben nur eine Bauart, für die es keine geschlossene Formel gibt, etwa ein versetztes Handgelenk."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "SceneAction",
+      "data": {
+        "action": "convention_comparison",
+        "autoAdvance": false,
+        "title": "Selbst ausprobieren — zwei Rechnungen, ein Flansch",
+        "text": [
+          "In der Szene stehen zwei Koordinatensysteme am Flansch: eines aus der Kette, eines aus dem abgeleiteten Modell. Sie sind leicht auseinandergezogen, sonst lägen sie übereinander.",
+          "Lies die Zahl auf der Tafel: Das ist ihr Abstand. Bei einer guten Ableitung sind es Hundertstel Millimeter, und die Matrix daneben ist die Einheitsmatrix.",
+          "Jetzt bewege mehrere Gelenke in eine deutlich andere Stellung. Die Zahl muss klein bleiben — genau das ist der Beweis. Bei einer Stellung könnte es Zufall sein, bei zwei weit auseinanderliegenden nicht mehr.",
+          "Erledigt ist die Übung, wenn die beiden Rechnungen in zwei deutlich verschiedenen Stellungen übereingestimmt haben."
+        ]
+      }
+    }
+  ]
+}

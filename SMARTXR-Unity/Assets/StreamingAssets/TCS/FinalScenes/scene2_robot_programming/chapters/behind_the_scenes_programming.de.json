@@ -1,0 +1,79 @@
+{
+  "chapter": "Hinter den Kulissen – die Technik beim Programmieren",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele – hinter den Kulissen (Programmieren)",
+        "text": [
+          "Verstehen, wie Docker, ROS 2 und MoveIt zusammenspielen.",
+          "Sehen, welche Daten zwischen Unity und dem Unterbau fliessen.",
+          "Einen Ausblick auf Verhaltensbaeume zum Ordnen von Aufgaben bekommen."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Docker als Unterbau",
+        "text": [
+          "Container bringen ROS 2, MoveIt und die übrigen Dienste mit.",
+          "Das macht den Unterbau wiederholbar und auf anderen Rechnern einsetzbar.",
+          "SMART-XR verbindet sich mit ihnen für Planung, Rückwärtstransformation und Aufzeichnung."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "ROS 2 als Verbindung",
+        "text": [
+          "Über ROS 2 laufen Gelenkzustände, Bezugssysteme und Befehle zwischen Unity und dem Unterbau.",
+          "Unity schickt gewünschte Posen oder Zielpunkte; die Knoten dort planen und führen aus.",
+          "Diese Trennung hält die Bedienung in XR und die Roboterlogik sauber auseinander."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "MoveIt als Rechenwerk",
+        "text": [
+          "MoveIt liefert Rueckwaerts- und Vorwaertstransformation, Kollisionspruefung und Bahnplanung.",
+          "Es prueft, ob eine Bahn machbar ist, bevor sich etwas bewegt.",
+          "Das laeuft heute in Szene 3: Unity schickt ein Ziel, MoveIt plant, ein Regler fuehrt aus, die Gelenkzustaende kommen zurueck.",
+          "In dieser Szene rechnet noch Unity selbst - deshalb reagiert der Roboter unmittelbar."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Ausblick - Verhaltensbaeume fuer den Ablauf",
+        "text": [
+          "Geplant, noch nicht gebaut: Verhaltensbaeume, die Aufgaben wie Greifen und Ablegen in wiederverwendbare Bausteine gliedern.",
+          "Jeder Baustein ist eine Handlung: zum Vorgreifpunkt fahren, greifen, ablegen, zurueckziehen.",
+          "Vorgesehen ist BehaviorTree.CPP mit Groot2 - damit entstehen die Baeume in einem etablierten Werkzeug und laufen spaeter auch auf der ROS-Seite."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – hinter den Kulissen (Programmieren)",
+        "text": [
+          "Docker packt die Dienste zusammen: ROS 2, MoveIt, Aufzeichnung.",
+          "ROS 2 verbindet Unity mit der Roboterlogik und der Planung.",
+          "MoveIt bringt die Rechenarbeit: Kinematik, Planung, Kollisionspruefung.",
+          "Verhaltensbaeume sind der geplante naechste Schritt, um groessere Aufgaben zu ordnen."
+        ]
+      }
+    }
+  ]
+}

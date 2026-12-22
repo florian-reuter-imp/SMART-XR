@@ -1,0 +1,24 @@
+{
+    "name": "SmartXR.Interaction",
+    "rootNamespace": "SmartXR.Interaction",
+    "references": [
+        "SmartXR.Blocks",
+        "SmartXR.Kinematics",
+        "SmartXR.Kinematics.Drives",
+        "SmartXR.Kinematics.Visuals",
+        "SmartXR.Input",
+        "Unity.InputSystem",
+        "Unity.XR.CoreUtils",
+        "Unity.XR.Interaction.Toolkit",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

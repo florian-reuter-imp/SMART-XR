@@ -1,0 +1,17 @@
+{
+    "name": "SmartXR.Jacobian",
+    "rootNamespace": "SmartXR.Jacobian",
+    "references": [
+        "SmartXR.Kinematics",
+        "SmartXR.Kinematics.Visuals"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

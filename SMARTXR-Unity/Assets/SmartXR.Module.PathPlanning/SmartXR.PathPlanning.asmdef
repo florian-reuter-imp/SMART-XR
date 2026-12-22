@@ -1,0 +1,21 @@
+{
+    "name": "SmartXR.PathPlanning",
+    "rootNamespace": "SmartXR.PathPlanning",
+    "references": [
+        "SmartXR.Kinematics",
+        "SmartXR.Kinematics.Drives",
+        "SmartXR.Input",
+        "Unity.InputSystem",
+        "Unity.XR.Interaction.Toolkit",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

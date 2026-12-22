@@ -1,0 +1,27 @@
+{
+    "name": "SmartXR.Showcase.Tcs.Editor",
+    "rootNamespace": "SmartXR.Showcase.Tcs.Editor",
+    "references": [
+        "SmartXR.Showcase.Tcs",
+        "SmartXR.Blocks",
+        "SmartXR.Blocks.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_TCS",
+        "SMARTXR_TMP"
+    ],
+    "versionDefines": [
+        { "name": "com.github.hka-imp.tcs", "expression": "", "define": "SMARTXR_TCS" },
+        { "name": "com.unity.ugui", "expression": "", "define": "SMARTXR_TMP" },
+        { "name": "com.unity.textmeshpro", "expression": "", "define": "SMARTXR_TMP" }
+    ],
+    "noEngineReferences": false
+}

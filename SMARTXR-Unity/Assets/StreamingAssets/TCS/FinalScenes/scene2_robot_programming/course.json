@@ -1,0 +1,12 @@
+{
+  "course": "Robot Programming",
+  "chapters": [
+    "chapters/Welcome.json",
+    "chapters/programming_basics.json",
+    "chapters/robot_selection_workflow.json",
+    "chapters/safety_zones.json",
+    "chapters/pbd.json",
+    "chapters/behind_the_scenes_programming.json",
+    "chapters/code_generation.json"
+  ]
+}

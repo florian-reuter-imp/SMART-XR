@@ -1,0 +1,64 @@
+{
+  "chapter": "Selbst erkunden",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele – selbst erkunden",
+        "text": [
+          "Reichweite und Bewegung eines Roboters in XR unmittelbar erfahren.",
+          "Verstehen, wie ein Controller auf die Bewegung des Roboters abgebildet wird.",
+          "Das Erkunden mit dem kinematischen Modell dahinter verbinden."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Podest und Bibliotheksansicht",
+        "text": [
+          "Roboter stehen auf Podesten, damit man sie betrachten und vergleichen kann.",
+          "In der Bibliotheksansicht wechselt man zwischen Modellen und sieht ihre Geometrie.",
+          "So werden Unterschiede in Reichweite, Größe und Aufbau greifbar."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Controller und Zuordnung",
+        "text": [
+          "Der XR-Controller wird auf die Bewegung des Werkzeugpunkts abgebildet.",
+          "Die Zuordnung kann direkt sein (greifen und ziehen) oder schrittweise (tippen in festen Schritten).",
+          "Eine Kraftrueckmeldung gibt es nicht: Der Roboter drueckt nie gegen deine Hand. Was dir die Grenzen zeigt, ist das Bild - die Vorschau, die Meldung zur Erreichbarkeit, die Kuppel des Arbeitsraums.",
+          "Ziel ist eine Bewegung, die sich natuerlich anfuehlt und trotzdem die kinematischen Grenzen achtet."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Selbst ausprobieren – Roboter betrachten",
+        "text": [
+          "Wähle verschiedene Roboter in der Bibliothek und sieh dir Gelenke, Glieder und Reichweite an. (interaction: robot_inspection)"
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – selbst erkunden",
+        "text": [
+          "Das Betrachten in XR macht Aufbau und Reichweite anschaulich.",
+          "Der Controller wirkt ueber das kinematische Modell auf den Roboter.",
+          "Die Bibliothek ist der gefahrlose Uebungsplatz, um ein Gefuehl fuer die Unterschiede zu bekommen."
+        ]
+      }
+    }
+  ]
+}

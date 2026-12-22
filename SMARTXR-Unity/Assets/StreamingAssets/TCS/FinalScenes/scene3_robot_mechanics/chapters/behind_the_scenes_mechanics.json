@@ -1,0 +1,66 @@
+{
+  "chapter": "Behind the Scenes – Mechanics Infrastructure",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals – Behind the Scenes (Mechanics)",
+        "text": [
+          "Understand how backend services support mechanics analysis.",
+          "See how ROS 2 and MoveIt provide Jacobian and stiffness data.",
+          "Recognize how Docker keeps these services modular and reproducible."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "ROS 2 and Mechanics Data",
+        "text": [
+          "ROS 2 can stream joint states and request analysis from backend nodes.",
+          "Mechanics-related nodes can compute Jacobians, manipulability, or stiffness metrics.",
+          "Unity can subscribe to these results and visualize them in XR."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "MoveIt as an Analysis Engine",
+        "text": [
+          "MoveIt already has kinematic models and can compute Jacobians efficiently.",
+          "Custom plugins or nodes can extend MoveIt with stiffness or manipulability analysis.",
+          "SMART-XR can query these services to enrich the mechanics scene."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Docker for Reproducible Analysis",
+        "text": [
+          "Docker containers can package MoveIt, ROS 2, and analysis tools together.",
+          "This ensures that the same mechanics analysis runs identically on different machines.",
+          "For teaching, this means students see consistent results across setups."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Summary – Behind the Scenes (Mechanics)",
+        "text": [
+          "ROS 2 connects XR to mechanics analysis services.",
+          "MoveIt provides Jacobians and can be extended for stiffness metrics.",
+          "Docker keeps the analysis environment consistent and portable.",
+          "Mechanics insights become tangible when visualized in XR."
+        ]
+      }
+    }
+  ]
+}

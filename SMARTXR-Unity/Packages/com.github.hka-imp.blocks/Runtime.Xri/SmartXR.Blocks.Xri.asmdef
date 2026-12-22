@@ -1,0 +1,21 @@
+{
+    "name": "SmartXR.Blocks.Xri",
+    "rootNamespace": "SmartXR.Blocks.Xri",
+    "references": [
+        "SmartXR.Blocks",
+        "Unity.XR.Interaction.Toolkit"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_XRI"
+    ],
+    "versionDefines": [
+        { "name": "com.unity.xr.interaction.toolkit", "expression": "3.0.0", "define": "SMARTXR_XRI" }
+    ],
+    "noEngineReferences": false
+}

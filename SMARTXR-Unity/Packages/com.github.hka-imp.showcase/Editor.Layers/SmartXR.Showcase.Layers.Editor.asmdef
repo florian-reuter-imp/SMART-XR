@@ -1,0 +1,32 @@
+{
+    "name": "SmartXR.Showcase.Layers.Editor",
+    "rootNamespace": "SmartXR.Showcase.Layers.Editor",
+    "references": [
+        "SmartXR.Showcase.Layers",
+        "Unity.XR.OpenXR",
+        "Unity.XR.OpenXR.Editor",
+        "Unity.XR.CompositionLayers.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_TMP",
+        "SMARTXR_COMPOSITION_LAYERS",
+        "SMARTXR_OPENXR",
+        "SMARTXR_XRI"
+    ],
+    "versionDefines": [
+        { "name": "com.unity.ugui", "expression": "", "define": "SMARTXR_TMP" },
+        { "name": "com.unity.textmeshpro", "expression": "", "define": "SMARTXR_TMP" },
+        { "name": "com.unity.xr.compositionlayers", "expression": "1.0.0", "define": "SMARTXR_COMPOSITION_LAYERS" },
+        { "name": "com.unity.xr.openxr", "expression": "1.12.0", "define": "SMARTXR_OPENXR" },
+        { "name": "com.unity.xr.interaction.toolkit", "expression": "3.0.0", "define": "SMARTXR_XRI" }
+    ],
+    "noEngineReferences": false
+}

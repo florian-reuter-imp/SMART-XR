@@ -1,0 +1,288 @@
+{
+  "chapter": "Robot Selection Workflow",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Robot Selection & Path Workflow",
+        "text": [
+          "This scene begins with a general overview of its main functions and interactions.",
+          "In both VR and desktop mode, it is demonstrated how robots can be selected and switched, how target points for robot motion can be created, adjusted, and removed, and how the corresponding visualizations operate.",
+          "These include, in particular, the visualization of joint angles, the workspace, and safety zones, together with their basic functionality.",
+          "In addition, users can observe a complete robot-assisted machining process in which a robot loads a turbine into a CNC machine, the turbine is machined, and the robot removes it from the machine afterwards."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Program the robot",
+        "text": [
+          "Straight ahead, you can see the station where you will program a robot yourself.",
+          "This will be your first task in the scene. Before you begin, please take a moment to read the information at this desk carefully. Once you are prompted to interact, you can start the task. After that, return here to continue."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "User interface - robot selection",
+        "text": [
+          "First, you take a look at the user interface.",
+          "Using the panel, you can choose from four different robots. Select the robot you want to use to create your own path. In Desktop mode, simply click on the robot with your mouse. In VR, use your controller to select it."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "User interface - target points",
+        "text": [
+          "Next to the selection area, you will find the control desk for the target points.",
+          "By pressing 'Spawn Target', as with the selection of robots, you can create a new point. These target points define the path that your robot will follow later."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Desktop Gizmo vs VR Grabbing",
+        "text": [
+          "Moving the target points works differently depending on the mode.",
+          "In Desktop mode, you can move the targets precisely using the coordinate system tools. Sometimes you have to crouch down and try to click the red sphere from different angles",
+          "In VR mode, you can grab the targets directly and place them freely in space.",
+          "Take a moment to try this out and get familiar with the controls. While doing so, notice how the position of each target point affects the path your robot will later execute. Once you tried it out, return to this desk to continue with the next step.",
+          "You can go to the robot."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Reachability",
+        "text": [
+          "You may already have notices that some target points could not be reached, if not, try moving the points further away from the robot and come back to this desk.",
+          "When that happens, the message 'Is not reachable' appears. This is an important part of understanding how robots move and what limits their motion."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Workspace",
+        "text": [
+          "Around the robot, you can see a dome-shaped area.",
+          "This area represents the robot’s workspace. The workspace shows the region in which the robot can generally place its tool or end point.",
+          "In other words, it gives you a good visual impression of which positions the robot can still reach based on its overall size and geometry."
+        ]
+      }
+    },
+    {
+      "id": "slide_008",
+      "type": "Slide",
+      "data": {
+        "title": "Target points outside of the area",
+        "text": [
+          "If you place a target outside this workspace, the robot cannot reach it.",
+          "The reason is simple: the robot is physically too small to get there. Its links and joints only allow a limited range of motion, so targets outside this area are beyond its mechanical reach."
+        ]
+      }
+    },
+    {
+      "id": "slide_009",
+      "type": "Slide",
+      "data": {
+        "title": "Not reachable in the area",
+        "text": [
+          "However, even targets inside the workspace are not always reachable.",
+          "This may seem surprising at first, but it is a normal behavior in robotics.",
+          "A robot is not only limited by its overall reach, but also by the arrangement of its joints and axes.",
+          "Depending on the robot’s structure, some positions may lie inside the visible workspace while still requiring a joint configuration that the robot cannot achieve.",
+          "In these cases, the target is theoretically close enough, but the robot cannot orient or position its axes in a way that allows it to reach that point properly.",
+          "This means that the workspace gives you an important first estimate, but it does not guarantee that every point inside it can actually be reached in practice."
+        ]
+      }
+    },
+    {
+      "id": "slide_010",
+      "type": "Slide",
+      "data": {
+        "title": "Getting a hang of the workspace",
+        "text": [
+          "As you continue working, you will gradually develop a better feeling for the robot's workspace.",
+          "Once you no longer need the visual aid, you can turn it off using the toggle on the desk in front of the robot. This helps keep the scene clear and makes it easier to focus on the robot and its targets."
+        ]
+      }
+    },
+    {
+      "id": "slide_011",
+      "type": "Slide",
+      "data": {
+        "title": "Create your own robot path",
+        "text": [
+          "Now is your turn to create your own robot path.",
+          "To do this, you can spawn several target points and place them one after another in the positions you want the robot to follow.",
+          "You can also work step by step by spawning a new target only after you have finished placing the previous one. More about this in the following pages."
+        ]
+      }
+    },
+    {
+      "id": "slide_012",
+      "type": "Slide",
+      "data": {
+        "title": "Order of targets",
+        "text": [
+          "It is recommended to place the targets in the order in which you want the robot to approach them.",
+          "This makes the sequence easier to understand while you build the path. Once targets have been created, their order cannot be changed later, so planning the sequence from the beginning is helpful."
+        ]
+      }
+    },
+    {
+      "id": "slide_013",
+      "type": "Slide",
+      "data": {
+        "title": "Moving options",
+        "text": [
+          "For each target, you can also choose how the robot should move toward it.",
+          "There are two motion modes available: Linear and Point-to-Point (PTP).",
+          "Linear means the robot’s tool moves along a straight line from one target to the next.",
+          "This is useful when the exact path between two points matters, for example when a tool should move in a controlled and predictable way through space.",
+          "However, this mode also has limitations. Even if the final target itself is reachable, the straight path toward it may not always be feasible from the current starting position.",
+          "This means a point can sometimes fail in Linear mode because the robot cannot maintain a valid configuration along the entire straight-line movement.",
+          "In PTP the robot moves from one target to the next by finding a suitable motion through its joints.",
+          "The focus is on reaching the destination, not on following a straight path in space.",
+          "Because of this, PTP is often more flexible and can reach targets that may not be possible with a linear movement.",
+          "On the other hand, the path of the robot’s tool may curve through space instead of moving directly in a straight line."
+        ]
+      }
+    },
+    {
+      "id": "slide_014",
+      "type": "Slide",
+      "data": {
+        "title": "Think about the motion",
+        "text": [
+          "This means you should always think about both the targets and the way the robot gets there.",
+          "A target may be reachable in one mode but not in the other, depending on the robot's current position and joint configuration."
+        ]
+      }
+    },
+    {
+      "id": "slide_015",
+      "type": "Slide",
+      "data": {
+        "title": "Where you can set the motion?",
+        "text": [
+          "You can choose between PTP and Linear on the panel on the right wall.",
+          "To do this, first select an hold a target. Then use the corresponding buttons to assign the desired motion mode."
+        ]
+      }
+    },
+        {
+      "id": "slide_016",
+      "type": "Slide",
+      "data": {
+        "title": "Delete a target",
+        "text": [
+          "If you create too many targets, or if you no longer want to use one of them, you can delete them.",
+          "Simply move the target into the Target Delete Zone, next to the robot. This allows you to quickly remove unwanted points and refine your path."
+        ]
+      }
+    },
+        {
+      "id": "slide_017",
+      "type": "Slide",
+      "data": {
+        "title": "Start the motion",
+        "text": [
+          "Once all targets have been placed, you can start the motion.",
+          "Press the 'Start Path' button and watch the robot follow the path you created.",
+          "Take your time to try this out. It is also a good idea to move closer and observe the robot’s motion from nearby.",
+          "Pay attention to how the robot behaves differently depending on the selected movement mode and the placement of the targets.",
+          "Now triy it youself. When you are finished, return to this desk for the next step."
+        ]
+      }
+    },
+        {
+      "id": "slide_018",
+      "type": "Slide",
+      "data": {
+        "title": "Safety Zones - 1",
+        "text": [
+          "Now that you have returned, you may already have noticed something important:",
+          "When you move closer to the robot, it begins to slow down. If you get even closer, it stops completely. These areas are called Safety Zones.",
+          "Safety Zones are used to simulate how robots are protected in real industrial environments.",
+          "In practice, this is often implemented with systems such as light barriers, safety scanners, or other distance-based safety devices.",
+          "Their purpose is to detect when a person comes too close to the robot’s working area and to reduce the risk of collisions or injury.",
+          "In this scene, the same principle is demonstrated in a simplified and easy-to-understand way: if you enter the robot’s safety area, the robot reacts by slowing down or stopping."
+        ]
+      }
+    },
+        {
+      "id": "slide_019",
+      "type": "Slide",
+      "data": {
+        "title": "Safety Zones - 2",
+        "text": [
+          "If the robot comes to a complete stop, it will not start moving again immediately.",
+          "It will only continue once you have fully left both safety zones. This ensures that the area around the robot is completely clear before motion resumes.",
+          "This behavior is intended to give you a better understanding of how robotic safety works in reality. A robot is not only programmed to follow a path, but also to react safely to people entering its workspace.",
+          "If you have not observed this behavior yet, now is a good time to try it.",
+          "Move toward the robot while it is following a path and watch carefully what happens.",
+          "Notice when it starts to slow down, when it stops, and when it is allowed to continue moving again."
+        ]
+      }
+    },
+        {
+      "id": "slide_020",
+      "type": "Slide",
+      "data": {
+        "title": "Joint angles",
+        "text": [
+          "You can now also take another look at the displayed joint angles.",
+          "These angles are always shown relative to the previous joint axis.",
+          "This is an important concept in robotics, because each joint does not rotate independently from the entire world coordinate system, but in relation to the joint before it in the kinematic chain.",
+          "If you want a clearer view of the scene, you can turn the angle visualization on or off using the toggle in the panel."
+        ]
+      }
+    },
+        {
+      "id": "slide_021",
+      "type": "Slide",
+      "data": {
+        "title": "TCP trail",
+        "text": [
+          "In addition, you can display the TCP trail.",
+          "The TCP is the Tool Center Point, meaning the point at the end of the robot that follows the programmed path.",
+          "When the trail is enabled, you can see the path the TCP has taken through space.",
+          "The trail does not only show the shape of the motion. It also changes its color depending on the robot’s speed.",
+          "This helps you understand not only where the robot moved, but also how fast it moved along different parts of the path.",
+          "Take a moment to explore these functions as well. Watch how safety behavior, joint angles, and the TCP trail all provide different kinds of information about the robot’s motion.",
+          "Now you can program the robot entirely on your own."
+        ]
+      }
+    },
+    {
+      "id": "slide_022",
+      "type": "Slide",
+      "data": {
+        "title": "Summary - robot programming",
+        "text": [
+          "1) Select a robot (Desktop mouse or VR controller) and spawn it into the scene.",
+          "2) Create targets, place them in order, and check reachability live.",
+          "3) Choose the motion mode for each target: PTP or Linear.",
+          "4) Start the path and observe the robot motion, TCP trail, and joint angles.",
+          "5) Safety zones slow down or stop the robot when you get too close.",
+          "6) Delete targets anytime in the delete zone to refine the path."
+        ]
+      }
+    }
+  ]
+}

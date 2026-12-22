@@ -1,0 +1,26 @@
+{
+    "name": "SmartXR.Kinematics.Drives.Realvirtual",
+    "rootNamespace": "SmartXR.Kinematics.Drives.Realvirtual",
+    "references": [
+        "SmartXR.Kinematics",
+        "SmartXR.Kinematics.Drives",
+        "realvirtual.base"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_REALVIRTUAL"
+    ],
+    "versionDefines": [
+        {
+            "name": "io.realvirtual.starter",
+            "expression": "",
+            "define": "SMARTXR_REALVIRTUAL"
+        }
+    ],
+    "noEngineReferences": false
+}

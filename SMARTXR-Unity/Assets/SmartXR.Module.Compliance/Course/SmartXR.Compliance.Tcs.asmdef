@@ -1,0 +1,25 @@
+{
+    "name": "SmartXR.Compliance.Tcs",
+    "rootNamespace": "SmartXR.Compliance.Tcs",
+    "references": [
+        "SmartXR.Compliance",
+        "TeachingContentSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_TCS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.github.hka-imp.tcs",
+            "expression": "",
+            "define": "SMARTXR_TCS"
+        }
+    ],
+    "noEngineReferences": false
+}

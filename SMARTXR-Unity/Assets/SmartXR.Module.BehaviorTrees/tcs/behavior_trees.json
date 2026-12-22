@@ -1,0 +1,96 @@
+{
+  "chapter": "Behaviour Trees",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals – Behaviour Trees",
+        "text": [
+          "Understand how a behaviour tree describes a sequence of work.",
+          "Tell the four kinds of node apart.",
+          "Know why a tree is *ticked* rather than *executed* – this is where almost everyone stumbles first."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "What is a Behaviour Tree?",
+        "text": [
+          "A tree describes *what should happen under which conditions* – not a fixed order of commands.",
+          "The leaves do something or check something. The inner nodes decide which leaf gets its turn.",
+          "Every node reports exactly one of three results: **success**, **failure** or **running**.",
+          "The third one is the important one. Without “running” a tree would merely be an awkward flowchart."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "The Four Kinds of Node",
+        "text": [
+          "SEQUENCE: runs its children in order and stops at the first failure. “First move there, then grasp, then lift.”",
+          "FALLBACK (selector): tries its children in order until one succeeds. “Try it this way; if that does not work, try the other way.”",
+          "DECORATOR: sits above one child and changes its result – repeat, invert, add a time limit.",
+          "LEAF: the actual work. Here: MoveToJoints, MoveToPose, Wait, CheckSignal, WaitForSignal, SetSignal."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Careful: a Tree is Ticked, not Executed",
+        "text": [
+          "A program runs from top to bottom. A behaviour tree does **not**.",
+          "Instead it is traversed from the root many times per second – a *tick*. Each tick enters again from the top until it reaches the node that reported “running”.",
+          "This has a surprising consequence: **conditions further up are re-checked on every tick.** If a condition falls away while something below is still running, that branch aborts – without anyone having programmed it explicitly.",
+          "That is exactly what makes behaviour trees robust: reacting is the normal case, not the exception. And it is exactly what confuses people who read them like a program."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Why not simply a State Machine?",
+        "text": [
+          "A state machine needs an edge for every transition. With n states that quickly becomes n² edges – and each one is a place somebody can forget.",
+          "In a tree the transition lies in the structure: whatever is higher up has priority. You add an abort case by hanging it further up.",
+          "The price: the sequence can no longer be read off at a glance. You have to keep the tick rule in mind.",
+          "Both are used in industry. Trees win where many fault cases have to be handled – which is to say, in robotics."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "SceneAction",
+      "data": {
+        "action": "behavior_tree_exercise",
+        "autoAdvance": false,
+        "title": "Try it Yourself – Build a Sequence",
+        "text": [
+          "Build a sequence on the panel: wait for a signal, move there, grasp, place.",
+          "Start it and watch which node reports “running” – the panel colours it in.",
+          "Then take the signal away while the motion is under way. Observe that the branch aborts although something below was still moving. That is the tick rule in action."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Summary – Behaviour Trees",
+        "text": [
+          "A tree describes conditions and priority, not a fixed order of commands.",
+          "Three results per node: success, failure, running.",
+          "Ticked, not executed – which is why a tree reacts by itself when a condition falls away.",
+          "The XML is the interchange format. Built here, executed either in Unity or in the ROS stack, and a foreign editor can read the same tree."
+        ]
+      }
+    }
+  ]
+}

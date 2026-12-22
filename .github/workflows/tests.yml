@@ -1,0 +1,50 @@
+name: Tests
+
+# Repository checks only. They need no secrets and always run.
+#
+# The Unity tests (EditMode, PlayMode) do not run here: CI would need a Unity
+# licence stored as a repository secret, and that is not settled. They run
+# locally instead, before each push:
+#
+#   powershell -ExecutionPolicy Bypass -File tools/check-local.ps1 -Unity EditMode,PlayMode -Amend
+#
+# The script labels the commit with its results ("Checks:" and "Checks-Tree:"
+# trailers). The last step below reports that label, and warns (it does not
+# fail) when a pushed commit has none.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  repo:
+    name: Repository checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Meta files, file sizes, required files
+        run: python tools/check-repo.py
+
+      - name: Publication check (licences, restricted content)
+        run: python tools/check-publication.py
+
+      - name: Local checks recorded?
+        if: github.event_name == 'push'
+        run: |
+          tree=$(git rev-parse HEAD^{tree})
+          labels=$(git log -1 --format=%B HEAD | git interpret-trailers --parse)
+          checks=$(printf '%s\n' "$labels" | grep '^Checks:' | tail -n 1 || true)
+          if printf '%s\n' "$labels" | grep -q "^Checks-Tree: $tree\$"; then
+            echo "Local checks for this commit: ${checks#Checks: }" >> "$GITHUB_STEP_SUMMARY"
+          elif [ -n "$checks" ]; then
+            echo "::warning::The Checks trailer of this commit belongs to a different tree. Run tools/check-local.ps1 again before pushing."
+          else
+            echo "::warning::This commit carries no Checks trailer: the Unity tests were not run locally. See tools/check-local.ps1."
+          fi

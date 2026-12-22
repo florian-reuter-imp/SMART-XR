@@ -1,0 +1,39 @@
+{
+    "name": "SmartXR.ForwardKinematics.Tests",
+    "rootNamespace": "SmartXR.ForwardKinematics.Tests",
+    "references": [
+        "SmartXR.ForwardKinematics",
+        "SmartXR.Kinematics",
+        "Unity.TextMeshPro",
+        "SmartXR.Kinematics.Labels",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "SMARTXR_TMP"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.ugui",
+            "expression": "",
+            "define": "SMARTXR_TMP"
+        },
+        {
+            "name": "com.unity.textmeshpro",
+            "expression": "",
+            "define": "SMARTXR_TMP"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,43 @@
+{
+  "name": "sequence_of_actions",
+  "rule": "SequenceNode (sequence_node.cpp): ticks from current_child_idx_; a child that returned SUCCESS is not ticked again while a later child is RUNNING. When all children succeed, resetChildren() sets them IDLE. Tree::tickRoot resets the root to IDLE after SUCCESS or FAILURE. StatefulActionNode: onStart on the first tick (RUNNING, no completion check), onRunning afterwards.",
+  "xml": "<root BTCPP_format=\"4\" main_tree_to_execute=\"MainTree\"><BehaviorTree ID=\"MainTree\"><Sequence name=\"Root\"><MoveToJoints name=\"A\" joints=\"0;0;0;0;0\"/><MoveToJoints name=\"B\" joints=\"0.5;0;0;0;0\"/></Sequence></BehaviorTree></root>",
+  "steps": [
+    {
+      "time": 0.0, "motion": "running", "signals": [],
+      "result": "RUNNING", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "RUNNING" },
+        { "name": "A", "status": "RUNNING" },
+        { "name": "B", "status": "IDLE" }
+      ]
+    },
+    {
+      "time": 1.0, "motion": "success", "signals": [],
+      "result": "RUNNING", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "RUNNING" },
+        { "name": "A", "status": "SUCCESS" },
+        { "name": "B", "status": "RUNNING" }
+      ]
+    },
+    {
+      "time": 2.0, "motion": "running", "signals": [],
+      "result": "RUNNING", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "RUNNING" },
+        { "name": "A", "status": "SUCCESS" },
+        { "name": "B", "status": "RUNNING" }
+      ]
+    },
+    {
+      "time": 3.0, "motion": "success", "signals": [],
+      "result": "SUCCESS", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "IDLE" },
+        { "name": "A", "status": "IDLE" },
+        { "name": "B", "status": "IDLE" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "chapter": "Workspace",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Objectives — Workspace",
+        "text": [
+          "Tell the reachable workspace from the dexterous workspace.",
+          "Know where the hole in the middle of a workspace diagram comes from.",
+          "Understand why an envelope can lie about its own interior.",
+          "Judge when an envelope has to be baked and when it may be computed."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "What the workspace is",
+        "text": [
+          "The set of all points the tool can reach.",
+          "That sounds like a sphere around the robot, but it is not one: the arm has fixed link lengths, so it has an outer and an inner boundary.",
+          "It also has joint limits — poses it could take geometrically but is not allowed to take mechanically.",
+          "The resulting shape comes out of both, and it is less round than one expects."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Two terms that get confused",
+        "text": [
+          "REACHABLE workspace: the point counts if the tool reaches it in at least one orientation. This is the larger set, and it is what people mean by \"reach\".",
+          "DEXTEROUS workspace: the point counts only if the tool reaches it in every orientation that is wanted. This is the smaller set.",
+          "The difference is not academic. A welding torch has to stand at a particular angle — it does not help that the tip gets there somehow.",
+          "In between lies the normal case: \"get there with a tilt of up to 30 degrees\". That is usually the question an application actually asks."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "The hole in the middle, and where it comes from",
+        "text": [
+          "Every datasheet shows a workspace with a void near the vertical axis. The usual explanation: the arm cannot reach in there.",
+          "That is not the reason. Compute the same geometry WITHOUT joint limits and the void almost disappears — the arm folds through, and one of a six-axis robot's eight configurations is enough.",
+          "The hole appears only once the model's joint limits are applied. The poses that reached into the middle require angles the robot is not allowed to drive.",
+          "So the hole is a property of the limits, not of the arm. Both directions are verified in ReachabilityEnvelopeTests."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Why an envelope can lie about its interior",
+        "text": [
+          "An envelope stores one distance per direction. That describes only a star-shaped set: one where every point is reachable from the foot along a straight line.",
+          "For the question \"does the robot reach there?\" this is correct — what is wanted is the outer boundary.",
+          "For the question \"is this interior point reachable?\" it is too optimistic: everything below the outer boundary counts as solid, including the void.",
+          "That is why a direct single-point query exists alongside the envelope. If you need certainty, ask the point, not the envelope."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Searching from the outside in",
+        "text": [
+          "For each direction, the distance it carries to is wanted. The obvious approach: step outward from the foot and stop at the first unreachable point.",
+          "That finds the wrong boundary. Near the vertical axis the void lies on the inside — the search stops there and reports the rim of the hole instead of the envelope.",
+          "The result would be an envelope that collapses towards the middle. And this would not be an edge case but the normal case.",
+          "So the search runs from the largest distance inward and stops at the first reachable point. Only then does it bisect."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Why it is baked and not computed",
+        "text": [
+          "An envelope at the usual resolution — 48 directions around, 24 from pole to pole, 35 distances each — costs about 40,000 inverse kinematics calls.",
+          "In the editor that is seconds. Per frame it is out of the question.",
+          "With a cone of a hundred orientations it becomes four million. That is minutes, and it is why the estimated count sits above the button in the editor.",
+          "So: compute once, store as a mesh, and at runtime only show and hide it."
+        ]
+      }
+    },
+    {
+      "id": "slide_008",
+      "type": "SceneAction",
+      "data": {
+        "action": "workspace_exploration",
+        "autoAdvance": false,
+        "title": "Try it — show and hide the envelope",
+        "text": [
+          "Show the workspace envelope and drive the robot to its boundary.",
+          "Watch the middle above the base: the envelope is closed there, but the robot cannot get there. That is the star shape slide 5 spoke about — not a bug, but a known limit of the representation.",
+          "Then drive to the outer boundary and try to rotate the tool without moving its tip. At the boundary that stops working: the dexterous workspace ends there while the reachable one still continues.",
+          "The exercise counts as done once you have shown and hidden the envelope."
+        ]
+      }
+    }
+  ]
+}

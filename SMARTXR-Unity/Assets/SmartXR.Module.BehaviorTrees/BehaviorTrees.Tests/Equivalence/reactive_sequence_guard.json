@@ -1,0 +1,25 @@
+{
+  "name": "reactive_sequence_guard",
+  "rule": "ReactiveSequence (reactive_sequence.cpp): ticks all children from the first on every tick, so a guard condition is checked again while the action runs. A RUNNING child halts the others (IDLE). When the guard returns FAILURE, resetChildren() halts the running action (onHalted) and the node returns FAILURE.",
+  "xml": "<root BTCPP_format=\"4\" main_tree_to_execute=\"MainTree\"><BehaviorTree ID=\"MainTree\"><ReactiveSequence name=\"Root\"><CheckSignal name=\"Safe?\" signal=\"safe\"/><MoveToJoints name=\"Move\" joints=\"0;0;0;0;0\"/></ReactiveSequence></BehaviorTree></root>",
+  "steps": [
+    {
+      "time": 0.0, "motion": "running", "signals": [ { "name": "safe", "value": true } ],
+      "result": "RUNNING", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "RUNNING" },
+        { "name": "Safe?", "status": "IDLE" },
+        { "name": "Move", "status": "RUNNING" }
+      ]
+    },
+    {
+      "time": 1.0, "motion": "running", "signals": [ { "name": "safe", "value": false } ],
+      "result": "FAILURE", "motion_halted": true,
+      "nodes": [
+        { "name": "Root", "status": "IDLE" },
+        { "name": "Safe?", "status": "IDLE" },
+        { "name": "Move", "status": "IDLE" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "chapter": "Vorwärtstransformation",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele — Vorwärtstransformation",
+        "text": [
+          "Wissen, was die Vorwärtstransformation ausrechnet und was sie als Eingabe hat.",
+          "Erkennen, dass sie ein Produkt von Matrizen ist — und welcher Faktor zu welchem Gelenk gehört.",
+          "Eine 4×4-Transformationsmatrix lesen können: wo die Position steht und wo die Achsen.",
+          "Wissen, auf welches Koordinatensystem sich T0_i bezieht — und warum das nicht die Welt ist."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Was sie ausrechnet",
+        "text": [
+          "Eingabe sind die Achswinkel: q = (q₁ … q₆). Nicht mehr.",
+          "Ausgabe ist die Pose des Werkzeugpunkts — Position und Ausrichtung.",
+          "Das ist die einfache Richtung. Sie hat immer genau eine Antwort: Zu einer Stellung gehört eine Pose.",
+          "Die Umkehrung ist das Schwere — zu einer Pose gehören bis zu acht Stellungen, und manche davon darf der Roboter nicht fahren. Das ist das Thema des Moduls Konfigurationen."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Sie ist ein Produkt",
+        "text": [
+          "Jedes Gelenk trägt eine Transformation bei: wo sein Nachfolger sitzt und wie er gedreht ist.",
+          "Hintereinander ausgeführt heißt multipliziert: T0_3 = T0_1 · T1_2 · T2_3.",
+          "Die Reihenfolge ist nicht beliebig. Matrizen kommutieren nicht — A·B ist nicht B·A, und das gilt hier ganz handfest: Erst drehen und dann verschieben führt woandershin als erst verschieben und dann drehen.",
+          "Deshalb steht auf der Tafel in der Szene immer das ganze Produkt und nicht nur das Ergebnis."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Eine 4×4-Matrix lesen",
+        "text": [
+          "Die vierte Spalte ist die Position. Drei Zahlen, in Metern.",
+          "Die ersten drei Spalten sind die Achsen X, Y, Z des Koordinatensystems — jede ein Einheitsvektor.",
+          "Die letzte Zeile ist immer (0 0 0 1). Sie trägt keine Information und ist nur da, damit sich Matrizen multiplizieren lassen.",
+          "Der häufigste Fehler: Zeile und Spalte verwechseln. Das Ergebnis sieht plausibel aus und ist die transponierte Drehung — also die Drehung in die falsche Richtung."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Die Stelle, an der fast alle stolpern",
+        "text": [
+          "T0_i ist die Lage von Gelenk i **relativ zum Roboterfuß** — nicht in der Welt.",
+          "Das klingt nach einer Feinheit und ist keine: Schiebt man den Roboter zwei Meter nach links, ändern sich alle Weltkoordinaten, aber keine einzige Zahl in T0_i. An der Kinematik hat sich nämlich nichts geändert.",
+          "Die Kreuze in der Szene stehen trotzdem in der Welt — dort, wo der Arm ist. Die Tafel daneben zeigt die Zahlen im Fußrahmen.",
+          "Zwei Bezugssysteme in einem Bild. Wer das nicht weiß, sucht den Fehler in der Rechnung, und es ist keiner da."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Noch eine Verwechslung: die Zählung",
+        "text": [
+          "T0_0 ist der Fußrahmen selbst. Seine Matrix ist die Einheitsmatrix.",
+          "T0_1 ist der Rahmen nach dem ersten Gelenk. Im Programm steht er aber an Platz 0 des Feldes.",
+          "Diese Verschiebung um eins ist die häufigste Fehlerquelle beim Programmieren von Kinematik — man liest den Nachbarrahmen und merkt es nicht, weil beide plausibel aussehen.",
+          "Im Modul gibt es deshalb genau eine Methode, die aus der Lehrbuchzählung die Feldposition macht. Wird die Verschiebung an einer Stelle gemacht, kann sie nicht an fünf Stellen verschieden gemacht werden."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "SceneAction",
+      "data": {
+        "action": "frame_exploration",
+        "autoAdvance": false,
+        "title": "Selbst ausprobieren — die Rahmen durchschalten",
+        "text": [
+          "Schalte das hervorgehobene Koordinatensystem durch und sieh zu, wie die Kopfzeile der Tafel länger wird: Mit jedem Gelenk kommt ein Faktor dazu.",
+          "Bewege dann ein Gelenk und achte darauf, welche Kreuze mitwandern. Die vor dem Gelenk stehen still, die danach bewegen sich alle — das ist die Kette.",
+          "Schau auf die vierte Spalte der Matrix, während du drehst. Die drei Zahlen sind die Position, und sie ändern sich auch dann, wenn du nur drehst — weil das Gelenk den Rest des Arms herumträgt.",
+          "Erledigt ist die Übung, wenn du mindestens drei verschiedene Rahmen hervorgehoben und danach wieder auf „alle“ zurückgeschaltet hast."
+        ]
+      }
+    }
+  ]
+}

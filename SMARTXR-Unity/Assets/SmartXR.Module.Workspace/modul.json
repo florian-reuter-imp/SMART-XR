@@ -1,0 +1,98 @@
+{
+  "name": "Workspace",
+  "beschreibung": "Backt die Arbeitsraumhuelle eines Roboters in ein Netz und blendet sie ein und aus. Rechnet zur Laufzeit, ueber Bilder verteilt, die aeussere Schale und die Grenze des Innenlochs und zeigt beide durchscheinend, auf Wunsch aufgeschnitten. Unterscheidet erreichbaren und geschickten Arbeitsraum. Zeigt, dass das Loch in der Mitte aus den Achsgrenzen kommt und nicht aus der Armgeometrie.",
+  "fassung": "0.1.0",
+  "braucht": {
+    "pakete": [
+      "com.github.hka-imp.robotkinematics"
+    ],
+    "assemblies": [
+      "SmartXR.Kinematics",
+      "SmartXR.Kinematics.Visuals"
+    ],
+    "optional": [
+      {
+        "paket": "com.github.hka-imp.tcs",
+        "assembly": "SmartXR.Workspace.Tcs",
+        "stellt": [
+          "TeachingContentSystem"
+        ],
+        "wofuer": "Das Kurskapitel und seine Uebung (workspace_exploration)",
+        "ohne": "Backen und Einblenden laufen unveraendert, nur ohne Kursanbindung. Die Assembly verschwindet ueber defineConstraints SMARTXR_TCS."
+      },
+      {
+        "paket": "com.github.hka-imp.showcase",
+        "assembly": "SmartXR.Workspace.Showcase",
+        "stellt": [
+          "SmartXR.Showcase",
+          "Unity.TextMeshPro"
+        ],
+        "wofuer": "Die Arbeitsraumflaeche am Stand 'Workspace' der Schau: aeussere Schale und Innenloch aus WorkspaceShells, aufgeschnitten mit Schnittkante, Knoepfe Surface und Cut, eine Zeile Messwerte. Angebaut ueber WorkspaceStationHook, mit derselben Kinematik, denselben Einstellungen und derselben inneren Grenze wie die Punkte des Standes.",
+        "ohne": "Der Stand der Schau zeigt nur seine Punkte; Backen, Schalen und Einblenden in der eigenen Szene laufen unveraendert. Die Assembly verschwindet ueber defineConstraints SMARTXR_SHOWCASE und SMARTXR_TMP.",
+        "anmerkung": "Ein Anbau und kein eigener Stand: Der Stand gehoert der Schau, steht auf Platz 6 und laeuft auch ohne dieses Modul. Die Huelle gehoert dem Modul, die Abhaengigkeit laeuft nur vom Modul zur Schau."
+      }
+    ]
+  },
+  "vertraeglichkeit": {
+    "stufe": 1,
+    "stufe_bedeutet": "darstellend: braucht Unity und eine Pipeline, aber keine Eingabe und kein XR",
+    "unity": {
+      "entwickelt": "6000.3.11f1",
+      "mindestens": "2022.3",
+      "hoechstens": null,
+      "begruendung": "Benutzt aus UnityEngine nur Mesh samt indexFormat (ab 2017.3) und SetIndices mit MeshTopology.Lines, MeshFilter, MeshRenderer, MeshCollider, LineRenderer, Transform.SetPositionAndRotation, Vector3, Pose, Quaternion, Mathf und MonoBehaviour. Der Boden kommt damit nicht von diesem Modul, sondern vom Kinematikpaket. Keine Suche ueber die ganze Szene -- FindObjectsByType ist absichtlich nicht benutzt, siehe WorkspaceHullView.",
+      "editor_boden": "Der Editorteil benutzt EditorGUILayout.HorizontalScope, EditorUtility.SaveFilePanelInProject und EditorGUIUtility.PingObject -- alle lange vorhanden und nur im Editor, also ohne Einfluss auf den Laufzeitboden."
+    },
+    "pipeline": {
+      "akzeptiert": [
+        "urp",
+        "hdrp",
+        "builtin"
+      ],
+      "strategie": "laufzeitsuche",
+      "strategie_bedeutet": "Kein Material mitgeliefert. WorkspaceHullView laesst sich von VisualMaterial aus SmartXR.Kinematics.Visuals ein durchscheinendes Material anlegen, wenn der Renderer keines hat; der Shader wird zur Laufzeit gesucht, URP vor HDRP vor Built-in. Ein eigenes zugewiesenes Material bleibt unangetastet.",
+      "materialien": []
+    },
+    "farbraum": "beliebig",
+    "koordinaten": {
+      "einheit": "m",
+      "hoch": "y",
+      "anmerkung": "Die Huelle liegt im Rahmen des Kettenfusses. WorkspaceHullBaker.AlignToBase setzt das GameObject beim Backen auf IKinematicState.Basis; haengt es schon unter dem Roboterfuss, gehoert die Schaltung aus."
+    },
+    "xr": {
+      "braucht": false,
+      "begruendung": "Zeigt nur, bedient nichts. Die Kette kommt von aussen ueber IKinematicState, das Umschalten von aussen ueber WorkspaceHullView.Toggle."
+    },
+    "eingaben": [],
+    "inhalt": {
+      "tcs": {
+        "optional": true,
+        "blocktypen": [
+          "Slide",
+          "SceneAction"
+        ],
+        "sprachen": [
+          "de",
+          "en"
+        ],
+        "handlungen": [
+          "workspace_exploration"
+        ]
+      }
+    }
+  },
+  "prefab": "Workspace.prefab",
+  "tcs": [
+    "tcs/workspace.json",
+    "tcs/workspace.de.json"
+  ],
+  "einbau": [
+    "Paket aus braucht.pakete im Projektmanifest eintragen.",
+    "Diesen Ordner nach Assets/ kopieren.",
+    "Workspace.prefab in die Szene ziehen und unter den Roboterfuss haengen.",
+    "Als Quelle fuer IKinematicState bei WorkspaceHullBaker.Source eintragen: Der RobotController aus dem Kinematikpaket setzt den Vertrag seit 0.6.2 selbst um. Wer eine eigene Haltung fuehrt, setzt die Schnittstelle an einem eigenen MonoBehaviour um. Dieselbe Quelle wie bei den Modulen Steifigkeit und Jacobi.",
+    "Achsgrenzen des Modells unter JointLimitsDeg eintragen. Ohne sie hat die Huelle nicht nur eine andere Groesse, sondern eine andere Form: Der Arm klappt durch und erreicht auch die Mitte.",
+    "Im Inspektor auf Backen druecken, dann auf Als Datei speichern -- ohne das Speichern lebt das Netz nur im Szenenspeicher und ist nach dem naechsten Laden weg.",
+    "Nur mit TCS: tcs/*.json zu den Kapiteln legen, in course.json eintragen, und WorkspaceExplorationAction aus Course/ neben die WorkspaceHullView haengen. Sie steht absichtlich nicht im Prefab -- ein Prefab, das ein Skript aus einer abschaltbaren Assembly nennt, haette ohne TCS ein fehlendes Skript."
+  ]
+}

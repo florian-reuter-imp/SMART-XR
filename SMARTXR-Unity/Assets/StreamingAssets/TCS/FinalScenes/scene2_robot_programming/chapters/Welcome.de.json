@@ -1,0 +1,20 @@
+{
+  "chapter": "Willkommen",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "2. Szene – Roboter programmieren",
+        "text": [
+          "Willkommen in der Programmierszene von SMART-XR.",
+          "Hier lernst du die Grundlagen des Roboterprogrammierens, indem du es tust:",
+          "Roboter auswählen, Zielpunkte im Raum setzen und sofort sehen, wie daraus eine Bahn wird.",
+          "Dabei wird klar, was Gelenkraum von kartesischem Raum unterscheidet und warum Erreichbarkeit die entscheidende Grenze ist.",
+          "Ziel ist, die Logik der Bewegung zu begreifen — nicht im Quelltext, sondern durch Anfassen in der Szene.",
+          "Diese Texte gibt es auf Deutsch und Englisch. Mit F11 oder dem Menue-Knopf am linken Controller wechselst du die Sprache."
+        ]
+      }
+    }
+  ]
+}

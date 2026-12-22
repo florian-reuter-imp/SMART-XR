@@ -1,0 +1,64 @@
+{
+  "chapter": "Interactive Exploration",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals – Interactive Exploration",
+        "text": [
+          "Use XR to explore robot reach and motion intuitively.",
+          "Understand how a controller is mapped to robot motion.",
+          "Connect interactive exploration to the underlying kinematic model."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Pedestal and Library View",
+        "text": [
+          "Robots can be placed on pedestals for inspection and comparison.",
+          "The library view lets you switch between models and see their geometry.",
+          "This supports understanding differences in reach, size, and structure."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Controller and Control Mapping",
+        "text": [
+          "The XR controller is mapped to the motion of the tool point.",
+          "The mapping can be direct (grab and drag) or stepwise (jog in fixed increments).",
+          "There is no force feedback: the robot never pushes back on your hand. What tells you about limits is what you see - the preview, the reachability message, the workspace dome.",
+          "The goal is motion that feels natural while respecting the kinematic limits."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Try it Yourself – Robot Inspection",
+        "text": [
+          "Select different robots in the library and inspect their joints, links, and reach. (interaction: robot_inspection)"
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Summary – Interactive Exploration",
+        "text": [
+          "Interactive XR views make robot structure and reach tangible.",
+          "The controller acts on the robot through the kinematic model.",
+          "The library is a safe playground to build intuition about different robots."
+        ]
+      }
+    }
+  ]
+}

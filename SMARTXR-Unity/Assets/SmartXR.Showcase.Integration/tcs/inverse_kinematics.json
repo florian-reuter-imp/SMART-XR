@@ -1,0 +1,78 @@
+{
+  "chapter": "Inverse Kinematics",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Objectives: Inverse Kinematics",
+        "text": [
+          "Know what inverse kinematics computes and why it can have several answers.",
+          "Tell a closed-form solution from a numeric one, and know when each is used.",
+          "Know what a solution branch is and why a controller must stay on it.",
+          "Recognise an unreachable target and what an honest robot does with it."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Pose in, angles out",
+        "text": [
+          "Forward kinematics turns joint angles into a tool pose. Inverse kinematics goes the other way: given the pose the tool should have, find joint angles that produce it.",
+          "For six revolute joints with a spherical wrist, the OPW structure, there is a closed form. A few lines of trigonometry give every solution at once: no iteration, no initial guess, no tolerance.",
+          "The structure is the condition. Change the arm and the closed form may no longer exist; then a numeric method takes over."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Eight answers",
+        "text": [
+          "The position of the tool fixes the wrist centre, and the arm can reach that point with the shoulder in front or behind, and with the elbow up or down. That is four arm postures.",
+          "For each of them the wrist can be turned two ways to produce the same orientation: normal or flipped. Four times two is eight.",
+          "Eight is the general case. At a singularity some coincide, and outside the reach there are none."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Stay on your branch",
+        "text": [
+          "A controller must pick one of the eight in every cycle. Picking the one closest to the previous angles keeps the motion continuous.",
+          "Switching to another branch means a large joint motion for a tiny target motion: the arm would jump. On a real robot that is a fault, in simulation it is a flicker.",
+          "The station does exactly this: it computes all eight and shows the one nearest to the last one it showed."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "What you see at the station",
+        "text": [
+          "The yellow sphere is the target. The frame called Target is the pose that goes in, the frame called TCP is the pose that comes back out of the computed angles.",
+          "They must coincide. Their distance is shown below the text and is the measure of whether the computation works out. Millimetres are a frame error, decimetres are a bug.",
+          "When the target leaves the workspace, the arm stays where it was. A frozen robot is more honest than one that snaps into an impossible posture."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Numeric when there is no closed form",
+        "text": [
+          "A numeric solver starts from a guess and iterates with the Jacobian until the error is small enough. It converges to one solution, and not necessarily the one you wanted.",
+          "It needs tolerances, an iteration limit and a good start. Near singularities it struggles, because the Jacobian loses rank.",
+          "The library uses the closed form wherever the structure allows it and falls back to the numeric solver otherwise. The station for the five-axis arm shows a case where a special solver is needed."
+        ]
+      }
+    }
+  ]
+}

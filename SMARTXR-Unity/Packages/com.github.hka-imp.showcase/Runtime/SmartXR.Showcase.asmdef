@@ -1,0 +1,26 @@
+{
+    "name": "SmartXR.Showcase",
+    "rootNamespace": "SmartXR.Showcase",
+    "references": [
+        "SmartXR.Blocks",
+        "SmartXR.Kinematics",
+        "SmartXR.Kinematics.Visuals",
+        "SmartXR.Kinematics.Labels",
+        "SmartXR.Kinematics.Drives",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_TMP"
+    ],
+    "versionDefines": [
+        { "name": "com.unity.ugui", "expression": "", "define": "SMARTXR_TMP" },
+        { "name": "com.unity.textmeshpro", "expression": "", "define": "SMARTXR_TMP" }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,10 @@
+{
+  "course": "Robot Library",
+  "chapters": [
+    "chapters/welcome_robot_catalog.json",
+    "chapters/robot_types.json",
+    "chapters/kinematics.json",
+    "chapters/interactive_exploration.json",
+    "chapters/behind_the_scenes_library.json"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "chapter": "Programmieren durch Vormachen",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele – Vormachen",
+        "text": [
+          "Die Idee des Programmierens durch Vormachen verstehen.",
+          "Sehen, wie Zielpunkte aus einer Bewegung in XR entstehen.",
+          "Einen Ausblick darauf bekommen, wie das datengetriebene Verfahren wie LeRobot speisen koennte."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Was heißt Vormachen?",
+        "text": [
+          "Statt erst Quelltext zu schreiben, zeigt man dem Roboter die Bewegung.",
+          "Man führt ihn von Hand oder in XR, und das System merkt sich die Punkte.",
+          "Daraus wird später ein Programm — oder ein Datensatz zum Lernen."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Zielpunkte in SMART-XR",
+        "text": [
+          "In XR führst du den Werkzeugpunkt entlang der gewünschten Bahn.",
+          "Jede wichtige Pose lässt sich als Punkt mit Lage, Ausrichtung und Zeit ablegen.",
+          "Diese Punkte sind das Gerüst einer Greif- oder Prüfaufgabe."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Ausblick - ROS 2 und LeRobot",
+        "text": [
+          "Schon in Betrieb: ROS 2 traegt Gelenkzustaende und geplante Bahnen zwischen Unity und dem Unterbau (siehe Szene 3).",
+          "Geplant, noch nicht gebaut: aufgezeichnete Bahnen als Datensatz an LeRobot zu geben, zum Lernen durch Nachahmen.",
+          "Damit wuerde aus dem Vormachen in XR eine Regelung, die spaeter auf einem echten Roboter laeuft."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Selbst ausprobieren – eine Bahn aufzeichnen",
+        "text": [
+          "Führe den Roboter durch eine einfache Greifbewegung und zeichne die Punkte auf.",
+          "(interaction: record_waypoints)"
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Stärken und Grenzen",
+        "text": [
+          "Für einfache Aufgaben ist das Vormachen schnell und anschaulich.",
+          "Bei engen Vorgaben oder sicherheitskritischen Bewegungen wird es ungenau.",
+          "Zusammen mit Planung (MoveIt) und Lernen (LeRobot) ergibt sich das Beste aus beidem."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – Vormachen",
+        "text": [
+          "Vormachen heisst: zeigen statt zuerst programmieren.",
+          "In XR aufgezeichnete Punkte werden zur Bahn, die der Roboter abfaehrt.",
+          "Daraus Trainingsdaten fuer LeRobot zu machen, ist der geplante naechste Schritt.",
+          "Stark, aber am besten zusammen mit Planung und Sicherheitsdenken."
+        ]
+      }
+    }
+  ]
+}

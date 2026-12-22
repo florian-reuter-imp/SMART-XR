@@ -1,0 +1,22 @@
+# Build context: only what the Dockerfile copies (entrypoint.sh, ws/src).
+# Everything else stays out, so the image is the same on every machine,
+# whatever else lies in this folder (old builds, logs, PDFs, .env).
+*
+!entrypoint.sh
+!ws/src/
+
+# Generated robot packages (tools/roboter-nach-ros.py, gitignored). They
+# exist only on machines that ran the tool and are not needed by the Unity
+# showcase. The dev setup (compose.dev.yaml) still sees them via the bind
+# mount.
+ws/src/generated/
+
+# Caches and editor junk inside the sources
+**/__pycache__/
+**/*.pyc
+**/.git
+**/.github
+**/.yamato
+**/Thumbs.db
+**/desktop.ini
+**/.DS_Store

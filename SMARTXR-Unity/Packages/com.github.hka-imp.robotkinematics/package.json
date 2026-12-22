@@ -1,0 +1,23 @@
+{
+  "name": "com.github.hka-imp.robotkinematics",
+  "version": "0.6.2",
+  "displayName": "Robot Kinematics",
+  "description": "Vorwaerts- und Rueckwaertskinematik fuer Industrieroboter in Unity, von der reinen Rechnung bis zur Ansteuerung einer Szene. Geschlossene Loesung nach der OPW-Parametrisierung mit allen acht Konfigurationen, numerischer Loeser fuer beliebige serielle Ketten, Projektion fuer Fuenfachser, dazu Jacobi-Matrix, kartesische Nachgiebigkeit, Manipulierbarkeit, Einteilung von Singularitaeten und Abtastung des Arbeitsraums. Vier Stufen in einer Bibliothek: rechnen (ohne jede Abhaengigkeit), zeichnen (nur Unity), beschriften (ugui und TMP), ansteuern (Gelenke, Ziele, Bahnen). Mit Tests.",
+  "unity": "6000.0",
+  "keywords": [
+    "robotics",
+    "kinematics",
+    "inverse-kinematics",
+    "opw",
+    "jacobian",
+    "industrial-robot",
+    "singularity",
+    "manipulability",
+    "workspace",
+    "reachability",
+    "articulation-body"
+  ],
+  "author": {
+    "name": "Florian Reuter"
+  }
+}

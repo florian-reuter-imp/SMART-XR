@@ -1,0 +1,88 @@
+{
+  "chapter": "Robot Types",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals - Robot Types",
+        "text": [
+          "Get an overview of common industrial robot types.",
+          "Understand how kinematic structure affects capabilities.",
+          "Relate robot types to typical applications."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "SCARA Robots",
+        "text": [
+          "SCARA robots have a selective compliance structure, ideal for planar pick-and-place.",
+          "They are fast and precise in horizontal motion, with limited vertical reach.",
+          "Typical applications: assembly, packaging, small-part handling."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "6-DOF Articulated Robots",
+        "text": [
+          "6-DOF robots resemble a human arm with multiple rotary joints.",
+          "They offer high flexibility and can reach around obstacles.",
+          "Typical applications: welding, handling, machine tending, complex assembly."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Delta and Parallel Robots",
+        "text": [
+  	  "Delta robots use parallel kinematics for very fast, lightweight motion.",
+          "They are often mounted above the workspace and excel at high-speed picking.",
+          "Typical applications: food handling, packaging, sorting."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Collaborative Robots (Cobots)",
+        "text": [
+          "Cobots are designed to work safely near humans with force and speed limits.",
+          "They often have rounded shapes, integrated sensors, and intuitive programming interfaces.",
+          "Typical applications: flexible small-batch production, assistance, and shared workspaces."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Try it Yourself - Robot Library",
+        "text": [
+	        "Browse different robot models in the library desk ahead and compare their reach and structure. ",
+          "When you finished with looking at the robots come back to this desk and continue."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Summary - Robot Types",
+        "text": [
+          "SCARA, 6-DOF, Delta, and Cobots cover many industrial use cases.",
+          "Kinematic structure strongly influences speed, reach, and flexibility.",
+          "The robot library in SMART-XR lets you explore these differences."
+        ]
+      }
+    }
+  ]
+}

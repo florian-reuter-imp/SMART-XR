@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>so101_trajectory_executor</name>
+  <version>0.0.1</version>
+  <description>Executes Cartesian waypoints from Unity using IK + joint trajectory control.</description>
+
+  <maintainer email="florian.reuter@h-ka.de">Florian Reuter</maintainer>
+  <license>Apache-2.0</license>
+  <url type="repository">https://github.com/florian-reuter-imp/SMART-XR</url>
+
+  <!-- Runtime dependencies -->
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+  <exec_depend>control_msgs</exec_depend>
+  <exec_depend>builtin_interfaces</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

@@ -1,0 +1,66 @@
+{
+  "chapter": "Die Roboterbibliothek",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele: Die Roboterbibliothek",
+        "text": [
+          "Wissen, was ein Roboter-Prefab mitbringen muss, damit die Bibliothek es nutzen kann.",
+          "Wissen, was vom Modell abgelesen wird und was nie hingeschrieben steht.",
+          "Wissen, wie man einen Roboter hinzufügt und was der Katalog dann zeigt.",
+          "Die Zeile unter dem Text lesen: Gelenke, Antrieb, Werkzeugpunkt, Ausdehnung."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Ein Prefab, keine Konfiguration",
+        "text": [
+          "Die Bibliothek stellt ein Prefab auf. Eine Steuerung liest dann die kinematische Kette aus den Articulation Bodies, die der URDF-Import angelegt hat.",
+          "Der Werkzeugpunkt wird über seinen Namen gefunden, ein Fünfachser an seiner Bauart erkannt. Keine Tabelle sagt, welches Gelenk welches ist.",
+          "Deshalb genügt es, das Prefab zu tauschen: dieselbe Szene, ein anderer Roboter, und alles dahinter passt sich an."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Abgelesen, nicht hingeschrieben",
+        "text": [
+          "Gelenkzahl, Achsen und Grenzen kommen aus dem URDF-Import. Längen kommen aus den Transformationen. Die Kennwerte der geschlossenen Lösung werden aus der Kette abgeleitet und gegen sie geprüft.",
+          "Nichts ist von Hand eingetragen. Eine von Hand eingetragene Tabelle wäre das Erste, das veraltet, wenn sich ein Modell ändert.",
+          "Die Zeile unter dem Text ist der Beleg: Sie sagt, was gefunden wurde, nicht, was jemand geschrieben hat."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Einen Roboter hinzufügen",
+        "text": [
+          "Das URDF so importieren, dass ein Prefab mit Articulation Bodies entsteht. Das Prefab unter Resources/roboter legen, oder für einen Build in das Roboter-Bundle.",
+          "Es erscheint dann im Katalog mit einem Bild, das beim Wecken des Standes aus dem Modell selbst gerendert wird. Niemand malt ein Bild.",
+          "Zwei Roboter liegen bei. Der Katalog wächst mit der Bibliothek, und der Weg, ihn zu füllen, ist dieser."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Was der Katalog zeigt und verbirgt",
+        "text": [
+          "Fehlende Materialien werden geheilt, damit nichts rosa ist. Mitgelieferte Steuerskripte des Importers werden entfernt, damit die Tastatur den Arm nicht bewegt.",
+          "Ein Prefab ohne Netze steht trotzdem in der Liste, und die Zeile sagt es: nichts Sichtbares. Ein Prefab ohne lesbare Kette steht mit dem Grund da.",
+          "Woher die Modelle kommen und welche Lizenzen sie tragen, steht in der Projektdokumentation zum Holen der Roboter."
+        ]
+      }
+    }
+  ]
+}

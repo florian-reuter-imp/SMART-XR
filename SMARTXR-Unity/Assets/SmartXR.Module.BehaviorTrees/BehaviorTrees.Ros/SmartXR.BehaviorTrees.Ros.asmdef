@@ -1,0 +1,29 @@
+{
+    "name": "SmartXR.BehaviorTrees.Ros",
+    "rootNamespace": "SmartXR.BehaviorTrees.Ros",
+    "references": [
+        "SmartXR.BehaviorTrees",
+        "SmartXR.Blocks",
+        "SmartXR.Ros.Service",
+        "Unity.Robotics.ROSTCPConnector",
+        "Unity.Robotics.ROSTCPConnector.Messages",
+        "Unity.Robotics.ROSTCPConnector.MessageGeneration"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_ROS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.robotics.ros-tcp-connector",
+            "expression": "",
+            "define": "SMARTXR_ROS"
+        }
+    ],
+    "noEngineReferences": false
+}

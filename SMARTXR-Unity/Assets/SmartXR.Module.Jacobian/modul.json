@@ -1,0 +1,86 @@
+{
+  "name": "Jacobian",
+  "beschreibung": "Geschwindigkeitsellipsoid, Manipulierbarkeit und Singularitaeten am Werkzeugpunkt. Lange Achse = schnelle Richtung. Teilt Singularitaeten in Schulter, Ellbogen und Handgelenk ein.",
+  "fassung": "0.1.0",
+  "braucht": {
+    "pakete": [
+      "com.github.hka-imp.robotkinematics"
+    ],
+    "assemblies": [
+      "SmartXR.Kinematics",
+      "SmartXR.Kinematics.Visuals"
+    ],
+    "optional": [
+      {
+        "paket": "com.github.hka-imp.tcs",
+        "assembly": "SmartXR.Jacobian.Tcs",
+        "stellt": [
+          "TeachingContentSystem"
+        ],
+        "wofuer": "Die beiden Kurskapitel und ihre Uebungen (manipulability_exploration, singularity_exploration)",
+        "ohne": "Ellipsoid und Kennzahlen laufen unveraendert, nur ohne Kursanbindung. Die Assembly verschwindet ueber defineConstraints SMARTXR_TCS."
+      }
+    ]
+  },
+  "vertraeglichkeit": {
+    "stufe": 1,
+    "stufe_bedeutet": "darstellend: braucht Unity und eine Pipeline, aber keine Eingabe und kein XR",
+    "unity": {
+      "entwickelt": "6000.3.11f1",
+      "mindestens": "2022.3",
+      "hoechstens": null,
+      "begruendung": "Benutzt aus UnityEngine nur Vector3, Pose, Quaternion, Mathf, MonoBehaviour und Gizmos. Keine API mit hoeherem Boden, nichts Veraltetes."
+    },
+    "pipeline": {
+      "akzeptiert": [
+        "urp",
+        "hdrp",
+        "builtin"
+      ],
+      "strategie": "laufzeitsuche",
+      "strategie_bedeutet": "Kein Material mitgeliefert. VisualMaterial aus SmartXR.Kinematics.Visuals sucht den Shader zur Laufzeit, URP vor HDRP vor Built-in.",
+      "materialien": []
+    },
+    "farbraum": "beliebig",
+    "koordinaten": {
+      "einheit": "m",
+      "hoch": "y"
+    },
+    "xr": {
+      "braucht": false,
+      "begruendung": "Zeigt nur, bedient nichts. Die Stellung kommt von aussen ueber IKinematicState."
+    },
+    "eingaben": [],
+    "inhalt": {
+      "tcs": {
+        "optional": true,
+        "blocktypen": [
+          "Slide",
+          "SceneAction"
+        ],
+        "sprachen": [
+          "de",
+          "en"
+        ],
+        "handlungen": [
+          "manipulability_exploration",
+          "singularity_exploration"
+        ]
+      }
+    }
+  },
+  "prefab": "Jacobian.prefab",
+  "tcs": [
+    "tcs/jacobian.json",
+    "tcs/jacobian.de.json",
+    "tcs/singularities.json",
+    "tcs/singularities.de.json"
+  ],
+  "einbau": [
+    "Paket aus braucht.pakete im Projektmanifest eintragen.",
+    "Diesen Ordner nach Assets/ kopieren.",
+    "Jacobian.prefab in die Szene ziehen und unter den Roboter haengen.",
+    "Als Quelle fuer IKinematicState bei JacobianField.Source eintragen: Der RobotController aus dem Kinematikpaket setzt den Vertrag seit 0.6.2 selbst um. Wer eine eigene Haltung fuehrt, setzt die Schnittstelle an einem eigenen MonoBehaviour um. Dieselbe Quelle wie beim Modul Steifigkeit.",
+    "Nur mit TCS: tcs/*.json zu den Kapiteln legen, in course.json eintragen, und die beiden Handler aus Course/ neben das JacobianField haengen. Sie stehen absichtlich nicht im Prefab -- ein Prefab, das ein Skript aus einer abschaltbaren Assembly nennt, haette ohne TCS ein fehlendes Skript."
+  ]
+}

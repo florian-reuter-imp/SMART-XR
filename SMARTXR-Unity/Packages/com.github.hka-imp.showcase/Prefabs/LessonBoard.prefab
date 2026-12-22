@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3893596150158494177
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1882429338450385584}
+  - component: {fileID: 8199708977482948998}
+  - component: {fileID: 7446571836563128737}
+  - component: {fileID: 1160711173243076861}
+  m_Layer: 0
+  m_Name: LessonBoard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1882429338450385584
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3893596150158494177}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8199708977482948998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3893596150158494177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 719db95dfe5748ad9a6e24094b76e418, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SmartXR.Blocks::SmartXR.Blocks.FeatureBlock
+  blockId: 
+  displayName: Lesson board
+  Needs: []
+  LockInputWhenInactive: 1
+  InputRoot: {fileID: 0}
+  AutoGrabRobots: 1
+  Chapter: 
+--- !u!114 &7446571836563128737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3893596150158494177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 120eb8eb64f54b7c954f099d878b2cf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SmartXR.Blocks::SmartXR.Blocks.DistanceActivation
+  WakeRadius: 2.5
+  SleepRadius: 3
+  Center: {fileID: 0}
+  IgnoreHeight: 1
+--- !u!114 &1160711173243076861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3893596150158494177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03e944dedbb34641b057f5c5123cbb5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SmartXR.Showcase.Tcs::SmartXR.Showcase.Tcs.LessonBoard
+  ChapterFile: 
+  BuildOnStart: 1

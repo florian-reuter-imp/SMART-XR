@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>unity_planner</name>
+  <version>0.0.1</version>
+  <description>Unity -> MoveIt planner node for SO-101 simulation.</description>
+
+  <maintainer email="florian.reuter@h-ka.de">Florian Reuter</maintainer>
+  <license>Apache-2.0</license>
+  <url type="repository">https://github.com/florian-reuter-imp/SMART-XR</url>
+
+  <!-- Core ROS2 -->
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+
+  <!-- MoveIt messages used by the action and service clients -->
+  <exec_depend>moveit_msgs</exec_depend>
+
+  <!-- Optional test dependencies -->
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

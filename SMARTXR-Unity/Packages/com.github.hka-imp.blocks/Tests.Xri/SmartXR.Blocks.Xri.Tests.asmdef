@@ -1,0 +1,27 @@
+{
+    "name": "SmartXR.Blocks.Xri.Tests",
+    "rootNamespace": "SmartXR.Blocks.Tests",
+    "references": [
+        "SmartXR.Blocks",
+        "SmartXR.Blocks.Xri",
+        "Unity.XR.Interaction.Toolkit",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "SMARTXR_XRI"
+    ],
+    "versionDefines": [
+        { "name": "com.unity.xr.interaction.toolkit", "expression": "3.0.0", "define": "SMARTXR_XRI" }
+    ],
+    "noEngineReferences": false
+}

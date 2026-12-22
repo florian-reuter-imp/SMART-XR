@@ -1,0 +1,88 @@
+{
+  "chapter": "Bauarten",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele – Bauarten",
+        "text": [
+          "Einen Überblick über die gängigen Bauarten von Industrierobotern bekommen.",
+          "Verstehen, wie die kinematische Struktur die Fähigkeiten bestimmt.",
+          "Bauarten mit typischen Anwendungen verbinden."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "SCARA-Roboter",
+        "text": [
+          "SCARA-Roboter sind in der Ebene steif und senkrecht nachgiebig — gemacht für flaches Greifen und Ablegen.",
+          "Sie sind waagerecht schnell und genau, haben aber wenig Weg nach oben.",
+          "Typisch: Montage, Verpacken, Kleinteilhandhabung."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Sechsachsige Gelenkarme",
+        "text": [
+          "Sechsachser ähneln einem menschlichen Arm, mit mehreren Drehgelenken hintereinander.",
+          "Sie sind sehr beweglich und kommen auch um Hindernisse herum.",
+          "Typisch: Schweißen, Handhaben, Maschinenbeschickung, anspruchsvolle Montage."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Delta- und Parallelroboter",
+        "text": [
+          "Deltaroboter arbeiten mit paralleler Kinematik und bewegen sehr wenig Masse.",
+          "Sie hängen meist über dem Arbeitsbereich und sind im schnellen Greifen unschlagbar.",
+          "Typisch: Lebensmittel, Verpackung, Sortieren."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Kollaborierende Roboter (Cobots)",
+        "text": [
+          "Cobots sind dafür gebaut, neben Menschen zu arbeiten — mit begrenzter Kraft und Geschwindigkeit.",
+          "Sie haben runde Formen, eingebaute Sensorik und eine einfache Bedienung.",
+          "Typisch: kleine Losgrößen, Assistenz, geteilte Arbeitsplätze."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Selbst ausprobieren – die Bibliothek",
+        "text": [
+          "Sieh dir am Tisch vor dir verschiedene Robotermodelle an und vergleiche Reichweite und Aufbau.",
+          "Wenn du genug gesehen hast, komm zurück an diesen Tisch und mach weiter."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – Bauarten",
+        "text": [
+          "SCARA, Sechsachser, Delta und Cobots decken einen Großteil der Anwendungen ab.",
+          "Die kinematische Struktur bestimmt Geschwindigkeit, Reichweite und Beweglichkeit.",
+          "Die Bibliothek in SMART-XR macht diese Unterschiede begreifbar."
+        ]
+      }
+    }
+  ]
+}

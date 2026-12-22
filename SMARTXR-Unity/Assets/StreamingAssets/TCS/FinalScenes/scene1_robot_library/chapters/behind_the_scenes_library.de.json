@@ -1,0 +1,78 @@
+{
+  "chapter": "Hinter den Kulissen – die Bibliothek",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele – hinter den Kulissen (Bibliothek)",
+        "text": [
+          "Verstehen, wie Roboter nach Unity kommen.",
+          "Sehen, wie URDF, Rueckwaertstransformation und Dienste im Container zusammenspielen.",
+          "Einen Ausblick darauf bekommen, wie Verhaltensbaeume gefuehrte Rundgaenge tragen koennten."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "URDF als Roboterbeschreibung",
+        "text": [
+          "URDF beschreibt Glieder, Gelenke und das Aussehen eines Roboters.",
+          "Solche Dateien lassen sich nach Unity holen und ergeben dort ein bewegliches Modell.",
+          "In SMART-XR ist der URDF-Importeur die Brücke von der Beschreibung zur Darstellung in XR."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Rückwärtstransformation in der Bibliothek",
+        "text": [
+          "Sie rechnet die Gelenkwinkel zu einer gewünschten Pose des Werkzeugs aus.",
+          "Sie kann in Unity laufen oder über MoveIt in einem Container.",
+          "In der Bibliothek dient sie vor allem dazu, Roboter zum Vorführen in Stellung zu bringen."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Docker und die Dienste dahinter",
+        "text": [
+          "Container bringen MoveIt, ROS-2-Brücken und Analysewerkzeuge mit.",
+          "Die Szene kann sie nach Kinematik oder Arbeitsraum fragen.",
+          "So bleibt die Rechenarbeit vom XR-Gerät fern und das Ergebnis trotzdem wiederholbar."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Ausblick - Verhaltensbaeume fuer Vorfuehrungen",
+        "text": [
+          "Geplant, noch nicht gebaut: Verhaltensbaeume, um Vorfuehrungen zu beschreiben.",
+          "Sie wuerden ruhige Bewegungen, Zeigen und Hervorheben steuern und Kamerafahrten, Roboterposen und Hinweise aneinanderreihen.",
+          "Gedacht ist an ein etabliertes Werkzeug (BehaviorTree.CPP mit Groot2) statt an eine Eigenbauloesung - dieselben Baeume liefen dann auch im ROS-Stapel."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – hinter den Kulissen (Bibliothek)",
+        "text": [
+          "URDF bringt die Modelle nach Unity.",
+          "Rueckwaertstransformation und MoveIt bringen sie in Stellung und erlauben Analysen.",
+          "Docker haelt die Dienste dahinter wiederholbar.",
+          "Verhaltensbaeume sind als naechster Baustein fuer gefuehrte Vorfuehrungen geplant."
+        ]
+      }
+    }
+  ]
+}

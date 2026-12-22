@@ -1,0 +1,66 @@
+{
+  "chapter": "Die ROS-Schnittstelle",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele: Die ROS-Schnittstelle",
+        "text": [
+          "Wissen, was ROS 2 in diesem Aufbau tut und was Unity tut.",
+          "Das Topic /joint_states kennen und wissen, wie Unity es einem Modell zuordnet.",
+          "Einer Bewegungsanfrage von den Wegpunkten bis zur ausgeführten Trajektorie folgen.",
+          "Die Statuszeile lesen und wissen, welcher Teil fehlt, wenn sich nichts bewegt."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "ROS ist die Quelle",
+        "text": [
+          "An diesem Stand kommt der Gelenkzustand aus ROS. Unity zeichnet ihn; nichts in der Szene rechnet den Zustand des Roboters selbst.",
+          "So ist die Arbeitsteilung auch in einer echten Zelle: Die Steuerung besitzt den Zustand, alles andere beobachtet ihn.",
+          "Läuft ROS nicht, steht der Arm still. Das ist richtiges Verhalten, und die Statuszeile sagt es."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Topics",
+        "text": [
+          "Das Topic /joint_states trägt Gelenknamen, Positionen und Geschwindigkeiten. Unity ordnet die Namen den Gelenken seines Modells zu.",
+          "Passen sie nicht, steht dort: null Gelenke zugeordnet. Namen sind der Vertrag zwischen dem URDF in ROS und dem Prefab in Unity; sie müssen Buchstabe für Buchstabe übereinstimmen.",
+          "Die Verbindung läuft über den ROS-TCP-Endpunkt, standardmäßig 127.0.0.1:10000. Ohne ihn kommt nichts an."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Planen in MoveIt",
+        "text": [
+          "In Unity gesetzte Wegpunkte gehen an ROS. Ein Planungsanstoß bittet MoveIt um eine Trajektorie durch sie. Sie kommt als Liste von Gelenkstellungen über der Zeit zurück.",
+          "Ausführen schickt sie an die Steuerung, und /joint_states zeigt dann den fahrenden Arm. Unity sendet und empfängt nur; es plant nicht.",
+          "MoveIt kann ablehnen: ein Punkt außer Reichweite, eine Kollision, ein Zeitablauf. Die Ablehnung ist die Antwort des Planers, kein Fehler in Unity."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Was schiefgehen kann",
+        "text": [
+          "Keine Verbindung: Der Endpunkt läuft nicht, oder die Adresse ist eine andere. Namen passen nicht: null Gelenke zugeordnet. Planer-Zeitablauf: Die Anfrage war zu schwer oder die Roboterbeschreibung falsch.",
+          "Die Statuszeile unter dem Text nennt die Stufe, die gescheitert ist. Erst lesen, dann anfassen.",
+          "Der Docker-Aufbau dafür steht in der ROS-Dokumentation des Projekts. Er ist ein eigener Stapel und nicht Teil der Schau."
+        ]
+      }
+    }
+  ]
+}

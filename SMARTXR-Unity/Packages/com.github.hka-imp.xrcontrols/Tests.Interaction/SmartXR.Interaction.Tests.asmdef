@@ -1,0 +1,28 @@
+{
+    "name": "SmartXR.Interaction.Tests",
+    "rootNamespace": "SmartXR.Interaction.Tests",
+    "references": [
+        "SmartXR.Interaction",
+        "SmartXR.Input",
+        "SmartXR.Blocks",
+        "SmartXR.Kinematics.Drives",
+        "Unity.InputSystem",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

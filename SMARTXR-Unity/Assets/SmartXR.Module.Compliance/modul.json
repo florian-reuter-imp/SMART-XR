@@ -1,0 +1,83 @@
+{
+  "name": "Compliance",
+  "beschreibung": "Nachgiebigkeitsellipsoid am Werkzeugpunkt. Zeigt richtungsabhaengig, wie weit ein Roboter unter Last nachgibt. Lange Achse = weiche Richtung.",
+  "fassung": "0.3.0",
+  "braucht": {
+    "pakete": [
+      "com.github.hka-imp.robotkinematics"
+    ],
+    "assemblies": [
+      "SmartXR.Kinematics",
+      "SmartXR.Kinematics.Visuals"
+    ],
+    "optional": [
+      {
+        "paket": "com.github.hka-imp.tcs",
+        "assembly": "SmartXR.Compliance.Tcs",
+        "stellt": [
+          "TeachingContentSystem"
+        ],
+        "wofuer": "Kurskapitel und die Uebung dazu (SceneActionHandler stiffness_comparison)",
+        "ohne": "Das Ellipsoid laeuft unveraendert, nur ohne Kursanbindung. Die Assembly verschwindet ueber defineConstraints SMARTXR_TCS."
+      }
+    ]
+  },
+  "vertraeglichkeit": {
+    "stufe": 1,
+    "stufe_bedeutet": "darstellend: braucht Unity und eine Pipeline, aber keine Eingabe und kein XR",
+    "unity": {
+      "entwickelt": "6000.3.11f1",
+      "mindestens": "2022.3",
+      "hoechstens": null,
+      "begruendung": "Benutzt aus UnityEngine nur Vector3, Pose, Mathf und MonoBehaviour. Keine API mit hoeherem Boden, nichts Veraltetes."
+    },
+    "pipeline": {
+      "akzeptiert": [
+        "urp",
+        "hdrp",
+        "builtin"
+      ],
+      "strategie": "laufzeitsuche",
+      "strategie_bedeutet": "Es wird kein Material mitgeliefert. VisualMaterial sucht den Shader zur Laufzeit ueber eine Namensliste, URP vor HDRP vor Built-in.",
+      "materialien": []
+    },
+    "farbraum": "beliebig",
+    "koordinaten": {
+      "einheit": "m",
+      "hoch": "y"
+    },
+    "xr": {
+      "braucht": false,
+      "begruendung": "Zeigt nur, bedient nichts. Laeuft in einer Desktopszene genauso wie in der Brille."
+    },
+    "eingaben": [],
+    "inhalt": {
+      "tcs": {
+        "optional": true,
+        "blocktypen": [
+          "Slide",
+          "SceneAction"
+        ],
+        "sprachen": [
+          "de",
+          "en"
+        ],
+        "handlungen": [
+          "stiffness_comparison"
+        ]
+      }
+    }
+  },
+  "prefab": "Compliance.prefab",
+  "tcs": [
+    "tcs/stiffness.json",
+    "tcs/stiffness.de.json"
+  ],
+  "einbau": [
+    "Paket aus braucht.pakete im Projektmanifest eintragen.",
+    "Diesen Ordner nach Assets/ kopieren.",
+    "Compliance.prefab in die Szene ziehen und unter den Roboter haengen.",
+    "Als Quelle fuer IKinematicState bei ComplianceField.Source eintragen: Der RobotController aus dem Kinematikpaket setzt den Vertrag seit 0.6.2 selbst um. Wer eine eigene Haltung fuehrt, setzt die Schnittstelle an einem eigenen MonoBehaviour um.",
+    "Nur mit TCS: tcs/*.json zu den Kapiteln legen, in course.json eintragen, und ComplianceComparisonAction aus Course/ neben die ComplianceEllipsoidView haengen. Die Komponente steht absichtlich nicht im Prefab -- ein Prefab, das ein Skript aus einer abschaltbaren Assembly nennt, haette ohne TCS ein fehlendes Skript."
+  ]
+}

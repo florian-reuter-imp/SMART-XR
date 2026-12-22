@@ -1,0 +1,66 @@
+{
+  "chapter": "Konfigurationen",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele: Konfigurationen",
+        "text": [
+          "Die acht Konfigurationen eines Sechsachsers kennen und wissen, wie sie heißen.",
+          "Verstehen, warum eine gerechnete Haltung nicht immer eine fahrbare ist.",
+          "Wissen, wie Gelenkgrenzen Haltungen wegschneiden, und warum das davon abhängt, wo das Werkzeug steht.",
+          "Die Zahl lesen, die der Stand zeigt, und wissen, was sie über den Roboter sagt."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Gleiche Lage, andere Haltung",
+        "text": [
+          "Ein Sechsachser erreicht eine Werkzeuglage in bis zu acht Haltungen: Schulter vorn oder hinten, Ellenbogen oben oder unten, Hand normal oder durchgeschlagen. Zwei mal zwei mal zwei.",
+          "Alle sind exakt. Das Werkzeug steht in jeder davon an derselben Stelle mit derselben Ausrichtung; nur der Arm dahinter ist anders.",
+          "Die geschlossene OPW-Lösung liefert alle acht auf einmal. Welche ein Roboter nimmt, ist eine Wahl, getroffen vom Programm oder von der Steuerung."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Gelenkgrenzen stehen nicht in der Geometrie",
+        "text": [
+          "Die geschlossene Form kennt die Längen des Arms, aber nicht seine Gelenkgrenzen. Eine Haltung kann sauber gerechnet und an der echten Maschine trotzdem unmöglich sein.",
+          "Achse 2 des KR 10 endet bei +45 Grad, Achse 3 bei 156. Eine Haltung, die mehr verlangt, ist nur geometrisch: Sie steht in der Zahl unten, wird aber nicht gefahren.",
+          "Deshalb trennt der Stand fahrbar von nur geometrisch. Die zweite Zahl ist das Datenblatt des Roboters, das mitspricht."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Warum der Kreis gewandert ist",
+        "text": [
+          "Über der Säule heißt Schulter hinten: Achse 1 um 180 Grad gedreht, und Achse 1 endet bei 170. Über der Säule waren deshalb nie mehr als zwei von acht fahrbar.",
+          "Neben der Säule passen beide Schulterlagen in die Grenzen. Der Stand hat einen Kreis gesucht, auf dem die Zahl so hoch wird, wie sie werden kann, und sagt auf der Tafel, was er gefunden hat.",
+          "Die Zahl hängt trotzdem am Punkt: Derselbe Kreis hat Stellen mit mehr und mit weniger fahrbaren Haltungen. Sieh zu, wie sie sich ändert, während das Ziel herumfährt."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Was man damit anfängt",
+        "text": [
+          "Ein Planer wählt eine Konfiguration und behält sie. Ein Wechsel mitten in der Bahn heißt eine Singularität durchfahren oder den Arm weit herumschwingen.",
+          "Der Aufbau einer Zelle entscheidet, welche Haltungen überhaupt zur Verfügung stehen: wo der Roboter zum Werkstück steht, welche Grenzen anstehen, wo die Kabel laufen.",
+          "Sagt ein Programm, ein Punkt sei unerreichbar, heißt das oft: unerreichbar in dieser Konfiguration. Eine andere Haltung oder ein anderer Platz für den Roboter kann es lösen."
+        ]
+      }
+    }
+  ]
+}

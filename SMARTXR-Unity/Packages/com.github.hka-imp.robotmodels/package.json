@@ -1,0 +1,20 @@
+{
+  "name": "com.github.hka-imp.robotmodels",
+  "version": "0.1.0",
+  "displayName": "SMART-XR Robotermodelle",
+  "description": "Die Robotermodelle, die SMART-XR mitliefern darf: ein Sechsachser (KUKA KR 10 R1100 sixx) und ein Fuenfachser (SO-101). Beide als Articulation Bodies, ohne Fremdlaufzeit, unter Resources/roboter und damit im Editor wie in jedem Build auffindbar. Herkunft und Lizenz jeder Datei stehen in NOTICE.md.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.0.3"
+  },
+  "keywords": [
+    "robotics",
+    "urdf",
+    "kuka",
+    "so-101",
+    "articulation-body"
+  ],
+  "author": {
+    "name": "Florian Reuter"
+  }
+}

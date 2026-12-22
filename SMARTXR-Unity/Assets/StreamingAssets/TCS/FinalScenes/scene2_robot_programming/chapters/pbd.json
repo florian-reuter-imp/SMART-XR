@@ -1,0 +1,89 @@
+{
+  "chapter": "Programming by Demonstration",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals – PbD",
+        "text": [
+          "Understand the idea of Programming by Demonstration (PbD).",
+          "See how waypoints are recorded from XR interactions.",
+          "Get an outlook on how PbD could feed data-driven methods like LeRobot."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "What is Programming by Demonstration?",
+        "text": [
+          "PbD means teaching the robot by showing motions instead of writing code first.",
+          "The user moves the robot (physically or in XR), and the system records waypoints.",
+          "These waypoints can later be converted into a robot program or used as training data."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Waypoints in SMART-XR",
+        "text": [
+          "In XR, you can move the robot’s end-effector along a path.",
+          "Each important pose can be stored as a waypoint with position, orientation, and timing.",
+          "These waypoints form the backbone of a pick-and-place or inspection routine."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Outlook - ROS 2 and LeRobot",
+        "text": [
+          "Already working: ROS 2 streams joint states and planned trajectories between Unity and the backend (see scene 3).",
+          "Planned, not built yet: feeding recorded trajectories into LeRobot as datasets for imitation learning.",
+          "That step would connect demonstrations in XR to control policies that later run on a real robot."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Try it Yourself – Recording a Path",
+        "text": [
+          "Guide the robot through a simple pick-and-place motion and record waypoints.",
+          "(interaction: record_waypoints)"
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Limits and Strengths of PbD",
+        "text": [
+          "PbD is intuitive and fast for simple tasks like pick-and-place.",
+          "It can be less precise for complex constraints or safety-critical motions.",
+          "Combining PbD with planning (MoveIt) and learning (LeRobot) can give the best of both worlds."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Summary – Programming by Demonstration",
+        "text": [
+          "PbD lets you teach robots by moving them instead of coding first.",
+          "Waypoints recorded in XR become a path the robot executes.",
+          "Turning those recordings into training data for LeRobot is the planned next step.",
+          "PbD is powerful but benefits from planning and safety-aware frameworks."
+        ]
+      }
+    }
+  ]
+}

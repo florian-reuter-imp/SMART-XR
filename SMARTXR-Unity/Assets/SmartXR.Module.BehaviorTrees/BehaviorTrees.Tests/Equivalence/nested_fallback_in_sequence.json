@@ -1,0 +1,59 @@
+{
+  "name": "nested_fallback_in_sequence",
+  "rule": "Nesting of SequenceNode and FallbackNode: each control node keeps its own current_child_idx_. When the inner Sequence completes it resets its children; the Fallback then succeeds and resets its children (including the failed condition); the outer Sequence moves on to the next child and keeps the Fallback at SUCCESS until it completes itself.",
+  "xml": "<root BTCPP_format=\"4\" main_tree_to_execute=\"MainTree\"><BehaviorTree ID=\"MainTree\"><Sequence name=\"Root\"><Fallback name=\"Get\"><CheckSignal name=\"Part?\" signal=\"part\"/><Sequence name=\"Spare\"><MoveToJoints name=\"Go spare\" joints=\"1;0;0;0;0\"/><Wait name=\"Settle\" seconds=\"1.0\"/></Sequence></Fallback><MoveToJoints name=\"Place\" joints=\"-1;0;0;0;0\"/></Sequence></BehaviorTree></root>",
+  "steps": [
+    {
+      "time": 0.0, "motion": "running", "signals": [ { "name": "part", "value": false } ],
+      "result": "RUNNING", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "RUNNING" },
+        { "name": "Get", "status": "RUNNING" },
+        { "name": "Part?", "status": "FAILURE" },
+        { "name": "Spare", "status": "RUNNING" },
+        { "name": "Go spare", "status": "RUNNING" },
+        { "name": "Settle", "status": "IDLE" },
+        { "name": "Place", "status": "IDLE" }
+      ]
+    },
+    {
+      "time": 1.0, "motion": "success", "signals": [],
+      "result": "RUNNING", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "RUNNING" },
+        { "name": "Get", "status": "RUNNING" },
+        { "name": "Part?", "status": "FAILURE" },
+        { "name": "Spare", "status": "RUNNING" },
+        { "name": "Go spare", "status": "SUCCESS" },
+        { "name": "Settle", "status": "RUNNING" },
+        { "name": "Place", "status": "IDLE" }
+      ]
+    },
+    {
+      "time": 2.0, "motion": "running", "signals": [],
+      "result": "RUNNING", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "RUNNING" },
+        { "name": "Get", "status": "SUCCESS" },
+        { "name": "Part?", "status": "IDLE" },
+        { "name": "Spare", "status": "IDLE" },
+        { "name": "Go spare", "status": "IDLE" },
+        { "name": "Settle", "status": "IDLE" },
+        { "name": "Place", "status": "RUNNING" }
+      ]
+    },
+    {
+      "time": 3.0, "motion": "success", "signals": [],
+      "result": "SUCCESS", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "IDLE" },
+        { "name": "Get", "status": "IDLE" },
+        { "name": "Part?", "status": "IDLE" },
+        { "name": "Spare", "status": "IDLE" },
+        { "name": "Go spare", "status": "IDLE" },
+        { "name": "Settle", "status": "IDLE" },
+        { "name": "Place", "status": "IDLE" }
+      ]
+    }
+  ]
+}

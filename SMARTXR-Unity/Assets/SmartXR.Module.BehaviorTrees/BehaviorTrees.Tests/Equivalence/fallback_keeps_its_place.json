@@ -1,0 +1,34 @@
+{
+  "name": "fallback_keeps_its_place",
+  "rule": "FallbackNode (fallback_node.cpp): ticks from current_child_idx_; a child that returned FAILURE is not ticked again while a later child is RUNNING, so a condition that turns true in between is not noticed. On SUCCESS, resetChildren() and return SUCCESS. Tree::tickRoot resets the root.",
+  "xml": "<root BTCPP_format=\"4\" main_tree_to_execute=\"MainTree\"><BehaviorTree ID=\"MainTree\"><Fallback name=\"Root\"><CheckSignal name=\"Ready?\" signal=\"ready\"/><MoveToJoints name=\"Fetch\" joints=\"0;0;0;0;0\"/></Fallback></BehaviorTree></root>",
+  "steps": [
+    {
+      "time": 0.0, "motion": "running", "signals": [ { "name": "ready", "value": false } ],
+      "result": "RUNNING", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "RUNNING" },
+        { "name": "Ready?", "status": "FAILURE" },
+        { "name": "Fetch", "status": "RUNNING" }
+      ]
+    },
+    {
+      "time": 1.0, "motion": "running", "signals": [ { "name": "ready", "value": true } ],
+      "result": "RUNNING", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "RUNNING" },
+        { "name": "Ready?", "status": "FAILURE" },
+        { "name": "Fetch", "status": "RUNNING" }
+      ]
+    },
+    {
+      "time": 2.0, "motion": "success", "signals": [],
+      "result": "SUCCESS", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "IDLE" },
+        { "name": "Ready?", "status": "IDLE" },
+        { "name": "Fetch", "status": "IDLE" }
+      ]
+    }
+  ]
+}

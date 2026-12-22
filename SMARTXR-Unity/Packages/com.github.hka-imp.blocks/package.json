@@ -1,0 +1,19 @@
+{
+  "name": "com.github.hka-imp.blocks",
+  "version": "0.2.0",
+  "displayName": "Feature Blocks",
+  "description": "Bausteine, die sich eine Szene teilen, ohne still um dieselben Dinge zu streiten. Ein zentraler Vermittler nimmt Ansprueche auf geteilte Ressourcen an (einen ROS-Arm, eine Hand, die Ebenen des Compositors), eine austauschbare Politik entscheidet, und wer warten muss, weiss auf wen. Uebergaben, die Zeit brauchen, laufen mit Zeitgrenze. Legt sich selbst an, ohne jede Abhaengigkeit.",
+  "unity": "6000.0",
+  "keywords": [
+    "arbiter",
+    "ownership",
+    "resources",
+    "feature-blocks",
+    "robotics",
+    "teaching"
+  ],
+  "author": {
+    "name": "Florian Reuter"
+  },
+  "dependencies": {}
+}

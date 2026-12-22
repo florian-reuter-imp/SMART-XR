@@ -1,0 +1,66 @@
+{
+  "chapter": "The ROS Interface",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Objectives: The ROS Interface",
+        "text": [
+          "Know what ROS 2 does in this setup and what Unity does.",
+          "Know the topic /joint_states and how Unity matches it to a model.",
+          "Follow a motion request from waypoints to an executed trajectory.",
+          "Read the status line and know which part is missing when something does not move."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "ROS is the source of truth",
+        "text": [
+          "At this station the joint state comes from ROS. Unity draws it; nothing in the scene computes the robot's state on its own.",
+          "That is the division of work in a real cell too: the controller owns the state, everything else observes it.",
+          "If ROS is not running, the arm stands still. That is correct behaviour, and the status line says so."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Topics",
+        "text": [
+          "The topic /joint_states carries joint names, positions and velocities. Unity matches the names to the joints of its model.",
+          "A mismatch shows as zero joints mapped. Names are the contract between the URDF in ROS and the prefab in Unity; they must agree letter for letter.",
+          "The connection runs over the ROS TCP endpoint, by default at 127.0.0.1:10000. Without it, nothing arrives."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Planning in MoveIt",
+        "text": [
+          "Waypoints set in Unity are sent to ROS. A planning trigger asks MoveIt for a trajectory through them. The trajectory comes back as a list of joint positions over time.",
+          "Execute sends it to the controller, and /joint_states then shows the arm moving. Unity only sends and receives; it does not plan.",
+          "MoveIt may refuse: a point out of reach, a collision, a timeout. The refusal is the planner's answer, not a Unity error."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "What can go wrong",
+        "text": [
+          "No connection: the endpoint is not running, or the address differs. Names mismatch: zero joints mapped. Planner timeout: the request was too hard or the robot description is wrong.",
+          "The status line below the text names the stage that failed. Read it before touching anything.",
+          "The Docker setup for this is in the project's ROS documentation. It is a stack of its own and not part of the showcase."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "name": "BehaviorTrees",
+  "beschreibung": "Ablaeufe als Verhaltensbaum bauen, ausfuehren und beim Laufen zusehen. Das Baum-XML ist das Austauschformat, nicht ein Editor.",
+  "fassung": "0.1.0",
+  "braucht": {
+    "pakete": [],
+    "assemblies": [],
+    "optional": [
+      {
+        "paket": "com.unity.robotics.ros-tcp-connector",
+        "assembly": "SmartXR.BehaviorTrees.Ros",
+        "stellt": [
+          "SmartXR.Blocks",
+          "SmartXR.Ros.Service",
+          "Unity.Robotics.ROSTCPConnector",
+          "Unity.Robotics.ROSTCPConnector.Messages",
+          "Unity.Robotics.ROSTCPConnector.MessageGeneration"
+        ],
+        "wofuer": "Ausfuehrung im ROS-Stapel mit BehaviorTree.CPP, Status ueber ROS-Themen. Braucht dazu das Modul Ros (Assembly SmartXR.Ros.Service: Verbindung, Namensraum, ein Besitzer fuer den Arm) und das Paket com.github.hka-imp.blocks.",
+        "ohne": "Der Ablauf rechnet in Unity (LocalBtRunner). Bauen, Starten und Zusehen funktionieren unveraendert."
+      },
+      {
+        "paket": "io.realvirtual.starter",
+        "assembly": "SmartXR.BehaviorTrees.Realvirtual",
+        "stellt": [
+          "realvirtual.base"
+        ],
+        "wofuer": "Signale aus realvirtual-Sensoren und PLC-Bausteinen",
+        "ohne": "Signale kommen aus Ausloeseberichen (BtColliderSignal) statt aus realvirtual-Sensoren."
+      },
+      {
+        "paket": "com.github.hka-imp.tcs",
+        "assembly": "SmartXR.BehaviorTrees.Tcs",
+        "stellt": [
+          "TeachingContentSystem"
+        ],
+        "wofuer": "Kurskapitel und die Uebung dazu (SceneActionHandler behavior_tree_exercise)",
+        "ohne": "Der Editor laeuft unveraendert, nur ohne Kursanbindung."
+      },
+      {
+        "paket": "com.github.hka-imp.showcase",
+        "assembly": "SmartXR.BehaviorTrees.Showcase",
+        "stellt": [
+          "SmartXR.Showcase",
+          "SmartXR.Kinematics",
+          "SmartXR.Kinematics.Drives",
+          "SmartXR.Kinematics.Visuals",
+          "Unity.TextMeshPro"
+        ],
+        "wofuer": "Der Stand 'Behavior trees' im Ring der Schau: ein kleiner Baum, ausgefuehrt vom LocalBtRunner, als Bild auf einem Pult, mit dem Modell der Schau als Bewegungsziel. Die Kinematik-Assemblies kommen mit dem Paket showcase, das auf robotkinematics aufbaut; gebraucht werden sie nur in dieser Schicht (Gelenkgrenzen, Material fuer das Teil im Greifer).",
+        "ohne": "Der Kern laeuft unveraendert. Die Assembly verschwindet ueber defineConstraints SMARTXR_SHOWCASE und SMARTXR_TMP."
+      }
+    ]
+  },
+  "vertraeglichkeit": {
+    "stufe": 1,
+    "stufe_bedeutet": "darstellend: Unity und eine Oberflaeche, keine Eingabeaktionen, kein XR",
+    "unity": {
+      "entwickelt": "6000.3.11f1",
+      "mindestens": "2023.1",
+      "hoechstens": null,
+      "begruendung": "Die Oberflaeche nutzt UI Toolkit (UIDocument, ab 2021.2). Der Boden liegt aber bei 2023.1, und zwar wegen der optionalen realvirtual-Bruecke: RealvirtualSignalBridge benutzt FindObjectsByType und FindObjectsSortMode. Der Kern ohne diese Bruecke kaeme mit 2022.3 aus -- die Zusicherung nennt bewusst den hoeheren Wert, weil der Ordner als Ganzes kopiert wird."
+    },
+    "pipeline": {
+      "akzeptiert": [
+        "urp",
+        "hdrp",
+        "builtin"
+      ],
+      "strategie": "keine",
+      "strategie_bedeutet": "Der Kern zeichnet nichts im Raum. Die Oberflaeche ist UI Toolkit und damit von der Renderpipeline unabhaengig. Nur der optionale Stand der Schau zeichnet im Raum, mit uGUI und dem Material aus robotkinematics (VisualMaterial.Unlit); er bringt kein eigenes mit.",
+      "materialien": []
+    },
+    "farbraum": "beliebig",
+    "koordinaten": {
+      "einheit": "m",
+      "hoch": "y"
+    },
+    "xr": {
+      "braucht": false,
+      "begruendung": "Die Tafel wird mit Maus oder mit dem XRI-Zeiger bedient; das Modul selbst kennt weder das eine noch das andere."
+    },
+    "eingaben": [],
+    "inhalt": {
+      "tcs": {
+        "optional": true,
+        "blocktypen": [
+          "Slide",
+          "SceneAction"
+        ],
+        "sprachen": [
+          "de",
+          "en"
+        ],
+        "handlungen": [
+          "behavior_tree_exercise"
+        ]
+      }
+    }
+  },
+  "prefab": "BehaviorTrees.prefab",
+  "tcs": [
+    "tcs/behavior_trees.json",
+    "tcs/behavior_trees.de.json"
+  ],
+  "einbau": [
+    "Diesen Ordner nach Assets/ kopieren. Pflichtabhaengigkeiten gibt es keine.",
+    "BehaviorTrees.prefab in die Szene ziehen; es bringt UIDocument und BtEditorPanel mit. Bei UIDocument die eigenen PanelSettings eintragen: Die sind ein Projektobjekt und liegen deshalb nicht im Modul.",
+    "Ohne weiteres Zutun rechnet der Ablauf in Unity (LocalBtRunner).",
+    "Mit ROS: ros-tcp-connector eintragen, dann uebernimmt RosBtBackend und der Baum laeuft im Stapel mit BehaviorTree.CPP.",
+    "Mit realvirtual: RealvirtualSignalBridge verbindet Sensoren und PLC-Bausteine mit den Signalen des Baums.",
+    "Nur mit TCS: tcs/*.json zu den Kapiteln legen und den Handler aus Course/ neben das BtEditorPanel haengen."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+    "name": "SmartXR.Jacobian.Tcs",
+    "rootNamespace": "SmartXR.Jacobian.Tcs",
+    "references": [
+        "SmartXR.Jacobian",
+        "SmartXR.Kinematics",
+        "TeachingContentSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_TCS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.github.hka-imp.tcs",
+            "expression": "",
+            "define": "SMARTXR_TCS"
+        }
+    ],
+    "noEngineReferences": false
+}

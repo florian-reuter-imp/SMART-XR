@@ -1,0 +1,66 @@
+{
+  "chapter": "Five-Axis Arms",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Objectives: Five-Axis Arms",
+        "text": [
+          "Know what a five-axis arm can and cannot do.",
+          "Understand which degree of freedom is missing and why.",
+          "Know how a solver handles the missing axis: it keeps position, pitch and roll and gives up the yaw.",
+          "Read the residual angle on the board and know that it is a property, not an error."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "One axis short",
+        "text": [
+          "A pose has six numbers: three for the position, three for the orientation. Five joints give five numbers. One direction of the pose has to give way.",
+          "For the SO-101 it is the rotation about the vertical through the tool point, the yaw. The arm can bring its tool to a point and tilt it, but it cannot turn it about that vertical without moving the point.",
+          "That is not a weakness of the model. It is the design, and every five-axis arm has a direction like this."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "What the solver does",
+        "text": [
+          "With five axes you have to decide what to give up. This solver keeps position, pitch and roll and gives up the yaw: it is given five conditions instead of six, and the yaw is never demanded.",
+          "Five conditions for five joints: the problem is exactly determined, so the wrist axes always take part. The position comes first; if pitch or roll hit a joint limit, they come as close as they can and the solver reports how far off they are.",
+          "It never pretends. A solver that reports success with a wrong orientation would be worse than one that says: point reached, 23 degrees of yaw given up."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Why Target and Reached differ",
+        "text": [
+          "The yellow sphere is the desired pose, the frame called Reached is the nearest pose the arm can take. They differ by exactly the dropped yaw, shown as the orange wedge about the blue vertical line.",
+          "Below the text the number is given: the residual does not go to zero, however well the solver computes. On the six-axis arm next door the same residual disappears.",
+          "This is the statement of the station. If the two frames ever lay apart by a distance, that would be an error; apart by an angle about the vertical is the design."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "When five is enough",
+        "text": [
+          "Many tasks are symmetric about the tool axis: drilling, screwing, picking with a round gripper. They do not need the yaw, and a five-axis arm does them as well as a six-axis one.",
+          "That is why such arms exist: cheaper, lighter, simpler. The price is paid in tasks that do need the sixth number.",
+          "A planner must know this. A path that asks for yaw at every point cannot be followed; a planner that drops the yaw deliberately can."
+        ]
+      }
+    }
+  ]
+}

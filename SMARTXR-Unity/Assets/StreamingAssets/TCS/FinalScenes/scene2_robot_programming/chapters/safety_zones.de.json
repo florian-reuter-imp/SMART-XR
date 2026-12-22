@@ -1,0 +1,75 @@
+{
+  "chapter": "Schutzbereiche",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele – Schutzbereiche",
+        "text": [
+          "Verstehen, wozu es Schutzbereiche um Roboter gibt.",
+          "Sehen, wie sie mit Reichweite und Risiko zusammenhängen.",
+          "Erkennen, wie ihre Darstellung beim Lernen hilft."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Was sind Schutzbereiche?",
+        "text": [
+          "Schutzbereiche legen fest, wo Menschen sich nur eingeschränkt aufhalten dürfen.",
+          "Grundlage sind Normen, Gefährdungsbeurteilungen und die Fähigkeiten des Roboters.",
+          "Unterschieden werden etwa gesperrter, gesicherter und gemeinsam genutzter Bereich."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Schutzbereiche und Bewegung",
+        "text": [
+          "Geschwindigkeit, Traglast und Werkzeugform bestimmen die nötigen Abstände.",
+          "Bereiche können fest sein oder sich mit der Stellung des Roboters ändern.",
+          "In XR lassen sie sich als Hüllen um Roboter und Arbeitsraum darstellen."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Woher die Bereiche kommen",
+        "text": [
+          "Sie ergeben sich aus Reichweite, Geschwindigkeitsgrenzen und Risikomodellen.",
+          "Externe Werkzeuge wie OC1 können fertige Definitionen liefern, die in XR übernommen werden.",
+          "In SMART-XR sind sie zum Verstehen gedacht und ersetzen keine echte Sicherheitstechnik."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Selbst ausprobieren – Schutzbereiche ansehen",
+        "text": [
+          "Sieh dir die Zelle an und beobachte, wie die Bereiche mit Reichweite und möglichen Kollisionen zusammenhängen. (interaction: safety_zone_inspection)"
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – Schutzbereiche",
+        "text": [
+          "Schutzbereiche regeln, wo Menschen sich gefahrlos aufhalten können.",
+          "Sie hängen von den Fähigkeiten des Roboters und der Gefährdungsbeurteilung ab.",
+          "XR macht sie sichtbar und damit begreifbar."
+        ]
+      }
+    }
+  ]
+}

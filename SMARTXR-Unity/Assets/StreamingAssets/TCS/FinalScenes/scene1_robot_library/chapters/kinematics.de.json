@@ -1,0 +1,122 @@
+{
+  "chapter": "Kinematik",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele – Kinematik",
+        "text": [
+          "Verstehen, was Kinematik in der Robotik bedeutet und warum sie wichtig ist.",
+          "Lernen, wie Gelenkwerte mit der Pose des Werkzeugs zusammenhängen.",
+          "Vorwärts- und Rückwärtstransformation auseinanderhalten.",
+          "Den Unterschied zwischen Gelenkraum und kartesischem Raum erkennen."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Was ist Kinematik?",
+        "text": [
+          "Kinematik beschreibt die Bewegung eines Roboters, ohne Kräfte, Massen oder Momente zu betrachten.",
+          "Es geht um den geometrischen Zusammenhang zwischen den Gelenken und der daraus folgenden Pose des Werkzeugs.",
+          "Sie erklärt, wie eine Gelenkstellung zu einer bestimmten Lage und Ausrichtung des Werkzeugs führt.",
+          "Damit ist sie eine der Grundlagen, um Roboterbewegung zu verstehen und zu programmieren."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Vorwärtstransformation",
+        "text": [
+          "Die Vorwärtstransformation führt vom Gelenkraum in den kartesischen Raum.",
+          "Sind die Gelenkwerte bekannt, lässt sich die Pose des Werkzeugs berechnen.",
+          "Zu dieser Pose gehören Lage und Ausrichtung im Raum.",
+          "Sie beantwortet also: „Wo steht das Werkzeug, wenn ich die Gelenkstellung kenne?“"
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Wozu die Vorwärtstransformation gut ist",
+        "text": [
+          "Sie liefert während der Bewegung die aktuelle Pose des Werkzeugs.",
+          "Gebraucht wird sie in Simulation, Darstellung, Überwachung und Regelung.",
+          "Immer wenn sich ein Roboter bewegt, bestimmen die Gelenkwerte die tatsächliche Lage im Raum.",
+          "Die Vorwärtstransformation ist das Bindeglied, das diese Lage sichtbar und nachvollziehbar macht."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Rückwärtstransformation",
+        "text": [
+          "Die Rückwärtstransformation führt vom kartesischen Raum zurück in den Gelenkraum.",
+          "Sie beginnt nicht bei den Gelenkwerten, sondern bei der gewünschten Pose des Werkzeugs.",
+          "Gesucht ist die Gelenkstellung, mit der der Roboter diese Pose einnimmt.",
+          "Sie beantwortet also: „Wie müssen die Gelenke stehen, damit das Werkzeug dort ankommt?“"
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Warum die Rückwärtstransformation schwierig ist",
+        "text": [
+          "Sie ist in der Regel aufwendiger als die Vorwärtstransformation.",
+          "Manche Posen sind unerreichbar, weil sie außerhalb der Möglichkeiten liegen oder Gelenkgrenzen verletzen.",
+          "Andere haben mehrere gültige Lösungen: Dieselbe Pose lässt sich mit verschiedenen Stellungen einnehmen.",
+          "Deshalb ist sie ein Kernthema beim Programmieren und Planen von Bewegungen."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Gelenkraum und kartesischer Raum",
+        "text": [
+          "Der Gelenkraum beschreibt den Roboter über seine einzelnen Gelenkwerte, also Winkel oder Wege.",
+          "Der kartesische Raum beschreibt das Werkzeug über Lage und Ausrichtung im Arbeitsbereich.",
+          "Beides beschreibt denselben Zustand, nur aus verschiedenen Blickwinkeln.",
+          "Vorwärts- und Rückwärtstransformation verbinden die beiden Räume miteinander."
+        ]
+      }
+    },
+    {
+      "id": "slide_008",
+      "type": "Slide",
+      "data": {
+        "title": "Warum das in der Praxis zählt",
+        "text": [
+          "Aufgaben werden meist im kartesischen Raum formuliert, etwa wenn ein Werkzeug einen Punkt erreichen soll.",
+          "Gesteuert wird der Roboter aber über seine Gelenke — das Ziel muss also übersetzt werden.",
+          "Deshalb braucht es beide Richtungen für Bahnplanung und Steuerung.",
+          "Wer diesen Zusammenhang versteht, kommt mit Industrierobotern, Simulationen und XR-Anwendungen zurecht."
+        ]
+      }
+    },
+    {
+      "id": "slide_009",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – Kinematik",
+        "text": [
+          "Kinematik beschreibt den geometrischen Zusammenhang zwischen Gelenken und Werkzeugpose.",
+          "Die Vorwärtstransformation führt von bekannten Gelenkwerten zur Pose.",
+          "Die Rückwärtstransformation führt von der gewünschten Pose zu den Gelenkwerten.",
+          "Zusammen sind sie die Grundlage dafür, Roboterbewegung zu verstehen und zu planen."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "chapter": "Arbeitsraum",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele — Arbeitsraum",
+        "text": [
+          "Erreichbaren und geschickten Arbeitsraum unterscheiden können.",
+          "Wissen, woher das Loch in der Mitte eines Arbeitsraumdiagramms kommt.",
+          "Verstehen, warum eine Hülle im Inneren lügen kann.",
+          "Einschätzen können, wann eine Hülle gebacken werden muss und wann man rechnen darf."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Was der Arbeitsraum ist",
+        "text": [
+          "Die Menge aller Punkte, die das Werkzeug erreichen kann.",
+          "Das klingt nach einer Kugel um den Roboter, ist aber keine: Der Arm hat feste Längen, also eine äußere und eine innere Grenze.",
+          "Und er hat Achsgrenzen, also Stellungen, die er geometrisch einnehmen könnte und mechanisch nicht darf.",
+          "Die Form, die am Ende herauskommt, ist das Ergebnis aus beidem — und sie ist weniger rund, als man erwartet."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Zwei Begriffe, die oft verwechselt werden",
+        "text": [
+          "ERREICHBARER Arbeitsraum: Der Punkt zählt, wenn das Werkzeug ihn in mindestens einer Ausrichtung erreicht. Das ist die größere Menge und das, was man meint, wenn man „Reichweite\" sagt.",
+          "GESCHICKTER Arbeitsraum: Der Punkt zählt nur, wenn das Werkzeug ihn in jeder gewünschten Ausrichtung erreicht. Das ist die kleinere Menge.",
+          "Der Unterschied ist nicht akademisch. Zum Schweißen muss der Brenner in einem bestimmten Winkel stehen — da hilft es nicht, dass die Spitze irgendwie hinkommt.",
+          "Dazwischen liegt der Normalfall: „hinkommen mit einer Neigung bis 30 Grad\". Das ist meist die Frage, die eine Anwendung wirklich stellt."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Das Loch in der Mitte — und woher es kommt",
+        "text": [
+          "Jedes Datenblatt zeigt einen Arbeitsraum mit einem Hohlraum nahe der Hochachse. Die übliche Erklärung: Der Arm kann dort nicht hineingreifen.",
+          "Das ist nicht der Grund. Rechnet man dieselbe Geometrie OHNE Achsgrenzen durch, verschwindet der Hohlraum fast vollständig — der Arm klappt sich durch, und von den acht Konfigurationen eines Sechsachsers genügt eine.",
+          "Erst mit den Achsgrenzen des Modells erscheint das Loch. Die Stellungen, die in die Mitte griffen, verlangen Winkel, die der Roboter nicht fahren darf.",
+          "Das Loch ist also keine Eigenschaft des Arms, sondern seiner Grenzen. Beides ist in ReachabilityEnvelopeTests nachgerechnet, in beide Richtungen."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Warum eine Hülle im Inneren lügen kann",
+        "text": [
+          "Eine Hülle speichert je Richtung eine Weite. Das beschreibt nur eine sternförmige Menge: eine, bei der jeder Punkt vom Fuß aus auf gerader Linie erreichbar ist.",
+          "Für die Frage „reicht der Roboter dorthin?\" ist das richtig — gesucht ist die äußere Grenze.",
+          "Für die Frage „ist dieser Punkt im Inneren erreichbar?\" ist es zu optimistisch: Alles unter der äußeren Grenze gilt als voll, auch das Loch.",
+          "Deshalb gibt es neben der Hülle die direkte Abfrage eines einzelnen Punktes. Wer sicher sein muss, fragt den Punkt und nicht die Hülle."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Von außen nach innen suchen",
+        "text": [
+          "Für jede Richtung wird die Weite gesucht, bis zu der sie trägt. Naheliegend wäre: vom Fuß nach außen tasten und beim ersten unerreichbaren Punkt anhalten.",
+          "Das findet die falsche Grenze. Nahe der Hochachse liegt der Hohlraum innen — die Suche hält dort an und meldet den Rand des Lochs statt der Hülle.",
+          "Das Ergebnis wäre eine Hülle, die zur Mitte hin einbricht. Und es wäre kein Randfall, sondern der Normalfall.",
+          "Also läuft die Suche von der größten Weite nach innen und hält beim ersten erreichbaren Punkt an. Erst dann wird halbiert."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Warum gebacken und nicht gerechnet",
+        "text": [
+          "Eine Hülle in den üblichen Maßen — 48 Richtungen rundherum, 24 von Pol zu Pol, 35 Weiten je Richtung — kostet rund 40 000 Rückwärtstransformationen.",
+          "Im Editor sind das Sekunden. Pro Bild ist es undenkbar.",
+          "Mit einem Kegel aus hundert Ausrichtungen werden es vier Millionen. Dann sind es Minuten, und das ist der Grund, warum die geschätzte Zahl im Editor über dem Knopf steht.",
+          "Also: einmal rechnen, als Netz ablegen, zur Laufzeit nur noch ein- und ausblenden."
+        ]
+      }
+    },
+    {
+      "id": "slide_008",
+      "type": "SceneAction",
+      "data": {
+        "action": "workspace_exploration",
+        "autoAdvance": false,
+        "title": "Selbst ausprobieren — die Hülle ein- und ausblenden",
+        "text": [
+          "Blende die Arbeitsraumhülle ein und fahre den Roboter an ihren Rand.",
+          "Achte auf die Mitte über dem Sockel: Die Hülle ist dort geschlossen, der Roboter kommt aber nicht hin. Das ist die Sternform, von der Folie 5 sprach — kein Fehler, sondern eine bekannte Grenze der Darstellung.",
+          "Fahre dann an den äußeren Rand und versuche, das Werkzeug zu drehen, ohne die Spitze zu bewegen. Am Rand geht das nicht mehr: Dort endet der geschickte Arbeitsraum, obwohl der erreichbare noch weitergeht.",
+          "Erledigt ist die Übung, wenn du die Hülle einmal ein- und wieder ausgeblendet hast."
+        ]
+      }
+    }
+  ]
+}

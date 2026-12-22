@@ -1,0 +1,111 @@
+{
+  "chapter": "Safety Zones",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Objectives — Safety Zones",
+        "text": [
+          "Tell a slow zone from a stop zone, and know why there are two stages.",
+          "Understand why overlapping zones have to be counted rather than switched.",
+          "Know that \"slowing the robot down\" means different things for different kinds of drive.",
+          "Recognise why you must not simply brake in the middle of a point-to-point move."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Two stages, not one",
+        "text": [
+          "The slow zone brakes, the stop zone halts. Why not just halt every time?",
+          "Because a robot that stops whenever somebody walks past does not produce — and because a person who keeps stopping it will eventually find a way around the zone. A safety measure people work around is not one.",
+          "The grading follows from the physics: distance and speed belong together. Someone further away may be approached faster, because the braking distance is sufficient.",
+          "In the standards on human–robot collaboration this principle is called speed and separation monitoring. It is one of several modes of operation — alongside the safety-rated monitored stop, hand guiding, and power and force limiting."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Zones are counted, not switched",
+        "text": [
+          "The obvious approach: set a flag when someone enters a zone, clear it when they leave.",
+          "That breaks as soon as two zones overlap. You enter zone A, then zone B, then leave A — and the flag is cleared although you are still in B.",
+          "So entries and exits are counted. The stage is only clear once the counter reaches zero.",
+          "The same holds for several people in one zone. The counter cannot tell \"two zones, one person\" from \"one zone, two people\" — and that is right, because the behaviour should be the same either way."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "\"Braking\" means two different things",
+        "text": [
+          "There are two ways a joint can be set in motion — and they need different brakes.",
+          "AN AUTONOMOUS DRIVE takes a target and travels there by itself, at its own speed. Commanding the setpoint more slowly achieves nothing — the drive already knows its target and keeps going. Here you have to reach into its speed.",
+          "A SETPOINT FOLLOWER goes wherever somebody puts it each frame. Here \"command more slowly\" is exactly the same thing as \"move more slowly\" — reaching into its speed as well would brake twice.",
+          "A safety component therefore has to take both routes: brake the path, which always works, and additionally those joints that can be braked. Take only one route and half the fleet does not slow down at all."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Where almost everyone stumbles",
+        "text": [
+          "You must not brake in the middle of a point-to-point move.",
+          "In such a move each axis gets a target and travels there by itself. That they all arrive together depends on the speeds set when the move STARTED.",
+          "Brake halfway through and the axes drift apart — and the tool point takes a different route than planned. In a safety zone an unexpected route is the last thing you want.",
+          "So: finish the current segment at the old speed, brake from the next target onwards. On a linear move and with setpoint followers there is nothing to drift apart — there, braking is immediate."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "After a stop it stays stopped",
+        "text": [
+          "Step out of the stop zone and into the slow zone and the stop zone is clear — so the robot would be allowed to set off slowly.",
+          "It does not. Only once both zones are clear does it continue.",
+          "The reason: someone stepping from the stop zone into the slow zone is still in the way. A robot that starts moving at exactly that moment is precisely the behaviour a safety zone exists to prevent.",
+          "This is deliberately stricter than necessary. With safety the stricter reading is the right one as long as it stays explainable — and \"it moves once you are out\" is explainable."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Why you can see the zones here",
+        "text": [
+          "In reality you cannot. A laser scanner draws a boundary that is invisible — and that is exactly why people get surprised inside cells.",
+          "In a teaching scene the opposite choice is right: show it first, so that the connection between boundary and behaviour can be learned.",
+          "That is also why the zones can be hidden. Hiding does not switch them off — they keep working, you just cannot see them.",
+          "Anyone who confuses visibility with effectiveness has not understood the zone. Noticing that for yourself is worth more than a slide about it."
+        ]
+      }
+    },
+    {
+      "id": "slide_008",
+      "type": "SceneAction",
+      "data": {
+        "action": "safety_zone_exploration",
+        "autoAdvance": false,
+        "title": "Try it — walk through the zones",
+        "text": [
+          "Let the robot run a path and step into the slow zone. Notice that it does not slow down immediately if a point-to-point move is under way — it finishes the segment first.",
+          "Then step into the stop zone. It halts.",
+          "Now the interesting step: go back from the stop zone into the slow zone. The stop zone is clear — but it does not set off. Only once you leave both does it continue.",
+          "The exercise counts as done once you have occupied both zones and seen that transition from stop to slow."
+        ]
+      }
+    }
+  ]
+}

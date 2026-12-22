@@ -1,0 +1,66 @@
+{
+  "chapter": "The Robot Library",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Objectives: The Robot Library",
+        "text": [
+          "Know what a robot prefab has to bring so the library can use it.",
+          "Know what is read off the model and what is never written down.",
+          "Know how to add a robot and what the catalogue then shows.",
+          "Read the line below the text: joints, drive, tool point, extent."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "A prefab, not a configuration",
+        "text": [
+          "The library instantiates a prefab. A controller then reads the kinematic chain from the Articulation Bodies the URDF import created.",
+          "The tool point is found by name, a five-axis arm is recognised from its structure. No table says which joint is which.",
+          "That is why swapping the prefab is enough: the same scene, a different robot, and everything downstream adapts."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Read off, not written down",
+        "text": [
+          "Joint count, axes and limits come from the URDF import. Lengths come from the transforms. The closed-form parameters are derived from the chain and checked against it.",
+          "Nothing is hand-entered. A hand-entered table would be the first thing to go stale when a model changes.",
+          "The line below the text is the proof: it says what was found, not what someone wrote."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Adding a robot",
+        "text": [
+          "Import the URDF so that a prefab with Articulation Bodies results. Put the prefab under Resources/roboter, or into the robot bundle for a build.",
+          "It then appears in the catalogue with a picture rendered from the model itself when the station wakes. Nobody draws a picture.",
+          "Two robots are included. The catalogue grows with the library, and the way to fill it is this one."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "What the catalogue shows and hides",
+        "text": [
+          "Missing materials are healed so that nothing is pink. Bundled control scripts from the importer are removed so that the keyboard does not move the arm.",
+          "A prefab without meshes is still listed, and the line says so: nothing visible. A prefab without a readable chain is listed with the reason.",
+          "Where the models come from and which licences they carry is in the project's documentation on fetching robots."
+        ]
+      }
+    }
+  ]
+}

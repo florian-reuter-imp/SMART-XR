@@ -1,0 +1,114 @@
+{
+  "chapter": "Steifigkeit und Stellungen",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele – Steifigkeit",
+        "text": [
+          "Verstehen, wie die Stellung des Roboters seine Steifigkeit beeinflusst.",
+          "Sehen, was Steifigkeit mit Genauigkeit und Ruhe zu tun hat.",
+          "Das Ellipsoid richtig lesen können – und wissen, warum es gelesen werden muss.",
+          "Die Steifigkeit mit Entscheidungen beim Programmieren verbinden."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Was ist Steifigkeit?",
+        "text": [
+          "Steifigkeit beschreibt, wie stark sich ein Aufbau unter Last verformt.",
+          "Beim Roboter hängt sie von der Gelenkstellung, der Bauweise und der Last ab.",
+          "Geringe Steifigkeit führt zu Auslenkung, Schwingungen und schlechter Genauigkeit."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Steifigkeit hängt an der Stellung",
+        "text": [
+          "Manche Stellungen sind mechanisch deutlich tragfähiger als andere.",
+          "Weit gestreckte Posen sind meist weicher als kompakte.",
+          "Und sie ist nicht in jede Richtung gleich: In derselben Pose kann der Roboter nach vorn weich und nach oben steif sein.",
+          "Beim Programmieren gehört die Steifigkeit in die Wahl der Anfahr- und Arbeitsposen."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Das Ellipsoid – so wird es hier gelesen",
+        "text": [
+          "Das Ellipsoid am Werkzeugpunkt zeigt die Richtungsabhängigkeit auf einen Blick.",
+          "LANGE ACHSE = WEICHE RICHTUNG. Dort gibt der Roboter unter Last am meisten nach.",
+          "Kurze Achse = steife Richtung. Dort hält er die Position am besten.",
+          "Merkhilfe: Das Ellipsoid ist die Menge aller Auslenkungen, die eine Kraft gleichen Betrags in beliebiger Richtung hervorruft. Wo es weit hinausreicht, weicht das Werkzeug weit aus.",
+          "Die Werte sind stark überhöht dargestellt: In Wirklichkeit geht es um Zehntelmillimeter."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Vorsicht: Das ist eine Festlegung, keine Tatsache",
+        "text": [
+          "Die Physik liefert zwei Matrizen: die Nachgiebigkeit C (Weg je Kraft) und die Steifigkeit K = C⁻¹ (Kraft je Weg).",
+          "Aus jeder lässt sich ein Ellipsoid zeichnen – und zwar auf je zwei Weisen. Zwei der vier Ergebnisse bedeuten das Gegenteil der anderen zwei.",
+          "Der häufigste Denkfehler: „Wir zeichnen die Steifigkeitsmatrix, also ist die lange Achse die steife.“ Das ist falsch. Eine Niveaumenge einer quadratischen Form ist dort groß, wo die Form klein ist.",
+          "δᵀKδ = const beschreibt also eine Fläche, die in der weichen Richtung weit hinausreicht – obwohl K darin steht.",
+          "Deshalb: Bei jeder Darstellung, die Ihnen begegnet, erst nach der Festlegung fragen. In diesem Kurs ist die lange Achse immer die weiche."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Zwei Lesarten derselben Physik",
+        "text": [
+          "Lesart Auslenkung: Halbachse proportional zur Nachgiebigkeit. Direkt ablesbar – „bei 100 N weicht er hier 0,3 mm aus.“",
+          "Lesart Energie: Halbachse proportional zur Wurzel der Nachgiebigkeit. Die in Lehrbüchern übliche Form, Fläche gleicher Formänderungsenergie.",
+          "Beide haben die lange Achse in der weichen Richtung – sie zeigen den Unterschied nur unterschiedlich stark.",
+          "Ein Verhältnis von 100 zwischen weichster und steifster Richtung erscheint in der Energielesart als 10. Dasselbe Ellipsoid sieht einmal dramatisch und einmal harmlos aus.",
+          "Beim Umschalten im Versuch gut zu beobachten: Die Form ändert sich, die Richtungen bleiben."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "SceneAction",
+      "data": {
+        "action": "stiffness_comparison",
+        "autoAdvance": false,
+        "title": "Selbst ausprobieren – die beiden Lesarten",
+        "text": [
+          "Schalte zwischen den Lesarten Auslenkung und Energie um.",
+          "Die Richtungen bleiben gleich, nur die Form ändert sich: Ein Verhältnis von 100 zwischen weichster und steifster Richtung erscheint als 10.",
+          "Beobachte außerdem, wie sich das Ellipsoid beim Verfahren dreht und streckt.",
+          "Achte auf die Momente, in denen zwei Achsen gleich lang werden: Dort ist die Richtung mathematisch unbestimmt."
+        ]
+      }
+    },
+    {
+      "id": "slide_008",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – Steifigkeit",
+        "text": [
+          "Steifigkeit wirkt auf Genauigkeit, Ruhe und Prozessqualität.",
+          "Die Stellung des Roboters hat großen Einfluss darauf, und sie wirkt richtungsabhängig.",
+          "Im Ellipsoid gilt hier: lange Achse = weiche Richtung. Bei fremden Darstellungen nachfragen.",
+          "Gute Arbeitsposen zu wählen gehört zum erfahrenen Programmieren.",
+          "Einschränkung: Die Rechnung nimmt die Gelenke als Drehfedern und die Glieder als starr. Sie zeigt Tendenzen zuverlässig, keine Absolutwerte."
+        ]
+      }
+    }
+  ]
+}

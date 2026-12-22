@@ -1,0 +1,66 @@
+{
+  "chapter": "Die Lage als Matrix",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele: Die Lage als Matrix",
+        "text": [
+          "Eine homogene 4x4-Transformationsmatrix lesen.",
+          "Wissen, wo die Drehung steht, wo die Verschiebung, und wofür die letzte Zeile da ist.",
+          "Wissen, warum eine Lage von dem Rahmen abhängt, in dem sie ausgedrückt ist.",
+          "Verstehen, warum Lagen als Matrizen geschrieben werden: damit man sie multiplizieren kann."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Vier mal vier",
+        "text": [
+          "Der 3x3-Block links oben ist die Drehung. Seine drei Spalten sind die Achsen des Werkzeugrahmens, geschrieben im Fußrahmen: erste Spalte x, zweite y, dritte z.",
+          "Die rechte Spalte ist die Verschiebung: wo der Werkzeugpunkt steht, in Metern, im Fußrahmen.",
+          "Die unterste Zeile ist 0 0 0 1. Sie rechnet nicht mit; sie macht die Matrix quadratisch, damit zwei Lagen multipliziert werden können."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Die Spalten sind Einheitsvektoren",
+        "text": [
+          "Jede Drehspalte hat die Länge 1, und die drei stehen senkrecht aufeinander. Neun Zahlen, aber nur drei Freiheitsgrade: Der Rest ist durch diese Bedingungen gebunden.",
+          "Die Determinante ist +1. Eine Matrix mit -1 wäre eine Spiegelung, und kein Roboter kann sein Werkzeug spiegeln.",
+          "Sieh auf die Tafel: Dreht sich das Werkzeug, wandern die neun Zahlen, und die Spaltenlängen bleiben 1."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Der Rahmen entscheidet",
+        "text": [
+          "Dasselbe Werkzeug an derselben Stelle hat eine andere Matrix, wenn sie in einem anderen Rahmen ausgedrückt ist. Die Tafel sagt Tool in base frame; im Weltrahmen stünden andere Zahlen.",
+          "Das dritte Dreibein des Standes, Base rotation at tool, sitzt am Werkzeugpunkt, behält aber die Drehung des Fußes. Vom Fußrahmen zu ihm ist allein die Verschiebungsspalte; von ihm zum Werkzeugrahmen allein die Drehung.",
+          "Schaltet man den Roboter aus, stehen die drei Dreibeine frei. Dann ist die Matrix ein Bild zweier Rahmen und sonst nichts."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Verketten",
+        "text": [
+          "Die Vorwärtstransformation ist ein Produkt: T vom Fuß zum Werkzeug ist T1 mal T2 mal ... mal T6 mal den Werkzeugversatz. Jeder Faktor ist die Lage eines Gelenks relativ zum vorigen.",
+          "Die Reihenfolge zählt. Ein Faktor rechts wirkt zuerst, im lokalen Rahmen; ein Faktor links wirkt im Rahmen des Ergebnisses.",
+          "Deshalb sind Lagen Matrizen. Lagen addieren bedeutet nichts; sie multiplizieren bedeutet Rahmen verketten, und genau das tut ein Arm."
+        ]
+      }
+    }
+  ]
+}

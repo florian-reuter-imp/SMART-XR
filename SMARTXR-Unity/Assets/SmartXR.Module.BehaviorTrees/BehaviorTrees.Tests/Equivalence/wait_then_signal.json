@@ -1,0 +1,34 @@
+{
+  "name": "wait_then_signal",
+  "rule": "Wait in bt_server.cpp is a StatefulActionNode: onStart stores the start time and returns RUNNING even for zero seconds; onRunning returns SUCCESS once now - start >= seconds. SetSignal is a SyncActionNode and returns SUCCESS in the same tick. SequenceNode then completes and resets its children.",
+  "xml": "<root BTCPP_format=\"4\" main_tree_to_execute=\"MainTree\"><BehaviorTree ID=\"MainTree\"><Sequence name=\"Root\"><Wait name=\"Pause\" seconds=\"1.0\"/><SetSignal name=\"Done\" signal=\"done\" value=\"true\"/></Sequence></BehaviorTree></root>",
+  "steps": [
+    {
+      "time": 0.0, "motion": "running", "signals": [ { "name": "done", "value": false } ],
+      "result": "RUNNING", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "RUNNING" },
+        { "name": "Pause", "status": "RUNNING" },
+        { "name": "Done", "status": "IDLE" }
+      ]
+    },
+    {
+      "time": 0.5, "motion": "running", "signals": [],
+      "result": "RUNNING", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "RUNNING" },
+        { "name": "Pause", "status": "RUNNING" },
+        { "name": "Done", "status": "IDLE" }
+      ]
+    },
+    {
+      "time": 1.0, "motion": "running", "signals": [],
+      "result": "SUCCESS", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "IDLE" },
+        { "name": "Pause", "status": "IDLE" },
+        { "name": "Done", "status": "IDLE" }
+      ]
+    }
+  ]
+}

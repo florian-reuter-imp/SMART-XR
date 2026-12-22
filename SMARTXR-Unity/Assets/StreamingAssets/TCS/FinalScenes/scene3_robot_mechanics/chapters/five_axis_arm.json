@@ -1,0 +1,96 @@
+{
+  "chapter": "Five Axes, One Missing Rotation",
+  "blocks": [
+    {
+      "id": "five_axis_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals",
+        "text": [
+          "Understand why an arm with five joints cannot reach every pose.",
+          "Identify which rotation is missing, and why it is the yaw of the tool.",
+          "See why the tool centre point belongs on the roll axis.",
+          "Read the preview: what the arm will really do, before it moves."
+        ]
+      }
+    },
+    {
+      "id": "five_axis_002",
+      "type": "Slide",
+      "data": {
+        "title": "Counting Degrees of Freedom",
+        "text": [
+          "A pose in space has six degrees of freedom: three for position, three for orientation.",
+          "The SO-101 has five joints that move the tool, plus the gripper.",
+          "Five is less than six, so some poses are simply not available. That is not a defect, it is the design.",
+          "The interesting question is not whether something is missing, but what exactly."
+        ]
+      }
+    },
+    {
+      "id": "five_axis_003",
+      "type": "Slide",
+      "data": {
+        "title": "How the Arm is Built",
+        "text": [
+          "Joint 1 turns about the vertical axis. It swings the whole working plane of the arm.",
+          "Joints 2, 3 and 4 are parallel to each other and horizontal. They move the tool inside that plane.",
+          "Joint 5 turns about the tool axis itself: it rolls the gripper.",
+          "So the arm offers position (3), the pitch of the tool inside the plane (1), and roll (1). Five in total."
+        ]
+      }
+    },
+    {
+      "id": "five_axis_004",
+      "type": "Slide",
+      "data": {
+        "title": "The Missing Rotation",
+        "text": [
+          "What is missing is the yaw of the tool: turning it about the vertical while the tool point stays where it is.",
+          "Turning about the vertical of the base is possible, that is joint 1 - but the tool point travels along a circle while doing so.",
+          "Yaw and position are therefore coupled: once you pick the point, joint 1 is decided, and with it the yaw.",
+          "A way to feel this: point your forearm at a spot on the table. You can tilt your hand up and down and roll it, but turning it sideways takes the elbow - and the fingertip moves with it."
+        ]
+      }
+    },
+    {
+      "id": "five_axis_005",
+      "type": "Slide",
+      "data": {
+        "title": "Where the Tool Centre Point Belongs",
+        "text": [
+          "The tool centre point is not given by nature, it is a choice - and the choice has consequences.",
+          "If it sits ON the roll axis, rolling does not move it. Position and pitch then determine joints 1 to 4, and joint 5 stays free. The inverse problem splits into two simple halves.",
+          "If it sits BESIDE the axis, rolling swings the point along a circle. Position and roll are coupled, and the clean split is gone.",
+          "This is why the tool centre point of the SO-101 was placed on the roll axis, although the real grasp centre lies about two centimetres to the side. Industrial robots do the same."
+        ]
+      }
+    },
+    {
+      "id": "five_axis_006",
+      "type": "Slide",
+      "data": {
+        "title": "The Preview",
+        "text": [
+          "When you drag the handle, the software first works out what the arm can make of your request.",
+          "The position is kept. The approach direction is projected into the working plane. What gets thrown away is exactly the missing yaw - and it is shown to you as an angle.",
+          "The ghost you see is the pose the arm will really take, not the one you asked for.",
+          "That is the point of the preview: you notice straight away what works and what does not, instead of building a wrong expectation and being surprised later."
+        ]
+      }
+    },
+    {
+      "id": "five_axis_007",
+      "type": "Slide",
+      "data": {
+        "title": "What This Means for Programming",
+        "text": [
+          "State targets as a point plus an approach direction, not as a full pose. That is something the arm can honour.",
+          "If a task really needs the missing yaw, turn the workpiece instead of the tool - or place the base differently.",
+          "An arm with six joints lifts the restriction, but the reasoning stays the same: count the joints, count the constraints, and know which ones you may drop.",
+          "In robotics this is everyday work: you do not fight the kinematics, you lay out the task around it."
+        ]
+      }
+    }
+  ]
+}

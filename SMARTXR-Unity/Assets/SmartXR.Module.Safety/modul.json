@@ -1,0 +1,96 @@
+{
+  "name": "Safety",
+  "beschreibung": "Sicherheitszonen, die den Roboter bremsen und anhalten. Zwei Stufen, gezaehlte Ein- und Austritte fuer ueberlappende Zonen, Verriegelung nach einem Halt. Bremst auf zwei Wegen: ueber die Bahn (wirkt immer) und ueber die Gelenke, die es koennen (wirkt bei eigenstaendigen Antrieben).",
+  "fassung": "0.1.0",
+  "braucht": {
+    "pakete": [
+      "com.github.hka-imp.robotkinematics"
+    ],
+    "assemblies": [
+      "SmartXR.Kinematics",
+      "SmartXR.Kinematics.Drives",
+      "SmartXR.Kinematics.Visuals"
+    ],
+    "optional": [
+      {
+        "paket": "com.github.hka-imp.tcs",
+        "assembly": "SmartXR.Safety.Tcs",
+        "stellt": [
+          "TeachingContentSystem"
+        ],
+        "wofuer": "Das Kurskapitel und seine Uebung (safety_zone_exploration)",
+        "ohne": "Zonen und Bremsen laufen unveraendert, nur ohne Kursanbindung. Die Assembly verschwindet ueber defineConstraints SMARTXR_TCS."
+      },
+      {
+        "paket": "com.github.hka-imp.xrcontrols",
+        "assembly": "SmartXR.Safety.Controls",
+        "stellt": [
+          "SmartXR.Interaction"
+        ],
+        "wofuer": "Die Facette bedienen: Die Zonen erscheinen in der Liste an der linken Hand, lassen sich ein- und ausblenden, und die Hauptaktion setzt die Zaehler zurueck.",
+        "ohne": "Die Anzeige hat schlichte Methoden (Toggle, SetVisible) und der Regler ein Reset. Die Assembly verschwindet ueber defineConstraints SMARTXR_XRCONTROLS."
+      }
+    ]
+  },
+  "vertraeglichkeit": {
+    "stufe": 1,
+    "stufe_bedeutet": "darstellend: braucht Unity und eine Pipeline, aber keine Eingabe und kein XR",
+    "stufe_anmerkung": "Das Modul wirkt auf den Roboter, liest aber keine Eingabe: Die Zonen werden von Unitys Physik ausgeloest, und die Bedienung kommt ueber die Feature-Registry, die selbst keine XR-Assembly in dieses Modul traegt.",
+    "unity": {
+      "entwickelt": "6000.3.11f1",
+      "mindestens": "2022.3",
+      "hoechstens": null,
+      "begruendung": "Benutzt aus UnityEngine nur Collider samt OnTriggerEnter/Exit, Renderer, Color, Mathf und MonoBehaviour. Keine Suche ueber die ganze Szene -- die Zonen melden sich beim Regler, statt gesucht zu werden. Der Boden kommt vom Kinematikpaket, nicht von hier.",
+      "physik_anmerkung": "Die Zonen brauchen Collider mit isTrigger. SafetyZoneTrigger stellt das beim Start um, wenn es fehlt, und sagt es -- sonst loest die Zone stillschweigend nie aus."
+    },
+    "pipeline": {
+      "akzeptiert": [
+        "urp",
+        "hdrp",
+        "builtin"
+      ],
+      "strategie": "laufzeitsuche",
+      "strategie_bedeutet": "Kein Material mitgeliefert. SafetyZoneView laesst sich von VisualMaterial aus SmartXR.Kinematics.Visuals durchscheinende Materialien anlegen; der Shader wird zur Laufzeit gesucht, URP vor HDRP vor Built-in. Ein eigenes zugewiesenes Material bleibt unangetastet.",
+      "materialien": []
+    },
+    "farbraum": "beliebig",
+    "koordinaten": {
+      "einheit": "m",
+      "hoch": "y"
+    },
+    "xr": {
+      "braucht": false,
+      "begruendung": "Die Zonen werden von Unitys Physik ausgeloest, nicht von einem Controller. Am Schreibtisch funktioniert dasselbe mit jedem Collider."
+    },
+    "eingaben": [],
+    "inhalt": {
+      "tcs": {
+        "optional": true,
+        "blocktypen": [
+          "Slide",
+          "SceneAction"
+        ],
+        "sprachen": [
+          "de",
+          "en"
+        ],
+        "handlungen": [
+          "safety_zone_exploration"
+        ]
+      }
+    }
+  },
+  "prefab": "Safety.prefab",
+  "tcs": [
+    "tcs/safety_zones.json",
+    "tcs/safety_zones.de.json"
+  ],
+  "einbau": [
+    "Paket aus braucht.pakete im Projektmanifest eintragen.",
+    "Diesen Ordner nach Assets/ kopieren.",
+    "Safety.prefab in die Szene ziehen und die beiden Zonenkoerper auf die Zelle anpassen -- Groesse und Lage sind das, was von Zelle zu Zelle verschieden ist.",
+    "Bei SafetyZoneController.Path die IkPath des Roboters eintragen. Ohne sie gibt es nichts zu bremsen.",
+    "Pruefen, was GovernedJoints meldet. Null ist bei Articulation Bodies richtig und heisst: Es bremst allein die Bahn. Bei realvirtual-Drives muss dort die Achszahl stehen -- steht dort null, wird nicht vollstaendig gebremst.",
+    "Nur mit TCS: tcs/*.json zu den Kapiteln legen, in course.json eintragen, und SafetyZoneExplorationAction aus Course/ neben den Regler haengen. Sie steht absichtlich nicht im Prefab -- ein Prefab, das ein Skript aus einer abschaltbaren Assembly nennt, haette ohne TCS ein fehlendes Skript."
+  ]
+}

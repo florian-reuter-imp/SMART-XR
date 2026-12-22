@@ -1,0 +1,27 @@
+{
+    "name": "SmartXR.Workspace.Tcs",
+    "rootNamespace": "SmartXR.Workspace.Tcs",
+    "references": [
+        "SmartXR.Workspace",
+        "SmartXR.Kinematics",
+        "SmartXR.Kinematics.Visuals",
+        "TeachingContentSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_TCS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.github.hka-imp.tcs",
+            "expression": "",
+            "define": "SMARTXR_TCS"
+        }
+    ],
+    "noEngineReferences": false
+}

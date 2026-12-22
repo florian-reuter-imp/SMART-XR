@@ -1,0 +1,37 @@
+{
+    "name": "SmartXR.ForwardKinematics.Controls",
+    "rootNamespace": "SmartXR.ForwardKinematics.Controls",
+    "references": [
+        "SmartXR.ForwardKinematics",
+        "SmartXR.Kinematics",
+        "SmartXR.Interaction"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_TMP",
+        "SMARTXR_XRCONTROLS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.ugui",
+            "expression": "",
+            "define": "SMARTXR_TMP"
+        },
+        {
+            "name": "com.unity.textmeshpro",
+            "expression": "",
+            "define": "SMARTXR_TMP"
+        },
+        {
+            "name": "com.github.hka-imp.xrcontrols",
+            "expression": "",
+            "define": "SMARTXR_XRCONTROLS"
+        }
+    ],
+    "noEngineReferences": false
+}

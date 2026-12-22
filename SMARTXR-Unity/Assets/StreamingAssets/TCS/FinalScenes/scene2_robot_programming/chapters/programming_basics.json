@@ -1,0 +1,90 @@
+{
+  "chapter": "Programming Basics",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals – Programming Basics",
+        "text": [
+          "Understand the difference between joint space and Cartesian space.",
+          "Recognize what a robot program is in an industrial context.",
+          "See how ROS 2 and MoveIt support motion execution in the background."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "What is a Robot Program?",
+        "text": [
+          "A robot program is a sequence of motions and actions executed on a robot controller.",
+          "Typical elements: move commands, IO operations, waits, safety checks, error handling.",
+          "In SMART-XR, we focus on motion-related parts and how they map to XR interactions."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Joint Space vs Cartesian Space",
+        "text": [
+          "Joint space: the robot is commanded by individual joint angles (e.g., J1–J6).",
+          "Cartesian space: the robot is commanded by end-effector pose (position + orientation).",
+          "Industrial programming often mixes both: joint moves for safety, Cartesian moves for precision."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Behind the Scenes: FK and IK",
+        "text": [
+          "Forward kinematics (FK): compute the tool pose from joint angles.",
+          "Inverse kinematics (IK): compute joint angles that achieve a desired pose.",
+          "In this scene Unity solves the IK itself, which is why the robot follows your target immediately.",
+          "In scene 3 the same job is done by MoveIt in a container, reached over ROS 2 - the same question, answered by a different engine."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Try it Yourself – Joint vs Cartesian",
+        "text": [
+          "Move the robot arm in XR and observe how joint angles change when you drag the end-effector.",
+          "(interaction: joint_cartesian_exploration)"
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Robot Programs and Motion Primitives",
+        "text": [
+          "Industrial programs are built from motion primitives: joint moves, linear moves, circular moves.",
+          "Each primitive has parameters: speed, acceleration, blending, target pose.",
+          "In SMART-XR, these primitives can be visualized as waypoints and paths in the scene."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Summary - Programming Basics",
+        "text": [
+          "Robot programs are structured sequences of motion and actions.",
+          "Joint space and Cartesian space are two complementary ways to command robots.",
+          "MoveIt and ROS 2 provide FK/IK and communication in the background.",
+          "XR lets you see and feel these concepts instead of only reading code."
+        ]
+      }
+    }
+  ]
+}

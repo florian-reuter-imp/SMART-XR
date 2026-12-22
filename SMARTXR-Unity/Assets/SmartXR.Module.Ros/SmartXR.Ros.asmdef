@@ -1,0 +1,23 @@
+{
+    "name": "SmartXR.Ros",
+    "rootNamespace": "SmartXR.Ros",
+    "references": [
+        "SmartXR.Blocks",
+        "SmartXR.Ros.Service",
+        "SmartXR.Kinematics",
+        "SmartXR.Kinematics.Drives",
+        "SmartXR.Input",
+        "Unity.Robotics.ROSTCPConnector",
+        "Unity.Robotics.ROSTCPConnector.Messages",
+        "Unity.Robotics.ROSTCPConnector.MessageGeneration"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,75 @@
+{
+  "chapter": "Safety Zones",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals – Safety Zones",
+        "text": [
+          "Understand the concept of safety zones around robots.",
+          "See how safety zones relate to reachable space and risk.",
+          "Recognize how safety visualization can support training."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "What are Safety Zones?",
+        "text": [
+          "Safety zones define areas where human presence is restricted or controlled.",
+          "They are based on standards, risk assessments, and robot capabilities.",
+          "Examples: restricted space, safeguarded space, collaborative space."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Safety Zones and Robot Motion",
+        "text": [
+          "Robot speed, payload, and tool shape influence safety distances.",
+          "Zones can be static (fixed volumes) or dynamic (depending on robot pose).",
+          "In XR, these zones can be visualized as overlays around the robot and workspace."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Safety Zone Computation",
+        "text": [
+          "Safety zones can be computed from robot reach, speed limits, and risk models.",
+          "External tools (e.g., OC1) can provide zone definitions that are imported into XR.",
+          "In SMART-XR, these zones are primarily visual and educational, not enforcing real safety."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Try it Yourself – Safety Visualization",
+        "text": [
+          "Inspect the robot cell and observe how safety zones relate to robot reach and potential collision areas. (interaction: safety_zone_inspection)"
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Summary – Safety Zones",
+        "text": [
+          "Safety zones define where humans can safely be near robots.",
+          "They depend on robot capabilities and risk assessments.",
+          "XR can visualize these zones to support understanding and training."
+        ]
+      }
+    }
+  ]
+}

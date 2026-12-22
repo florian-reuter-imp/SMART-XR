@@ -1,0 +1,114 @@
+{
+  "chapter": "Stiffness & Configurations",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals – Stiffness",
+        "text": [
+          "Understand how robot configuration affects stiffness.",
+          "See how stiffness relates to accuracy and stability.",
+          "Read the ellipsoid correctly – and know why it has to be read at all.",
+          "Connect stiffness to practical programming decisions."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "What is Stiffness?",
+        "text": [
+          "Stiffness describes how much a structure resists deformation under load.",
+          "For robots, stiffness depends on joint configuration, link design, and load.",
+          "Low stiffness can lead to deflection, vibration, and poor accuracy."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Configuration-Dependent Stiffness",
+        "text": [
+          "Some configurations are mechanically stronger than others.",
+          "Extended, stretched poses are often less stiff than compact ones.",
+          "And stiffness is not the same in every direction: in one and the same pose a robot may be soft forwards and stiff upwards.",
+          "Programming should consider stiffness when choosing approach and working poses."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "The Ellipsoid – How We Read It Here",
+        "text": [
+          "The ellipsoid at the tool point shows the directional behaviour at a glance.",
+          "LONG AXIS = SOFT DIRECTION. This is where the robot gives way most under load.",
+          "Short axis = stiff direction. This is where it holds position best.",
+          "Think of it this way: the ellipsoid is the set of all deflections produced by a force of equal magnitude pointing in any direction. Where it reaches far out, the tool moves far.",
+          "The display is heavily magnified – in reality we are talking about tenths of a millimetre."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Careful: That Is a Convention, Not a Fact",
+        "text": [
+          "Physics gives us two matrices: compliance C (displacement per force) and stiffness K = C⁻¹ (force per displacement).",
+          "An ellipsoid can be drawn from either one – and in two ways from each. Two of the four results mean the opposite of the other two.",
+          "The most common mistake: “We are plotting the stiffness matrix, so the long axis must be the stiff direction.” That is wrong. A level set of a quadratic form is large where the form is small.",
+          "So δᵀKδ = const describes a surface that reaches far out in the soft direction – even though K appears in it.",
+          "Therefore: whenever you meet such a plot, ask about the convention first. In this course the long axis is always the soft one."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Two Readings of the Same Physics",
+        "text": [
+          "Deflection reading: semi-axis proportional to compliance. Directly readable – “at 100 N it gives way 0.3 mm here.”",
+          "Energy reading: semi-axis proportional to the square root of compliance. The form common in textbooks, a surface of equal strain energy.",
+          "Both put the long axis in the soft direction – they only differ in how strongly they show the contrast.",
+          "A ratio of 100 between the softest and stiffest direction appears as 10 in the energy reading. The same ellipsoid looks dramatic in one and harmless in the other.",
+          "Worth watching when you switch between them in the exercise: the shape changes, the directions stay."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "SceneAction",
+      "data": {
+        "action": "stiffness_comparison",
+        "autoAdvance": false,
+        "title": "Try it Yourself – the Two Readings",
+        "text": [
+          "Switch between the deflection and energy readings.",
+          "The directions stay the same, only the shape changes: a ratio of 100 between the softest and stiffest direction appears as 10.",
+          "Also watch how the ellipsoid turns and stretches as the robot moves.",
+          "Look out for the moments when two axes become equally long: there the direction is mathematically undetermined."
+        ]
+      }
+    },
+    {
+      "id": "slide_008",
+      "type": "Slide",
+      "data": {
+        "title": "Summary – Stiffness",
+        "text": [
+          "Stiffness affects accuracy, stability, and process quality.",
+          "Robot configuration has a strong influence on it, and the effect is direction-dependent.",
+          "In this ellipsoid: long axis = soft direction. With plots from elsewhere, ask.",
+          "Choosing good working poses is part of expert robot programming.",
+          "Limitation: the computation treats joints as torsional springs and links as rigid. It shows tendencies reliably, not absolute values."
+        ]
+      }
+    }
+  ]
+}

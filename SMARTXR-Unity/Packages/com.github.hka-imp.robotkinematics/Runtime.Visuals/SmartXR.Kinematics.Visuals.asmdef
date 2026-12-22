@@ -1,0 +1,16 @@
+{
+    "name": "SmartXR.Kinematics.Visuals",
+    "rootNamespace": "SmartXR.Kinematics.Visuals",
+    "references": [
+        "SmartXR.Kinematics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

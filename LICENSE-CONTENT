@@ -1,0 +1,29 @@
+Teaching content licence
+========================
+
+The instructional content of SMART-XR is licensed under
+
+    Creative Commons Attribution 4.0 International (CC BY 4.0)
+    https://creativecommons.org/licenses/by/4.0/
+
+This covers the course material, not the software:
+
+    SMARTXR-Unity/Assets/StreamingAssets/TCS/**
+    SMARTXR-Unity/Assets/SmartXR.Module.*/tcs/**
+
+Everything else in this repository is licensed under Apache-2.0; see LICENSE.
+
+Why two licences
+----------------
+Texts are not software. A software licence says little to a lecturer who
+wants to translate a chapter, shorten it, or put three slides into their own
+course. CC BY 4.0 says it plainly: use it, change it, pass it on, and name
+where it came from.
+
+Attribution
+-----------
+    SMART-XR, Institute of Materials and Processes, Karlsruhe University of
+    Applied Sciences (HKA), CC BY 4.0
+
+Where chapters were adapted, please say so -- that is what the licence asks
+for, and it helps the next person find the original.

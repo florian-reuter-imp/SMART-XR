@@ -1,0 +1,78 @@
+{
+  "chapter": "Ausblick - Programmcode erzeugen",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Ausblick - Programmcode erzeugen",
+        "text": [
+          "Dieses Kapitel ist ein Ausblick: Der Weg von Zielpunkten zum Roboterprogramm ist vorgesehen, aber noch nicht gebaut.",
+          "Das Ziel ist ein echtes Programm auf einer echten Steuerung, keine Nachahmung in Unity.",
+          "Ein frueherer Versuch mit URSim scheiterte an einer praktischen Huerde: Dessen Oberflaeche liess sich nicht in Unity einbetten.",
+          "Der jetzige Plan fuehrt ueber ein etabliertes Werkzeug (BehaviorTree.CPP mit Groot2), das sich aus der Szene heraus beschreiben und spaeter ueber den ROS-2-Stapel beobachten laesst."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Von Punkten zu Befehlen",
+        "text": [
+          "Jeder Zielpunkt wird zu einem Fahrbefehl in der jeweiligen Robotersprache.",
+          "Eine Folge von Punkten ergibt ein Programm: anfahren, greifen, fahren, ablegen, zurückziehen.",
+          "Geschwindigkeit, Beschleunigung und Überschleifen kommen automatisch dazu oder werden eingestellt."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Beispiel URScript",
+        "text": [
+          "URScript ist die Sprache der Steuerungen von Universal Robots.",
+          "Aus Zielpunkten werden Befehle wie `movej` oder `movel` mit Pose oder Gelenkwerten.",
+          "SMART-XR kann solche Programme ausgeben, zum Prüfen in URSim oder — mit Umsicht — an einer echten Steuerung."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Hinter den Kulissen: URSim und das Prüfen",
+        "text": [
+          "URSim bildet eine UR-Steuerung nach und führt URScript in einer geschützten Umgebung aus.",
+          "So lässt sich vergleichen, wie die echte Steuerung die in XR gebaute Bahn abfahren würde.",
+          "In Unity lässt sich URSim als Webseite einblenden; entscheidend ist aber das Verhalten der Steuerung, nicht die Oberfläche."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Selbst ausprobieren – Code ausgeben",
+        "text": [
+          "Erzeuge aus aufgezeichneten Punkten ein einfaches Greifprogramm und sieh dir das URScript an.",
+          "(interaction: export_code)"
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – Programmcode",
+        "text": [
+          "Aus Zielpunkten in XR lassen sich Roboterprogramme erzeugen.",
+          "Die Sprachen unterscheiden sich je Hersteller, die Bewegungsbegriffe nicht.",
+          "URSim ist die gefahrlose Umgebung, um ein erzeugtes Programm zu prüfen.",
+          "Die Kette in XR verbindet anschauliches Gestalten mit dem, was die Steuerung später tut."
+        ]
+      }
+    }
+  ]
+}

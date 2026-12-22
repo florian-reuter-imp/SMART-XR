@@ -1,0 +1,122 @@
+{
+  "chapter": "Kinematics",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals - Kinematics",
+        "text": [
+          "Understand what kinematics means in robotics and why it is important.",
+          "Learn how joint values are related to the pose of the end-effector.",
+          "Distinguish between forward kinematics and inverse kinematics.",
+          "Recognize the difference between joint space and Cartesian space."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "What is Kinematics?",
+        "text": [
+          "Kinematics describes the motion of a robot without considering forces, masses, or torques.",
+          "It focuses on the geometric relationship between the robot's joints and the resulting pose of the end-effector.",
+          "In robotics, kinematics is essential because it explains how a robot configuration leads to a certain tool position and orientation.",
+          "This makes kinematics one of the fundamental concepts for understanding and programming robot motion."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Forward Kinematics",
+        "text": [
+          "Forward kinematics describes the mapping from joint space to Cartesian space.",
+          "If the joint values of the robot are known, the resulting pose of the end-effector can be calculated.",
+          "This pose includes both the position and the orientation of the tool in space.",
+          "In other words, forward kinematics answers the question: “Where is the end-effector if the current joint configuration is known?”"
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Why Forward Kinematics Matters",
+        "text": [
+          "Forward kinematics is important for determining the current pose of the robot tool during motion.",
+          "It is used in simulation, visualization, monitoring, and robot control.",
+          "Whenever a robot moves, the joint values define the actual spatial pose of the end-effector.",
+          "Forward kinematics provides the mathematical link that makes this pose visible and understandable."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Inverse Kinematics",
+        "text": [
+          "Inverse kinematics describes the mapping from Cartesian space back to joint space.",
+          "Instead of starting with joint values, it starts with a desired pose of the end-effector.",
+          "The goal is to determine which joint configuration allows the robot to reach that target pose.",
+          "In other words, inverse kinematics answers the question: “How must the joints move so that the tool reaches the desired position and orientation?”"
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Challenges of Inverse Kinematics",
+        "text": [
+          "Inverse kinematics is usually more complex than forward kinematics.",
+          "Some target poses are unreachable because they lie outside the robot's capabilities or violate joint limits.",
+          "Other poses may have multiple valid joint solutions, meaning the same end-effector pose can be reached with different robot configurations.",
+          "This is why inverse kinematics is a key concept in robot programming and motion planning."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Joint Space and Cartesian Space",
+        "text": [
+          "Joint space describes the robot by its individual joint values, such as joint angles or translational joint positions.",
+          "Cartesian space describes the end-effector by its position and orientation in the workspace.",
+          "These are two different ways of describing the same robot state.",
+          "Forward and inverse kinematics connect these two spaces and make it possible to move between them mathematically."
+        ]
+      }
+    },
+     {
+      "id": "slide_008",
+      "type": "Slide",
+      "data": {
+        "title": "Practical Relevance of Kinematics",
+        "text": [
+          "In practical robotics, tasks are often defined in Cartesian space, for example when a tool should reach a specific target point.",
+          "The robot itself, however, is controlled through its joints, which means the target must be translated into joint values.",
+          "This is why both forward and inverse kinematics are required for motion planning and robot control.",
+          "Understanding these relationships is essential for working with industrial robots, simulations, and interactive XR-based robot applications."
+        ]
+      }
+    },
+    {
+      "id": "slide_009",
+      "type": "Slide",
+      "data": {
+        "title": "Summary - Kinematics",
+        "text": [
+          "Kinematics describes the geometric relationship between robot joints and end-effector pose.",
+          "Forward kinematics maps known joint values to a resulting Cartesian pose.",
+          "Inverse kinematics maps a desired Cartesian pose to the required joint values.",
+          "Together, these concepts form the foundation for understanding how robots move and how robot motion can be planned and controlled."
+        ]
+      }
+    }
+  ]
+}

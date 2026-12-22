@@ -1,0 +1,65 @@
+{
+  "chapter": "Hinter den Kulissen – die Technik der Analyse",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele – hinter den Kulissen (Mechanik)",
+        "text": [
+          "Verstehen, wie Dienste im Hintergrund die Analyse tragen.",
+          "Sehen, wie ROS 2 und MoveIt Jacobi- und Steifigkeitsdaten liefern.",
+          "Erkennen, warum Docker diese Dienste austauschbar und wiederholbar hält."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "ROS 2 und die Daten der Mechanik",
+        "text": [
+          "ROS 2 verteilt Gelenkzustände und nimmt Anfragen an Analyseknoten entgegen.",
+          "Solche Knoten berechnen Jacobi-Matrix, Manipulierbarkeit oder Steifigkeitskennzahlen.",
+          "Unity hört darauf und zeigt die Ergebnisse im Raum."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "MoveIt als Rechenwerk",
+        "text": [
+          "MoveIt hat das kinematische Modell ohnehin und rechnet die Jacobi-Matrix schnell.",
+          "Eigene Knoten erweitern es um Steifigkeit und Manipulierbarkeit.",
+          "SMART-XR fragt diese Dienste ab und reichert die Szene damit an."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Docker für wiederholbare Ergebnisse",
+        "text": [
+          "Ein Container packt ROS 2, MoveIt und die Analysewerkzeuge zusammen.",
+          "Damit rechnet dieselbe Analyse auf jedem Rechner gleich.",
+          "In der Lehre heißt das: Alle sehen dieselben Zahlen, unabhängig vom eigenen Aufbau."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – hinter den Kulissen (Mechanik)",
+        "text": [
+          "Die Analyse läuft außerhalb von Unity, in ROS 2 und MoveIt.",
+          "Unity zeigt die Ergebnisse, statt sie selbst zu rechnen.",
+          "Docker hält den Aufbau reproduzierbar und austauschbar."
+        ]
+      }
+    }
+  ]
+}

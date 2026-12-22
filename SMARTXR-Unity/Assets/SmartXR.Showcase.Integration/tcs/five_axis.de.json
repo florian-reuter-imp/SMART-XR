@@ -1,0 +1,66 @@
+{
+  "chapter": "Fünfachser",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele: Fünfachser",
+        "text": [
+          "Wissen, was ein Fünfachser kann und was nicht.",
+          "Verstehen, welcher Freiheitsgrad fehlt und warum.",
+          "Wissen, wie ein Löser mit der fehlenden Achse umgeht: Er hält Position, Nicken und Rollen und gibt die Gierung auf.",
+          "Den Restwinkel auf der Tafel lesen und wissen, dass er eine Eigenschaft ist und kein Fehler."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Eine Achse zu wenig",
+        "text": [
+          "Eine Lage hat sechs Zahlen: drei für die Position, drei für die Ausrichtung. Fünf Gelenke geben fünf Zahlen. Eine Richtung der Lage muss weichen.",
+          "Beim SO-101 ist es die Drehung um die Senkrechte durch den Werkzeugpunkt, die Gierung. Der Arm bringt sein Werkzeug an einen Punkt und neigt es, aber er kann es nicht um diese Senkrechte drehen, ohne den Punkt zu bewegen.",
+          "Das ist keine Schwäche des Modells. Es ist die Bauart, und jeder Fünfachser hat eine solche Richtung."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Was der Löser tut",
+        "text": [
+          "Mit fünf Achsen muss man entscheiden, was man aufgibt. Dieser Löser hält Position, Nicken und Rollen und gibt die Gierung auf: Er bekommt fünf Bedingungen statt sechs, und die Gierung wird nie verlangt.",
+          "Fünf Bedingungen für fünf Gelenke: Die Aufgabe ist genau bestimmt, deshalb arbeiten die Handgelenkachsen immer mit. Die Position geht vor; stoßen Nicken oder Rollen an eine Gelenkgrenze, kommen sie so nah wie möglich, und der Löser meldet, wie weit sie abweichen.",
+          "Er tut nie so, als ob. Ein Löser, der Erfolg meldet und dabei eine falsche Ausrichtung liefert, wäre schlechter als einer, der sagt: Punkt erreicht, 23 Grad Gierung aufgegeben."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Warum Target und Reached auseinanderliegen",
+        "text": [
+          "Die gelbe Kugel ist die Wunschlage, das Dreibein Reached die nächste Lage, die der Arm einnehmen kann. Sie unterscheiden sich um genau die weggefallene Gierung, zu sehen als oranger Keil um die blaue Senkrechte.",
+          "Unter dem Text steht die Zahl: Der Rest geht nicht auf null, egal wie gut der Löser rechnet. Beim Sechsachser daneben fällt derselbe Rest weg.",
+          "Das ist die Aussage des Standes. Lägen die beiden Dreibeine je um einen Abstand auseinander, wäre das ein Fehler; um einen Winkel um die Senkrechte auseinander ist die Bauart."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Wann fünf reichen",
+        "text": [
+          "Viele Aufgaben sind um die Werkzeugachse symmetrisch: Bohren, Schrauben, Greifen mit einem runden Greifer. Sie brauchen die Gierung nicht, und ein Fünfachser erledigt sie so gut wie ein Sechsachser.",
+          "Deshalb gibt es solche Arme: billiger, leichter, einfacher. Bezahlt wird bei Aufgaben, die die sechste Zahl doch brauchen.",
+          "Ein Planer muss das wissen. Eine Bahn, die an jedem Punkt eine Gierung verlangt, lässt sich nicht fahren; ein Planer, der die Gierung bewusst fallen lässt, schon."
+        ]
+      }
+    }
+  ]
+}

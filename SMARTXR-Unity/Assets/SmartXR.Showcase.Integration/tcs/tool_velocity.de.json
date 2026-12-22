@@ -1,0 +1,66 @@
+{
+  "chapter": "Werkzeuggeschwindigkeit",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele: Werkzeuggeschwindigkeit",
+        "text": [
+          "Wissen, wie die Geschwindigkeit des Werkzeugs aus den Gelenkgeschwindigkeiten folgt.",
+          "Den Geschwindigkeitspfeil von der Bahn unterscheiden.",
+          "Den Pfeil lesen: Richtung, Länge und was es heißt, wenn er sich schnell ändert.",
+          "Wissen, warum Geschwindigkeitsgrenzen am Werkzeug genannt und an den Gelenken geprüft werden."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "v gleich J mal q Punkt",
+        "text": [
+          "Die Jacobi-Matrix bildet Gelenkgeschwindigkeiten auf die Bewegung des Werkzeugs ab: Geschwindigkeit und Winkelgeschwindigkeit, sechs Zahlen aus sechs Gelenkraten.",
+          "Sie hängt von der Haltung ab. Dieselben Gelenkraten ergeben eine andere Werkzeuggeschwindigkeit, wenn der Arm gestreckt ist, als wenn er angewinkelt ist.",
+          "Der gelbe Pfeil am Stand ist genau diese Geschwindigkeit, gezeichnet am Werkzeugpunkt. Es ist der Wert, mit dem auch eine Steuerung arbeitet."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Pfeil und Bahn",
+        "text": [
+          "Die Bahn ist, wohin der Werkzeugpunkt geht. Der Pfeil ist, wie schnell und in welche Richtung er gerade geht. Der Pfeil liegt tangential an der Bahn, und seine Länge ist das Tempo.",
+          "Die zweite Linie am Stand ist die Bahn selbst. Beide nebeneinander zeigen den Unterschied zwischen dem Weg und dem Tempo auf dem Weg.",
+          "Eine Steuerung plant den Weg und entscheidet dann das Tempo. Das Tempo begrenzen die Gelenke, den Weg die Geometrie."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Den Pfeil lesen",
+        "text": [
+          "Langer Pfeil: Der Werkzeugpunkt ist schnell. Kurzer Pfeil: Er ist langsam. Wo die Bewegung umkehrt, schrumpft der Pfeil auf nichts und kommt in Gegenrichtung zurück.",
+          "Der Pfeil sitzt am Werkzeugpunkt, weil eine Geschwindigkeit zu einem Ort gehört. Dort liegt er tangential an der Bahn; losgelöst von seinem Punkt hätte er keine Bedeutung.",
+          "Wie schnell sich der Pfeil ändert, ist die Beschleunigung. Auch die begrenzen Steuerungen, und deshalb springt der Pfeil bei einer geplanten Bewegung nie."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Warum das zählt",
+        "text": [
+          "Sicherheits- und Prozessgrenzen werden am Werkzeug genannt: so viele Millimeter je Sekunde, nicht mehr. Die Motoren sitzen aber an den Gelenken.",
+          "Die Jacobi-Matrix ist die Brücke in beide Richtungen: von Gelenkraten zur Werkzeuggeschwindigkeit, und von der Werkzeuggeschwindigkeit zurück zu den Gelenkraten, die sie braucht.",
+          "Nahe einer Singularität bricht diese Brücke: Eine endliche Werkzeuggeschwindigkeit braucht Gelenkraten, die gegen unendlich gehen. Der Stand Singularitäten zeigt, wo."
+        ]
+      }
+    }
+  ]
+}

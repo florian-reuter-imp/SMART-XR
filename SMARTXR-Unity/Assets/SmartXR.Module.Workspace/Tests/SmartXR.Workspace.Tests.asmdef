@@ -1,0 +1,26 @@
+{
+    "name": "SmartXR.Workspace.Tests",
+    "rootNamespace": "SmartXR.Workspace.Tests",
+    "references": [
+        "SmartXR.Workspace",
+        "SmartXR.Kinematics",
+        "SmartXR.Kinematics.Visuals",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

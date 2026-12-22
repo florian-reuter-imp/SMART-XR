@@ -1,0 +1,143 @@
+# SMART-XR ROS 2 stack. Full instructions: docs/Docker.md
+#
+#   docker compose up -d                   ROS stack for Unity (port 10000)
+#   docker compose --profile gui up -d     plus RViz in the browser (port 6080)
+#   docker compose --profile "*" down      stop and remove everything
+#
+# Live development against ./ws (bind mount, colcon build at start):
+#   docker compose -f compose.yaml -f compose.dev.yaml up
+#
+# .env is optional. Every variable below has a default; .env.example
+# explains them.
+
+name: so101_stack_v4
+
+x-build: &build
+  context: .
+  args:
+    ROS_DISTRO: ${ROS_DISTRO:-humble}
+    # Tag plus digest. Must match ROS_DISTRO, see Dockerfile.
+    BASE_IMAGE: ${ROS_BASE_IMAGE:-ros:humble-ros-base-jammy@sha256:d9f14e84747bea639a65e00cf871d2c68ae55385d2acf6239614de0cadb41dcc}
+
+x-ros-env: &ros-env
+  ROS_DISTRO: ${ROS_DISTRO:-humble}
+  RMW_IMPLEMENTATION: ${RMW_IMPLEMENTATION:-rmw_cyclonedds_cpp}
+  ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
+  LIBGL_ALWAYS_SOFTWARE: ${LIBGL_ALWAYS_SOFTWARE:-1}
+
+services:
+  # --------------------------------------------------------
+  # sim: MoveIt, controllers, planner, executor, BT server
+  #      and the Unity TCP endpoint on port 10000
+  # --------------------------------------------------------
+  sim:
+    image: smartxr-ros:${ROS_DISTRO:-humble}
+    build:
+      <<: *build
+      target: runtime
+    environment:
+      <<: *ros-env
+      NO_GUI: "1"
+      USE_FAKE: ${USE_FAKE:-true}
+    command:
+      - bash
+      - -lc
+      - >-
+        source /opt/ros/$${ROS_DISTRO}/setup.bash &&
+        source /ws/install/setup.bash &&
+        exec ros2 launch so101_bringup sim_bringup.launch.py use_fake:=$${USE_FAKE}
+    # WARUM exec DAVORSTEHT
+    # ---------------------
+    # Ohne exec ist PID 1 die Shell und `ros2 launch` nur ihr Kind. Bei
+    # `docker stop` bekommt die Shell das SIGTERM, beendet sich -- und der
+    # Launch samt TCP-Endpoint bleibt verwaist zurueck, bis SIGKILL ihn nach
+    # der Frist hart abraeumt. Genau dann laeuft `destroy_nodes()` nie, denn
+    # es steht in default_server_endpoint.py hinter dem blockierenden
+    # `executor.spin()`. Ergebnis: verwaiste Nodes im ROS-Graphen, und bei
+    # mehreren Starts mehrere davon.
+    #
+    # Mit exec ersetzt `ros2 launch` die Shell, bekommt das Signal selbst und
+    # reicht es an seine Nodes weiter. Die fahren dann sauber herunter.
+    #
+    # Die Frist ist von zehn auf dreissig Sekunden erhoeht: Ein ROS-Stapel
+    # mit MoveIt braucht laenger als zehn Sekunden zum Aufraeumen, und wer zu
+    # frueh SIGKILL schickt, hat wieder genau das Problem.
+    #
+    # UND WARUM SIGINT (gemessen am 13.11.)
+    # -------------------------------------
+    # exec allein reichte nicht. `ros2 launch` (Humble) faengt nur SIGINT,
+    # nicht SIGTERM (/proc/1/status, SigCgt). Als PID 1 ignoriert ein Prozess
+    # jedes Signal ohne Handler; `docker stop` lief deshalb immer die vollen
+    # dreissig Sekunden und endete mit SIGKILL (Exit 137), ohne dass ein
+    # einziger Node herunterfuhr. Mit SIGINT: Exit 0 nach rund 7 Sekunden.
+    stop_signal: SIGINT
+    stop_grace_period: 30s
+
+    # Nur an die lokale Schleife binden. Der Unity-Endpunkt hat keine
+    # Authentifizierung: Wer sich verbindet, darf im ROS-Graph publizieren und
+    # Dienste rufen, also den Stapel fernsteuern. Fuer Unity auf demselben
+    # Rechner (Editor, Quest ueber Link) reicht 127.0.0.1. Fuer eine Quest
+    # als eigenstaendige App im WLAN BIND=0.0.0.0 setzen, siehe docs/Docker.md.
+    ports:
+      - "${BIND:-127.0.0.1}:10000:10000"
+      # Groot2 kann sich auf den laufenden Baum legen.
+      - "${BIND:-127.0.0.1}:1667:1667"
+    tty: true
+    # Healthy = the endpoint process runs and listens on 10000 (0x2710 in
+    # /proc/net/tcp, state 0A = LISTEN) and move_group is running. Reading
+    # /proc avoids opening a connection: the endpoint sends everything to its
+    # newest client, so a probe connection would take the stream from Unity.
+    #
+    # Startup gets its own window (start_period, failures there do not
+    # count). After that three failed checks mark sim unhealthy within about
+    # 15 s. Before 02.12. it took 60 retries, so a dead endpoint still showed
+    # "healthy" for five minutes. pgrep also catches an endpoint that died
+    # while its listening socket lingers. The brackets in the pgrep patterns
+    # keep them from matching the shell that runs this check. The endpoint now respawns by itself
+    # (sim_bringup.launch.py); unhealthy means it does not come back.
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f '[d]efault_server_endpoint' >/dev/null && grep -q ':2710 00000000:0000 0A' /proc/net/tcp && pgrep -f '[m]ove_group' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 180s
+
+  # --------------------------------------------------------
+  # test_gui: RViz on an XFCE desktop, in the browser via noVNC
+  # --------------------------------------------------------
+  test_gui:
+    profiles: ["gui"]
+    image: smartxr-ros-gui:${ROS_DISTRO:-humble}
+    build:
+      <<: *build
+      target: gui
+    depends_on:
+      sim:
+        condition: service_healthy
+    environment:
+      <<: *ros-env
+      # Leer: VNC ohne Anmeldung, nur mit GUI_BIND=127.0.0.1 vertretbar.
+      VNC_PASSWORD: ${VNC_PASSWORD:-}
+    command:
+      - bash
+      - -lc
+      - >-
+        source /opt/ros/$${ROS_DISTRO}/setup.bash &&
+        source /ws/install/setup.bash &&
+        exec rviz2 -d /ws/src/lerobot_moveit/config/moveit.rviz
+    # Der VNC-Server laeuft ohne VNC_PASSWORD mit -SecurityTypes None. Ueber
+    # noVNC auf 6080 haette jeder, der den Host erreicht, einen vollen
+    # Desktop im Container. Deshalb eine eigene Bindung, unabhaengig von BIND:
+    # Wer Port 10000 fuer die Quest oeffnet, oeffnet nicht nebenbei den Desktop.
+    # 5901 wird nicht veroeffentlicht: VNC hoert im Container nur auf
+    # localhost (-localhost yes) und ist nur ueber noVNC erreichbar.
+    ports:
+      - "${GUI_BIND:-127.0.0.1}:6080:6080"
+    # rviz2 ist PID 1 und beendet sich auf SIGINT wie ein Strg+C.
+    stop_signal: SIGINT
+    tty: true
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep rviz2 >/dev/null"]
+      interval: 5s
+      timeout: 3s
+      retries: 20

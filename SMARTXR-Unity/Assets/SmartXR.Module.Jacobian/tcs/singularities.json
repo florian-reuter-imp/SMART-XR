@@ -1,0 +1,83 @@
+{
+  "chapter": "Singularities",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals – Singularities",
+        "text": [
+          "Understand what a kinematic singularity is.",
+          "Tell the three kinds apart – shoulder, elbow, wrist.",
+          "Know which remedy belongs to which kind."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "What is a Singularity?",
+        "text": [
+          "A configuration in which the Jacobian loses rank.",
+          "Intuitively: the robot can no longer move in a certain direction – the velocity ellipsoid collapses into a disc.",
+          "A small tool motion then demands enormous joint motions.",
+          "The measure is the smallest singular value. Zero means exactly inside, small means close – and close is the real problem in operation."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Three Kinds, Three Remedies",
+        "text": [
+          "WRIST: axes 4 and 6 line up, q5 is near zero. A rotation at fixed position is lost – the position itself stays controllable. Remedy: reconfigure, approach the same path with different q4 and q6.",
+          "ELBOW: upper and lower arm line up, the arm is stretched or folded. Motion along the arm is lost. Remedy: move away from the workspace edge – reconfiguring does not help here.",
+          "SHOULDER: the wrist centre lies on axis 1, which can no longer turn it away. Remedy: do not drive through the centre above the base.",
+          "The wrist kind is the most common in operation, because it sits in the middle of the workspace rather than at its edge."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "What Singularities Do",
+        "text": [
+          "Nearby, small Cartesian paths need large joint angles.",
+          "Control becomes imprecise or jittery.",
+          "Industrial controllers slow down in such regions or refuse the path – that is not a fault but protection.",
+          "So the question belongs in path planning, not in troubleshooting."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "SceneAction",
+      "data": {
+        "action": "singularity_exploration",
+        "autoAdvance": false,
+        "title": "Try it Yourself – Approaching a Singularity",
+        "text": [
+          "Drive the robot into a stretched configuration and watch how the joints behave.",
+          "Watch the smallest singular value fall and the ellipsoid flatten.",
+          "Try all three kinds: q5 to zero for the wrist, stretch the arm for the elbow, tool above the base for the shoulder."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Summary – Singularities",
+        "text": [
+          "Singularities are configurations in which the robot loses a direction of motion.",
+          "They lead to large joint motions and restless behaviour.",
+          "Which remedy helps depends on the kind – reconfiguring only for the wrist.",
+          "Recognising and avoiding them is part of robot programming."
+        ]
+      }
+    }
+  ]
+}

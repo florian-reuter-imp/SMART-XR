@@ -1,0 +1,66 @@
+{
+  "chapter": "Path Planning",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Objectives: Path Planning",
+        "text": [
+          "Tell point-to-point motion from linear motion and know what each is good for.",
+          "Know what a waypoint is: a pose, not a point.",
+          "Understand why linear motion needs inverse kinematics at every step.",
+          "Know what makes a target unreachable and what to do about it."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Point-to-point",
+        "text": [
+          "In a point-to-point motion each axis moves from its start angle to its goal angle at its own rate. The axes finish together, but the tool point follows whatever arc results.",
+          "It is the fastest motion for the joints and the easiest to compute: no inverse kinematics on the way, only at the goal.",
+          "The path of the tool is not controlled. Between two points the tool may sweep through space you did not expect."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Linear",
+        "text": [
+          "In a linear motion the tool point stays on the straight line between the points. For every step on that line the inverse kinematics is solved anew.",
+          "The joints then move unevenly, and near a singularity they cannot follow at all: a straight line through a singularity has no finite joint rates.",
+          "Linear is for processes: welding, gluing, machining. Point-to-point is for getting from here to there."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Waypoints are poses",
+        "text": [
+          "A waypoint is a pose: position and orientation. Grabbing one in VR and moving it is editing the program. The order of the points is the order of the motion.",
+          "Each point carries its motion type to the next. A path can mix: point-to-point to the start of a seam, linear along it.",
+          "The loop replays the path. That is how one sees the whole motion again from the viewer's position."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "When a path fails",
+        "text": [
+          "A target can be out of reach, or inside reach but outside a joint limit, or on the far side of a singularity. The station refuses to start and says which.",
+          "Move the point closer to the robot, or turn it, or change the motion type. Planners do the same, only faster, and they report in the same terms.",
+          "A path that works in simulation can still fail on the real cell: cables, fixtures and speed limits are not in the geometry."
+        ]
+      }
+    }
+  ]
+}

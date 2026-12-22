@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &39446975063139736
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 277135816101499990}
+  - component: {fileID: 1193335198455973222}
+  - component: {fileID: 2180832058135285385}
+  - component: {fileID: 2860907512145856220}
+  m_Layer: 0
+  m_Name: IkPedestal
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &277135816101499990
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39446975063139736}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1193335198455973222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39446975063139736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 719db95dfe5748ad9a6e24094b76e418, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SmartXR.Blocks::SmartXR.Blocks.FeatureBlock
+  blockId: 
+  displayName: IK pedestal
+  Needs:
+  - Kind: input.hand
+    Qualifier: right
+    Optional: 1
+    Priority: 0
+    Amount: 1
+  LockInputWhenInactive: 1
+  InputRoot: {fileID: 0}
+  AutoGrabRobots: 1
+  Chapter: 
+--- !u!114 &2180832058135285385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39446975063139736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 120eb8eb64f54b7c954f099d878b2cf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SmartXR.Blocks::SmartXR.Blocks.DistanceActivation
+  WakeRadius: 2.5
+  SleepRadius: 3
+  Center: {fileID: 0}
+  IgnoreHeight: 1
+--- !u!114 &2860907512145856220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39446975063139736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94fc14e2df9845e3bbddd4bfe8c59360, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SmartXR.Showcase::SmartXR.Showcase.IkPedestal
+  ShowModel: 1
+  BaseHeight: 0.95
+  Grabbable: 1

@@ -1,0 +1,84 @@
+{
+  "chapter": "Jacobian and Analysis",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals – Jacobian",
+        "text": [
+          "Understand the role of the Jacobian in kinematics.",
+          "See how it relates to singularities and stiffness.",
+          "Read manipulability and condition number – and know which of the two numbers may be compared at all."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "What is the Jacobian?",
+        "text": [
+          "It maps joint velocities to the velocity of the tool point.",
+          "Its entries depend on the current joint configuration – it is a property of the pose, not of the robot.",
+          "Rank and singular values tell how well the robot can be controlled in which direction."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "The Velocity Ellipsoid",
+        "text": [
+          "Turning all joints at equal magnitude, the tool point traces an ellipsoid of possible velocities.",
+          "Long axis = the direction in which the robot easily becomes fast.",
+          "Short axis = there the same tool velocity needs far more joint motion.",
+          "The product of the semi-axes is Yoshikawa's manipulability. It becomes zero when an axis collapses – that is, in a singularity.",
+          "Careful, do not confuse this with the compliance ellipsoid: there the long axis is the soft direction, here the fast one. Two different questions."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Careful: The Condition Number Depends on the Unit",
+        "text": [
+          "The 6×n matrix mixes two kinds of rows: the upper three compute in metres, the lower three in radians, which is dimensionless.",
+          "Consequence: computing in millimetres instead of metres makes the upper three rows a thousand times larger – and the condition number differs.",
+          "It is therefore not a property of the robot but of the chosen unit. The same holds for manipulability: it has unit m³ and is not comparable between robots of different size.",
+          "Three ways out: look at translation and rotation separately (within one block the units agree); make it dimensionless with a characteristic length; or look only at the smallest singular value, which needs no ratio.",
+          "This course shows them separately. Where a mixed number appears, it is named that way on purpose – as a warning."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "SceneAction",
+      "data": {
+        "action": "manipulability_exploration",
+        "autoAdvance": false,
+        "title": "Try it Yourself – Manipulability",
+        "text": [
+          "Drive the robot through different configurations and watch how the ellipsoid and the figures change.",
+          "Note where manipulability is large – usually in the middle of the workspace, with the arm bent.",
+          "Switch between metres and millimetres and see which figure changes and which does not."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Summary – Jacobian and Analysis",
+        "text": [
+          "The Jacobian links joint and Cartesian velocities and depends on the pose.",
+          "Its singular values reveal singularities and weak directions.",
+          "The smallest singular value is the dependable measure for “close to a singularity”; compare condition numbers only within equal units.",
+          "This is computed in Unity, without ROS – from the same chain the inverse kinematics uses."
+        ]
+      }
+    }
+  ]
+}

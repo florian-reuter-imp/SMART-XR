@@ -1,0 +1,12 @@
+# Known failures for tools/check-local.ps1.
+# Lines:  test: <pattern>   check: <name>   dirty: <path>
+# Patterns use * and ?, matched against the full and the short test name.
+# Known failures are still reported ("failed known") but do not fail the
+# run. Keep this list short and say why each entry is here.
+#
+# Examples:
+#   test: *BibliothekTests.A7_*     # needs the full local robot library
+#   dirty: notes.txt                # local file that is never committed
+#
+# Tests that need the robot dataset skip themselves when it is not there,
+# so a fresh clone needs no entry.

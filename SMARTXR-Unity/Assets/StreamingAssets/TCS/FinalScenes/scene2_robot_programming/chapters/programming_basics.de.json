@@ -1,0 +1,90 @@
+{
+  "chapter": "Grundlagen des Programmierens",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele – Grundlagen",
+        "text": [
+          "Den Unterschied zwischen Gelenkraum und kartesischem Raum verstehen.",
+          "Erkennen, was ein Roboterprogramm im industriellen Sinn ist.",
+          "Sehen, wie ROS 2 und MoveIt die Bewegung im Hintergrund tragen."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Was ist ein Roboterprogramm?",
+        "text": [
+          "Ein Roboterprogramm ist eine Abfolge von Bewegungen und Aktionen, die die Steuerung abarbeitet.",
+          "Typisch sind Fahrbefehle, Ein- und Ausgänge, Wartezeiten, Sicherheitsabfragen und Fehlerbehandlung.",
+          "In SMART-XR geht es um den Bewegungsteil und darum, wie er sich in XR anfassen lässt."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Gelenkraum und kartesischer Raum",
+        "text": [
+          "Im Gelenkraum gibt man einzelne Gelenkwinkel vor, etwa A1 bis A6.",
+          "Im kartesischen Raum gibt man die Pose des Werkzeugs vor, also Lage und Ausrichtung.",
+          "In der Praxis wird gemischt: Gelenkfahrten für sichere Wege, kartesische Fahrten für genaue."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Hinter den Kulissen: vorwaerts und rueckwaerts",
+        "text": [
+          "Vorwaerts: aus den Gelenkwinkeln die Pose des Werkzeugs berechnen.",
+          "Rueckwaerts: aus der gewuenschten Pose die noetigen Gelenkwinkel berechnen.",
+          "In dieser Szene rechnet Unity die Rueckwaertstransformation selbst - deshalb folgt der Roboter deinem Ziel unmittelbar.",
+          "In Szene 3 erledigt dasselbe MoveIt im Container, angesprochen ueber ROS 2: dieselbe Frage, ein anderes Rechenwerk."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Selbst ausprobieren – Gelenke gegen Raum",
+        "text": [
+          "Bewege den Arm in XR und beobachte, wie sich die Gelenkwinkel ändern, wenn du am Werkzeug ziehst.",
+          "(interaction: joint_cartesian_exploration)"
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Bewegungsarten",
+        "text": [
+          "Industrieprogramme bestehen aus Bausteinen: Gelenkfahrt, Linearfahrt, Kreisfahrt.",
+          "Jeder Baustein hat Parameter: Geschwindigkeit, Beschleunigung, Überschleifen, Ziel.",
+          "In SMART-XR werden sie als Zielpunkte und Bahnen in der Szene sichtbar."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – Grundlagen",
+        "text": [
+          "Ein Roboterprogramm ist eine geordnete Folge von Bewegungen und Aktionen.",
+          "Gelenkraum und kartesischer Raum sind zwei Sichten auf denselben Roboter.",
+          "MoveIt und ROS 2 liefern Kinematik und Verbindung im Hintergrund.",
+          "XR macht diese Begriffe sichtbar, statt sie nur zu beschreiben."
+        ]
+      }
+    }
+  ]
+}

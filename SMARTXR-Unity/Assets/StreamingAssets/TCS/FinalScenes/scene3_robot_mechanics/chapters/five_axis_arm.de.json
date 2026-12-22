@@ -1,0 +1,96 @@
+{
+  "chapter": "Fünf Achsen, eine fehlende Drehung",
+  "blocks": [
+    {
+      "id": "five_axis_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele",
+        "text": [
+          "Verstehen, warum ein Arm mit fünf Gelenken nicht jede Pose erreicht.",
+          "Erkennen, welche Drehung fehlt — und warum es die Gierung des Werkzeugs ist.",
+          "Nachvollziehen, warum der Werkzeugpunkt auf die Rollachse gehört.",
+          "Die Vorschau lesen: was der Arm wirklich tun wird, bevor er sich bewegt."
+        ]
+      }
+    },
+    {
+      "id": "five_axis_002",
+      "type": "Slide",
+      "data": {
+        "title": "Freiheitsgrade zählen",
+        "text": [
+          "Eine Pose im Raum hat sechs Freiheitsgrade: drei für die Lage, drei für die Ausrichtung.",
+          "Der SO-101 hat fünf Gelenke, die das Werkzeug bewegen, dazu den Greifer.",
+          "Fünf ist weniger als sechs, also sind manche Posen schlicht nicht verfügbar. Das ist kein Mangel, das ist die Bauart.",
+          "Spannend ist nicht, dass etwas fehlt, sondern was genau."
+        ]
+      }
+    },
+    {
+      "id": "five_axis_003",
+      "type": "Slide",
+      "data": {
+        "title": "Wie der Arm gebaut ist",
+        "text": [
+          "Gelenk 1 dreht um die Hochachse. Es schwenkt die ganze Arbeitsebene des Arms.",
+          "Die Gelenke 2, 3 und 4 liegen waagerecht und parallel zueinander. Sie bewegen das Werkzeug innerhalb dieser Ebene.",
+          "Gelenk 5 dreht um die Werkzeugachse selbst: Es rollt den Greifer.",
+          "Der Arm bietet also Position (3), das Nicken des Werkzeugs in der Ebene (1) und das Rollen (1). Zusammen fünf."
+        ]
+      }
+    },
+    {
+      "id": "five_axis_004",
+      "type": "Slide",
+      "data": {
+        "title": "Die fehlende Drehung",
+        "text": [
+          "Es fehlt die Gierung des Werkzeugs: es um die Senkrechte zu drehen, während der Werkzeugpunkt stehen bleibt.",
+          "Um die Senkrechte der Basis zu drehen geht sehr wohl, das ist Gelenk 1 — nur wandert der Werkzeugpunkt dabei auf einem Kreis.",
+          "Gierung und Position hängen also zusammen: Mit dem Punkt ist Gelenk 1 festgelegt und damit die Gierung.",
+          "Zum Nachfühlen: Zeig mit dem Unterarm auf einen Punkt auf dem Tisch. Die Hand kannst du kippen und rollen, aber seitlich drehen nur, indem du den Ellbogen bewegst — und dann wandert die Fingerspitze mit."
+        ]
+      }
+    },
+    {
+      "id": "five_axis_005",
+      "type": "Slide",
+      "data": {
+        "title": "Wohin der Werkzeugpunkt gehört",
+        "text": [
+          "Der Werkzeugpunkt ist nicht von der Natur gegeben, er ist eine Festlegung — und sie hat Folgen.",
+          "Liegt er AUF der Rollachse, bewegt ihn das Rollen nicht. Position und Nicken bestimmen dann die Gelenke 1 bis 4, Gelenk 5 bleibt frei. Die Rückwärtstransformation zerfällt in zwei einfache Hälften.",
+          "Liegt er NEBEN der Achse, schwenkt das Rollen ihn auf einem Kreis. Position und Rollwinkel sind gekoppelt, die saubere Zerlegung ist dahin.",
+          "Deshalb wurde der Werkzeugpunkt des SO-101 auf die Rollachse gelegt, obwohl der wirkliche Greifmittelpunkt rund zwei Zentimeter daneben liegt. Industrieroboter machen es genauso."
+        ]
+      }
+    },
+    {
+      "id": "five_axis_006",
+      "type": "Slide",
+      "data": {
+        "title": "Die Vorschau",
+        "text": [
+          "Wenn du am Griff ziehst, rechnet die Software zuerst aus, was der Arm aus deinem Wunsch machen kann.",
+          "Die Position bleibt. Die Anfahrrichtung wird in die Arbeitsebene projiziert. Der weggeworfene Anteil ist genau die fehlende Gierung — und er wird dir als Winkel angezeigt.",
+          "Der Geist, den du siehst, ist die Pose, die der Arm wirklich einnehmen wird, nicht die, die du verlangt hast.",
+          "Genau dafür ist die Vorschau da: Du merkst sofort, was geht und was nicht, statt eine falsche Erwartung aufzubauen und hinterher überrascht zu werden."
+        ]
+      }
+    },
+    {
+      "id": "five_axis_007",
+      "type": "Slide",
+      "data": {
+        "title": "Was daraus fürs Programmieren folgt",
+        "text": [
+          "Ziele als Punkt plus Anfahrrichtung angeben, nicht als vollständige Pose. Das kann der Arm einhalten.",
+          "Braucht eine Aufgabe die fehlende Gierung wirklich, dreh das Werkstück statt des Werkzeugs — oder stell die Basis anders.",
+          "Ein Arm mit sechs Gelenken hebt die Einschränkung auf, aber die Überlegung bleibt dieselbe: Gelenke zählen, Bedingungen zählen, und wissen, welche man fallen lassen darf.",
+          "In der Robotik ist das Alltag: Man kämpft nicht gegen die Kinematik, man legt die Aufgabe um sie herum an."
+        ]
+      }
+    }
+  ]
+}

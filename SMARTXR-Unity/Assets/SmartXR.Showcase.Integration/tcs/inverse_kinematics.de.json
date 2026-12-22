@@ -1,0 +1,78 @@
+{
+  "chapter": "Rückwärtstransformation",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele: Rückwärtstransformation",
+        "text": [
+          "Wissen, was die Rückwärtstransformation berechnet und warum sie mehrere Antworten haben kann.",
+          "Eine geschlossene Lösung von einer numerischen unterscheiden und wissen, wann welche gebraucht wird.",
+          "Wissen, was ein Lösungszweig ist und warum eine Steuerung auf ihrem Zweig bleiben muss.",
+          "Ein unerreichbares Ziel erkennen und wissen, was ein ehrlicher Roboter damit tut."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Lage hinein, Winkel heraus",
+        "text": [
+          "Die Vorwärtstransformation macht aus Gelenkwinkeln eine Werkzeuglage. Die Rückwärtstransformation geht den anderen Weg: Zu einer gewünschten Lage des Werkzeugs sind Gelenkwinkel gesucht, die sie erzeugen.",
+          "Für sechs Drehgelenke mit sphärischem Handgelenk, die OPW-Bauart, gibt es eine geschlossene Lösung. Ein paar Zeilen Trigonometrie liefern alle Lösungen auf einmal: keine Iteration, kein Startwert, keine Toleranz.",
+          "Die Bauart ist die Bedingung. Ändert sich der Arm, gibt es die geschlossene Form vielleicht nicht mehr; dann übernimmt ein numerisches Verfahren."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Acht Antworten",
+        "text": [
+          "Die Position des Werkzeugs legt den Handgelenkpunkt fest, und der Arm erreicht diesen Punkt mit der Schulter vorn oder hinten und mit dem Ellenbogen oben oder unten. Das sind vier Armhaltungen.",
+          "Zu jeder davon kann das Handgelenk auf zwei Arten dieselbe Ausrichtung erzeugen: normal oder durchgeschlagen. Vier mal zwei ist acht.",
+          "Acht ist der allgemeine Fall. In einer Singularität fallen Lösungen zusammen, und außerhalb der Reichweite gibt es keine."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Auf dem Zweig bleiben",
+        "text": [
+          "Eine Steuerung muss in jedem Takt eine der acht wählen. Die den vorigen Winkeln nächste zu nehmen hält die Bewegung stetig.",
+          "Der Wechsel auf einen anderen Zweig heißt eine große Gelenkbewegung für eine winzige Zielbewegung: Der Arm würde springen. Am echten Roboter ist das ein Fehler, in der Simulation ein Flackern.",
+          "Genau das tut der Stand: Er rechnet alle acht und zeigt die, die der zuletzt gezeigten am nächsten liegt."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Was am Stand zu sehen ist",
+        "text": [
+          "Die gelbe Kugel ist das Ziel. Das Dreibein Target ist die Lage, die hineingeht, das Dreibein TCP die Lage, die aus den gerechneten Winkeln wieder herauskommt.",
+          "Beide müssen übereinanderliegen. Ihr Abstand steht unter dem Text und ist das Maß dafür, dass die Rechnung aufgeht. Millimeter sind ein Rahmenfehler, Dezimeter ein Programmfehler.",
+          "Verlässt das Ziel den Arbeitsraum, bleibt der Arm stehen, wo er war. Ein eingefrorener Roboter ist ehrlicher als einer, der in eine unmögliche Haltung springt."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Numerisch, wenn es keine geschlossene Form gibt",
+        "text": [
+          "Ein numerischer Löser beginnt bei einem Startwert und iteriert mit der Jacobi-Matrix, bis der Fehler klein genug ist. Er konvergiert zu einer Lösung, und nicht unbedingt zu der gewünschten.",
+          "Er braucht Toleranzen, eine Iterationsgrenze und einen guten Start. Nahe Singularitäten tut er sich schwer, weil die Jacobi-Matrix Rang verliert.",
+          "Die Bibliothek nimmt die geschlossene Form, wo die Bauart es erlaubt, und fällt sonst auf den numerischen Löser zurück. Der Stand zum Fünfachser zeigt einen Fall, der einen eigenen Löser braucht."
+        ]
+      }
+    }
+  ]
+}

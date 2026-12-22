@@ -1,0 +1,66 @@
+{
+  "chapter": "Bahnplanung",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele: Bahnplanung",
+        "text": [
+          "Punkt-zu-Punkt-Bewegung von linearer Bewegung unterscheiden und wissen, wofür welche gut ist.",
+          "Wissen, was ein Wegpunkt ist: eine Lage, kein Punkt.",
+          "Verstehen, warum eine lineare Bewegung in jedem Schritt die Rückwärtstransformation braucht.",
+          "Wissen, was ein Ziel unerreichbar macht und was man dagegen tut."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Punkt-zu-Punkt",
+        "text": [
+          "Bei einer Punkt-zu-Punkt-Bewegung fährt jede Achse von ihrem Start- zu ihrem Zielwinkel mit ihrer eigenen Geschwindigkeit. Die Achsen kommen gemeinsam an, aber der Werkzeugpunkt beschreibt den Bogen, der sich daraus ergibt.",
+          "Sie ist die schnellste Bewegung für die Gelenke und die einfachste zu rechnen: keine Rückwärtstransformation unterwegs, nur am Ziel.",
+          "Die Bahn des Werkzeugs ist nicht geführt. Zwischen zwei Punkten kann das Werkzeug durch Raum streichen, den man nicht erwartet hat."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Linear",
+        "text": [
+          "Bei einer linearen Bewegung bleibt der Werkzeugpunkt auf der Geraden zwischen den Punkten. Für jeden Schritt auf dieser Geraden wird die Rückwärtstransformation neu gelöst.",
+          "Die Gelenke fahren dann ungleichmäßig, und nahe einer Singularität können sie gar nicht folgen: Eine Gerade durch eine Singularität hat keine endlichen Gelenkraten.",
+          "Linear ist für Prozesse: Schweißen, Kleben, Bearbeiten. Punkt-zu-Punkt ist, um von hier nach dort zu kommen."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Wegpunkte sind Lagen",
+        "text": [
+          "Ein Wegpunkt ist eine Lage: Position und Ausrichtung. Ihn in VR zu greifen und zu verschieben heißt, das Programm zu ändern. Die Reihenfolge der Punkte ist die Reihenfolge der Bewegung.",
+          "Jeder Punkt trägt seine Bewegungsart zum nächsten. Eine Bahn kann mischen: Punkt-zu-Punkt bis zum Anfang einer Naht, linear an ihr entlang.",
+          "Die Schleife spielt die Bahn wieder ab. So sieht man die ganze Bewegung noch einmal von der Stelle des Betrachters aus."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Wenn eine Bahn scheitert",
+        "text": [
+          "Ein Ziel kann außer Reichweite liegen, oder in Reichweite, aber außerhalb einer Gelenkgrenze, oder jenseits einer Singularität. Der Stand startet dann nicht und sagt, was es ist.",
+          "Den Punkt näher an den Roboter schieben, oder drehen, oder die Bewegungsart ändern. Planer tun dasselbe, nur schneller, und melden in denselben Begriffen.",
+          "Eine Bahn, die in der Simulation geht, kann an der echten Zelle trotzdem scheitern: Kabel, Vorrichtungen und Geschwindigkeitsgrenzen stehen nicht in der Geometrie."
+        ]
+      }
+    }
+  ]
+}

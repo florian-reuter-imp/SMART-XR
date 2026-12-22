@@ -1,0 +1,79 @@
+{
+  "chapter": "Behind the Scenes – Programming Infrastructure",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Learning Goals – Behind the Scenes (Programming)",
+        "text": [
+          "Understand how Docker, ROS 2 and MoveIt work together.",
+          "See which data flows between Unity and the backend.",
+          "Get an outlook on Behaviour Trees for structuring tasks."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Docker as the Backend Backbone",
+        "text": [
+          "Docker containers encapsulate ROS 2, MoveIt, and supporting services.",
+          "This makes the backend reproducible and easy to deploy on different machines.",
+          "SMART-XR can connect to these containers to access planning, IK, and data logging."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "ROS 2 as the Communication Layer",
+        "text": [
+          "ROS 2 topics stream joint states, TF frames, and commands between Unity and the backend.",
+          "Unity can publish desired poses or waypoints; ROS 2 nodes handle planning and execution.",
+          "This separation keeps XR interaction logic and robot logic cleanly decoupled."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "MoveIt as the Motion Intelligence",
+        "text": [
+          "MoveIt provides IK, FK, collision checking and motion planning.",
+          "It checks whether a path is feasible before anything moves.",
+          "This runs today in scene 3: Unity sends a target, MoveIt plans, a controller executes, joint states come back.",
+          "In this scene the robot is still driven by Unity's own solver - which is why it reacts instantly."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Outlook - Behaviour Trees for Task Logic",
+        "text": [
+          "Planned, not built yet: Behaviour Trees to structure tasks like pick-and-place into reusable nodes.",
+          "Each node is one action: move to pre-pick, close gripper, move to place, retreat.",
+          "The plan is to use BehaviorTree.CPP with Groot2, so the trees are authored in an established tool and can run on the ROS side as well."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Summary – Behind the Scenes (Programming)",
+        "text": [
+          "Docker packages the backend services: ROS 2, MoveIt, logging.",
+          "ROS 2 connects Unity to the robot logic and the planning.",
+          "MoveIt does the computing: kinematics, planning, collision checking.",
+          "Behaviour Trees are the planned next step for structuring larger tasks."
+        ]
+      }
+    }
+  ]
+}

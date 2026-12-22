@@ -1,0 +1,85 @@
+{
+  "chapter": "Conventions: URDF versus DH",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Objectives — Conventions",
+        "text": [
+          "Understand that a robot has several equally valid descriptions.",
+          "Know how URDF and Denavit–Hartenberg differ — and how they do not.",
+          "Recognise that two correct descriptions must produce the same flange pose.",
+          "Know how to check whether a description actually fits the robot."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Two descriptions, one arm",
+        "text": [
+          "URDF describes a robot as a tree of links and joints. Each joint says: here I sit relative to my predecessor, and this is the axis I rotate about. Freely chosen, close to the engineering drawing.",
+          "Denavit–Hartenberg instead places the frames by rules, so that each joint needs four numbers instead of six.",
+          "Both are correct. They describe the same arm.",
+          "The price with DH: the frames sit wherever the rule puts them — sometimes in mid-air, not at a place you could point to on a part."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Why this bothers anyone",
+        "text": [
+          "The usual account stops here: two conventions, different frames, done. That does not explain why anyone should care.",
+          "Here is the point: if both describe the same arm, they **must** compute the same flange pose. At every configuration.",
+          "If they do not, one of them is wrong. And you cannot see that in the frames — both pictures look plausible.",
+          "You only see it by computing both and comparing. That is exactly what this module makes visible."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "The difference is two fixed transformations",
+        "text": [
+          "If both descriptions are right, they differ by exactly two things: one fixed transformation at the foot and one at the tool.",
+          "At the foot: the DH model has its origin where the rule puts it — usually not where the design considers the robot's base to be.",
+          "At the tool: the DH flange sits at the end of the joint chain, while the tool point is often some distance in front of or behind it.",
+          "Nothing mysterious per joint. Two offsets, and in between both compute the same thing. That is the claim the module shows in the scene."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "How to check whether a description fits",
+        "text": [
+          "Not by looking. By computing.",
+          "The procedure: derive the DH parameters from the chain, then use those parameters to compute the flange pose for many configurations and compare against the chain. The largest deviation is the measure.",
+          "This is exactly what the project does when it reads a robot, and it states the number: \"cross-check 0.02 mm\" means the parameters are right. If it says a centimetre, the kinematic type does not fit DH and the numeric solver takes over.",
+          "Of the library's 229 robots, 80 solve in closed form. The others are not broken — they simply have a type for which no closed formula exists, such as an offset wrist."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "SceneAction",
+      "data": {
+        "action": "convention_comparison",
+        "autoAdvance": false,
+        "title": "Try it — two computations, one flange",
+        "text": [
+          "Two frames sit at the flange in the scene: one from the chain, one from the derived model. They are pulled slightly apart, otherwise they would lie on top of each other.",
+          "Read the number on the panel: that is their distance. With a good derivation it is hundredths of a millimetre, and the matrix beside it is the identity.",
+          "Now move several joints into a clearly different configuration. The number has to stay small — and that is the proof. At one configuration it could be coincidence; at two far apart it cannot.",
+          "The exercise counts as done once the two computations have agreed at two clearly different configurations."
+        ]
+      }
+    }
+  ]
+}

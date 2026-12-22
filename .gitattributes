@@ -1,0 +1,57 @@
+# Zeilenenden normalisieren: im Repo LF, im Arbeitsbaum plattformueblich.
+* text=auto
+
+*.cs        text diff=csharp
+*.asmdef    text
+*.json      text
+*.md        text
+*.yml       text
+*.yaml      text
+*.xml       text
+*.urdf      text
+*.xacro     text
+*.shader    text
+*.uss       text
+*.uxml      text
+*.py        text
+*.sh        text eol=lf
+Makefile    text eol=lf
+Dockerfile  text eol=lf
+
+# Alles im Docker-Stapel wird im Linux-Container gelesen oder ausgefuehrt:
+# immer LF, auch bei core.autocrlf=true unter Windows. Ein CR in der
+# Shebang-Zeile (entrypoint.sh, selbsttest.py) bricht den Start mit
+# "no such file". Binaerdateien bleiben durch die Regeln unten binaer.
+SMART-XR-Docker/** text=auto eol=lf
+SMART-XR-Docker/**/*.ps1 text eol=crlf
+
+# Unity-Textformate: als Text fuehren, aber nicht zusammenfuehren lassen —
+# ein Merge in diesen Dateien beschaedigt sie mehr, als er hilft.
+*.unity     text merge=binary
+*.prefab    text merge=binary
+*.asset     text merge=binary
+*.mat       text merge=binary
+*.anim      text merge=binary
+*.controller text merge=binary
+*.meta      text merge=binary
+
+# Binaerformate
+*.png binary
+*.jpg binary
+*.tga binary
+*.tif binary
+*.exr binary
+*.fbx binary
+*.blend binary
+*.stl binary
+*.dae binary
+*.wrl binary
+*.dll binary
+*.pdb binary
+*.so  binary
+*.mp4 binary
+*.wav binary
+*.ttf binary
+*.otf binary
+*.tgz binary
+*.unitypackage binary

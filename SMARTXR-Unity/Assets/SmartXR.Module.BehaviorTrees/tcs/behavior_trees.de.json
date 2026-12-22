@@ -1,0 +1,96 @@
+{
+  "chapter": "Verhaltensbäume",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele – Verhaltensbäume",
+        "text": [
+          "Verstehen, wie ein Verhaltensbaum einen Ablauf beschreibt.",
+          "Die vier Knotenarten unterscheiden können.",
+          "Wissen, warum ein Baum *getickt* und nicht *abgearbeitet* wird – das ist die Stelle, an der fast alle zuerst stolpern."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Was ist ein Verhaltensbaum?",
+        "text": [
+          "Ein Baum beschreibt, *was unter welchen Bedingungen* geschehen soll – nicht eine feste Reihenfolge von Befehlen.",
+          "Die Blätter tun etwas oder prüfen etwas. Die inneren Knoten entscheiden, welches Blatt an der Reihe ist.",
+          "Jeder Knoten meldet genau eines von drei Ergebnissen: **Erfolg**, **Misserfolg** oder **läuft noch**.",
+          "Das dritte ist das Entscheidende. Ohne „läuft noch“ wäre ein Baum nur ein umständliches Flussdiagramm."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Die vier Knotenarten",
+        "text": [
+          "SEQUENZ: führt die Kinder der Reihe nach aus und bricht beim ersten Misserfolg ab. „Erst hinfahren, dann greifen, dann anheben.“",
+          "AUSWAHL (Fallback): probiert die Kinder der Reihe nach, bis eines gelingt. „Versuch es so; wenn das nicht geht, dann anders.“",
+          "DEKORATOR: hängt vor einem Kind und verändert dessen Ergebnis – wiederholen, umkehren, mit Zeitgrenze versehen.",
+          "BLATT: die eigentliche Arbeit. Bei uns MoveToJoints, MoveToPose, Wait, CheckSignal, WaitForSignal, SetSignal."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Vorsicht: Ein Baum wird getickt, nicht abgearbeitet",
+        "text": [
+          "Ein Programm läuft von oben nach unten durch. Ein Verhaltensbaum **nicht**.",
+          "Stattdessen wird er viele Male pro Sekunde von der Wurzel aus neu durchlaufen – ein *Tick*. Jeder Tick wandert erneut von oben herein, bis er den Knoten erreicht, der „läuft noch“ gemeldet hat.",
+          "Daraus folgt etwas, das überrascht: **Bedingungen weiter oben werden bei jedem Tick erneut geprüft.** Fällt eine Bedingung weg, während unten noch etwas läuft, bricht der Zweig ab – ohne dass jemand das ausdrücklich programmiert hätte.",
+          "Genau das macht Verhaltensbäume robust: Reagieren ist der Normalfall, nicht der Sonderfall. Und genau das verwirrt, wenn man sie wie ein Programm liest."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Warum nicht einfach eine Zustandsmaschine?",
+        "text": [
+          "Eine Zustandsmaschine braucht für jeden Übergang eine eigene Kante. Bei n Zuständen werden das schnell n² Kanten – und jede ist eine Stelle, die jemand vergessen kann.",
+          "Im Baum steckt der Übergang in der Struktur: Was oben steht, hat Vorrang. Einen Abbruchfall ergänzt man, indem man ihn weiter oben einhängt.",
+          "Der Preis: Der Ablauf ist nicht mehr auf einen Blick als Reihenfolge lesbar. Man muss die Tick-Regel im Kopf haben.",
+          "Industriell verbreitet sind beide. Bäume gewinnen dort, wo viele Störfälle zu behandeln sind – also in der Robotik."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "SceneAction",
+      "data": {
+        "action": "behavior_tree_exercise",
+        "autoAdvance": false,
+        "title": "Selbst ausprobieren – einen Ablauf bauen",
+        "text": [
+          "Baue in der Tafel einen Ablauf: auf ein Signal warten, hinfahren, greifen, ablegen.",
+          "Starte ihn und sieh zu, welcher Knoten gerade „läuft noch“ meldet – die Tafel färbt ihn ein.",
+          "Nimm dann das Signal weg, während die Bewegung läuft. Beobachte, dass der Zweig abbricht, obwohl unten noch etwas unterwegs war. Das ist die Tick-Regel in Aktion."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – Verhaltensbäume",
+        "text": [
+          "Ein Baum beschreibt Bedingungen und Vorrang, keine feste Befehlsfolge.",
+          "Drei Ergebnisse je Knoten: Erfolg, Misserfolg, läuft noch.",
+          "Getickt, nicht abgearbeitet – deshalb reagiert ein Baum von selbst auf weggefallene Bedingungen.",
+          "Das XML ist das Austauschformat. Gebaut wird hier, ausgeführt wahlweise in Unity oder im ROS-Stapel, und ein fremder Editor kann denselben Baum lesen."
+        ]
+      }
+    }
+  ]
+}

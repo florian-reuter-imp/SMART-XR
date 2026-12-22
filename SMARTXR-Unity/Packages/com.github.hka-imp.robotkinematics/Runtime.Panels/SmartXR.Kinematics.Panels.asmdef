@@ -1,0 +1,25 @@
+{
+    "name": "SmartXR.Kinematics.Panels",
+    "rootNamespace": "SmartXR.Kinematics.Drives",
+    "references": [
+        "SmartXR.Kinematics",
+        "SmartXR.Kinematics.Drives"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_UITK"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.modules.uielements",
+            "expression": "",
+            "define": "SMARTXR_UITK"
+        }
+    ],
+    "noEngineReferences": false
+}

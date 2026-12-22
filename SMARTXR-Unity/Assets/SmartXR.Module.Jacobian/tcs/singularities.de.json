@@ -1,0 +1,83 @@
+{
+  "chapter": "Singularitäten",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele – Singularitäten",
+        "text": [
+          "Verstehen, was eine kinematische Singularität ist.",
+          "Die drei Arten unterscheiden können – Schulter, Ellbogen, Handgelenk.",
+          "Wissen, welche Abhilfe zu welcher Art gehört."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Was ist eine Singularität?",
+        "text": [
+          "Eine Stellung, in der die Jacobi-Matrix ihren Rang verliert.",
+          "Anschaulich: Der Roboter kann sich in eine bestimmte Richtung nicht mehr bewegen – das Geschwindigkeitsellipsoid fällt zu einer Scheibe zusammen.",
+          "Eine kleine Bewegung des Werkzeugs verlangt dann riesige Gelenkbewegungen.",
+          "Maß dafür ist der kleinste Singulärwert. Null heißt genau drin, klein heißt nah dran – und nah dran ist im Betrieb das eigentliche Problem."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Drei Arten, drei Abhilfen",
+        "text": [
+          "HANDGELENK: Achse 4 und Achse 6 stehen in einer Linie, q5 ist nahe null. Verloren geht eine Drehung bei festgehaltener Position – die Position selbst bleibt steuerbar. Abhilfe: umkonfigurieren, also dieselbe Bahn mit anderem q4 und q6 anfahren.",
+          "ELLBOGEN: Ober- und Unterarm in einer Linie, der Arm ist gestreckt oder eingeklappt. Verloren geht die Bewegung längs des Arms. Abhilfe: weg vom Rand des Arbeitsraums – umkonfigurieren hilft hier nicht.",
+          "SCHULTER: Der Handgelenkmittelpunkt liegt auf Achse 1. Achse 1 dreht ihn dort nicht mehr weg. Abhilfe: nicht durch die Mitte über dem Sockel fahren.",
+          "Das Handgelenk ist die häufigste im Betrieb, weil sie mitten im Arbeitsraum liegt und nicht am Rand."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Was Singularitäten anrichten",
+        "text": [
+          "In der Nähe brauchen kleine kartesische Wege große Gelenkwinkel.",
+          "Die Regelung wird ungenau oder unruhig.",
+          "Industriesteuerungen bremsen in solchen Bereichen ab oder verweigern die Bahn – das ist kein Fehler, sondern Schutz.",
+          "Deshalb gehört die Frage schon in die Bahnplanung und nicht erst in die Fehlersuche."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "SceneAction",
+      "data": {
+        "action": "singularity_exploration",
+        "autoAdvance": false,
+        "title": "Selbst ausprobieren – an eine Singularität heranfahren",
+        "text": [
+          "Fahre den Roboter in eine gestreckte Stellung und beobachte, wie sich die Gelenke verhalten.",
+          "Sieh zu, wie der kleinste Singulärwert fällt und das Ellipsoid flach wird.",
+          "Probiere alle drei Arten: q5 auf null für das Handgelenk, Arm strecken für den Ellbogen, Werkzeug über den Sockel für die Schulter."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – Singularitäten",
+        "text": [
+          "Singularitäten sind Stellungen, in denen der Roboter eine Bewegungsrichtung verliert.",
+          "Sie führen zu großen Gelenkbewegungen und unruhigem Verhalten.",
+          "Welche Abhilfe hilft, hängt an der Art – Umkonfigurieren nur beim Handgelenk.",
+          "Sie zu erkennen und zu umgehen gehört zum Programmieren dazu."
+        ]
+      }
+    }
+  ]
+}

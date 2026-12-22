@@ -1,0 +1,78 @@
+{
+  "chapter": "Outlook - Code Generation",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Outlook - Code Generation",
+        "text": [
+          "This chapter is an outlook: the path from waypoints to a robot program is intended, not built yet.",
+          "The goal is a real program on a real controller, not an imitation inside Unity.",
+          "An earlier attempt with URSim failed on a practical point: its user interface could not be embedded into Unity.",
+          "The current plan goes through an established backend (BehaviorTree.CPP with Groot2), which can be authored from the scene and later observed through the ROS 2 stack."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "From Waypoints to Code",
+        "text": [
+          "Each waypoint can be translated into a move instruction in a robot language.",
+          "A sequence of waypoints becomes a program: approach, pick, move, place, retreat.",
+          "Parameters like speed, acceleration, and blending can be added automatically or configured."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Targeting URScript (Example)",
+        "text": [
+          "URScript is the programming language for Universal Robots controllers.",
+          "Waypoints become URScript commands like `movej` or `movel` with pose or joint targets.",
+          "SMART-XR can export these scripts for testing in URSim or on a real controller (with care)."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Behind the Scenes: URSim & Validation",
+        "text": [
+          "URSim emulates a UR controller and lets you run URScript programs in a virtual environment.",
+          "You can compare XR-generated paths with how the real controller would execute them.",
+          "In Unity, URSim can be integrated via a web page display, but the important part is the controller behavior, not the UI."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Try it Yourself – Code Export",
+        "text": [
+          "Generate a simple pick-and-place program from recorded waypoints and inspect the resulting URScript.",
+          "(interaction: export_code)"
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Summary – Code Generation",
+        "text": [
+          "Waypoints in XR can be translated into robot programs.",
+          "Different robot brands use different languages, but the motion concepts are similar.",
+          "URSim provides a safe environment to test generated programs.",
+          "The XR pipeline bridges intuitive motion design and real controller execution."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "course": "SMART-XR Robotics Path",
+  "comment": "Durchgehender Pfad ueber alle drei Szenen. Wird derzeit von keiner Szene geladen: Jede Szene laedt ihre eigene Gliederung, weil der Fortschritt einen Szenenwechsel noch nicht uebersteht. Die Pfade stimmen jetzt wieder, damit der Weg offen bleibt.",
+  "start": "scene1_robot_library",
+  "scenes": [
+    "scene1_robot_library/course.json",
+    "scene2_robot_programming/course.json",
+    "scene3_robot_mechanics/course.json"
+  ]
+}

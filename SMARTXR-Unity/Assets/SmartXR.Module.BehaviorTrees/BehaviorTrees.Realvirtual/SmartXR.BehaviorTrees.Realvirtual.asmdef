@@ -1,0 +1,25 @@
+{
+    "name": "SmartXR.BehaviorTrees.Realvirtual",
+    "rootNamespace": "SmartXR.BehaviorTrees.Realvirtual",
+    "references": [
+        "SmartXR.BehaviorTrees",
+        "realvirtual.base"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_REALVIRTUAL"
+    ],
+    "versionDefines": [
+        {
+            "name": "io.realvirtual.starter",
+            "expression": "",
+            "define": "SMARTXR_REALVIRTUAL"
+        }
+    ],
+    "noEngineReferences": false
+}

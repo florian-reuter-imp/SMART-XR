@@ -1,0 +1,20 @@
+{
+  "chapter": "Welcome",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "2. Scene - Robot Programming",
+        "text": [
+          "Welcome to the SMART-XR robot programming scene. ",
+          "In this scene you will learn the basics of robot programming hands-on: ",
+          "Select a robot, place target points in the environment, and immediately see how these points form a motion path.",
+          "You will also understand the difference between controlling a robot in joint space and why reachability is a key constraint.",
+          "The goal is to make robot motion logic easy to grasp - not only in code, but through direct interaction in the scene.",
+          "These texts are available in English and German. Press F11, or the menu button on the left controller, to switch."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "name": "ForwardKinematics",
+  "beschreibung": "Aus Achswinkeln wird eine Pose: die Gelenkwerte an jedem Gelenk, die Koordinatensysteme T0_i der Kette samt ihrer Matrix, und der Vergleich zweier Beschreibungen desselben Arms (URDF gegen DH). Zeigt, dass die Vorwaertstransformation ein Produkt ist und dass die Rahmen an einer Konvention haengen.",
+  "fassung": "0.1.0",
+  "braucht": {
+    "pakete": [
+      "com.github.hka-imp.robotkinematics"
+    ],
+    "assemblies": [
+      "SmartXR.Kinematics",
+      "SmartXR.Kinematics.Labels",
+      "Unity.TextMeshPro"
+    ],
+    "optional": [
+      {
+        "paket": "com.github.hka-imp.tcs",
+        "assembly": "SmartXR.ForwardKinematics.Tcs",
+        "stellt": [
+          "TeachingContentSystem"
+        ],
+        "wofuer": "Die beiden Kurskapitel und ihre Uebungen (frame_exploration, convention_comparison)",
+        "ohne": "Anzeigen und Vergleich laufen unveraendert, nur ohne Kursanbindung. Die Assembly verschwindet ueber defineConstraints SMARTXR_TCS."
+      },
+      {
+        "paket": "com.github.hka-imp.xrcontrols",
+        "assembly": "SmartXR.ForwardKinematics.Controls",
+        "stellt": [
+          "SmartXR.Interaction",
+          "SmartXR.Input"
+        ],
+        "wofuer": "Die Facette bedienen: Die Anzeigen erscheinen in der Liste an der linken Hand und lassen sich im Fokus durchschalten.",
+        "ohne": "Die Anzeigen haben schlichte Methoden (Next, Previous, ShowAll, Toggle) und lassen sich von einem Knopf, vom Lehrinhaltssystem oder aus einem Skript ansteuern. Die Assembly verschwindet ueber defineConstraints SMARTXR_XRCONTROLS.",
+        "anmerkung": "Bis zum 20.10. war das die unschoene Stelle am Modul: SmartXR.Interaction lag als Projektcode unter Assets, und deshalb liess sich dieser Ordner nicht ueber versionDefines abschalten -- er musste beim Kopieren von Hand weg. Seit die Schicht ein eingebettetes Paket ist, verschwindet er von selbst wie die Kursanbindung."
+      },
+      {
+        "paket": "com.github.hka-imp.showcase",
+        "assembly": "SmartXR.ForwardKinematics.Showcase",
+        "stellt": [
+          "SmartXR.Showcase",
+          "SmartXR.Kinematics.Drives"
+        ],
+        "wofuer": "Die Facette vorfuehren: der Stand 'URDF gegen DH' im Ring der Schau, mit Modell, Bewegung, Knoepfen und den Messwerten auf der Tafel. SmartXR.Kinematics.Drives kommt aus dem ohnehin benoetigten Kinematikpaket und steht hier, weil nur diese Schicht es braucht: RobotController ist die Quelle, die IKinematicState umsetzt.",
+        "ohne": "Der Kern zeigt unveraendert alles, was er zeigt -- nur eben in der eigenen Szene statt auf einem Podest. Die Assembly verschwindet ueber defineConstraints SMARTXR_SHOWCASE.",
+        "anmerkung": "Angelegt am 11.11. als Muster fuer die uebrigen Module. Entschieden wurde dabei, dass ein Modul seinen Stand selbst mitbringt, statt dass die Schau ihn nachbaut: Vorher zeigten ConventionView und ein Stand im Paket showcase denselben Lehrsatz zweimal."
+      }
+    ]
+  },
+  "vertraeglichkeit": {
+    "stufe": 1,
+    "stufe_bedeutet": "darstellend: braucht Unity und eine Pipeline, aber keine Eingabe und kein XR",
+    "stufe_anmerkung": "Bemerkenswert: Das Modul fuellt trotzdem die Facette bedienen. Es liest naemlich keine Eingaben selbst, sondern meldet sich bei SmartXR.Interaction.FeatureFocus an und bekommt Ereignisse zugeteilt. Die Registry entkoppelt damit bedienbar von braucht XR -- genau das war ihr Zweck. Deshalb verweist weder dieses Modul noch sein Bedienungsteil auf eine XR-Assembly, sondern nur auf das Paket xrcontrols.",
+    "unity": {
+      "entwickelt": "6000.3.11f1",
+      "mindestens": "2022.3",
+      "hoechstens": null,
+      "begruendung": "Benutzt aus UnityEngine nur Pose, Vector3, Quaternion, Matrix4x4, Mathf, MonoBehaviour, Canvas im Weltraum, Image mit Radial360-Fuellung, Sprite.Create und Texture2D.SetPixels32 -- alles lange vorhanden. Der Boden kommt damit nicht von diesem Modul, sondern vom Kinematikpaket. Keine Suche ueber die ganze Szene: FindObjectsByType ist absichtlich nicht benutzt.",
+      "tmp_anmerkung": "TextMeshPro ist Pflicht, weil der Inhalt dieses Moduls Zahlen sind -- Matrizen und Winkel. Die Assembly haengt deshalb an defineConstraints SMARTXR_TMP mit versionDefines auf com.unity.ugui und com.unity.textmeshpro und verschwindet, wenn beides fehlt."
+    },
+    "pipeline": {
+      "akzeptiert": [
+        "urp",
+        "hdrp",
+        "builtin"
+      ],
+      "strategie": "laufzeitsuche",
+      "strategie_bedeutet": "Kein Material und kein Sprite mitgeliefert. Die Koordinatenkreuze holen ihr Material von VisualMaterial aus SmartXR.Kinematics.Visuals, das den Shader zur Laufzeit sucht (URP vor HDRP vor Built-in). Den Kreisbogen der Achsanzeige zeichnet JointAngleView selbst als Textur -- ein Sprite waere ein Asset, das in einem fremden Projekt fehlen oder falsch importiert ankommen kann.",
+      "materialien": []
+    },
+    "farbraum": "beliebig",
+    "koordinaten": {
+      "einheit": "m",
+      "hoch": "y",
+      "anmerkung": "Zwei Bezugssysteme in einem Bild, und das ist Absicht: Gezeichnet wird in Weltkoordinaten, dort steht der Arm. Die Matrix auf der Tafel steht im Fussrahmen, denn nur die gehoert zur Kinematik -- schiebt man den Roboter zwei Meter weiter, aendert sich keine ihrer Zahlen."
+    },
+    "xr": {
+      "braucht": false,
+      "begruendung": "Zeigt nur und liest keine Eingaben. Die Kette kommt von aussen ueber IKinematicState, die Bedienung ueber schlichte Methoden oder die Feature-Registry."
+    },
+    "eingaben": [],
+    "eingaben_anmerkung": "Leer, obwohl das Modul bedienbar ist. Die Eingaben liest FeatureFocus in SmartXR.Interaction; das Modul bekommt nur OnNext, OnPrevious und OnPrimary zugeteilt und kennt keine Taste.",
+    "inhalt": {
+      "tcs": {
+        "optional": true,
+        "blocktypen": [
+          "Slide",
+          "SceneAction"
+        ],
+        "sprachen": [
+          "de",
+          "en"
+        ],
+        "handlungen": [
+          "frame_exploration",
+          "convention_comparison"
+        ]
+      }
+    }
+  },
+  "prefab": "ForwardKinematics.prefab",
+  "tcs": [
+    "tcs/forward_kinematics.json",
+    "tcs/forward_kinematics.de.json",
+    "tcs/conventions.json",
+    "tcs/conventions.de.json"
+  ],
+  "einbau": [
+    "Paket aus braucht.pakete im Projektmanifest eintragen.",
+    "Diesen Ordner nach Assets/ kopieren.",
+    "ForwardKinematics.prefab in die Szene ziehen und unter den Roboterfuss haengen.",
+    "Als Quelle fuer IKinematicState bei ForwardKinematicsField.Source eintragen: Der RobotController aus dem Kinematikpaket setzt den Vertrag seit 0.6.2 selbst um. Wer eine eigene Haltung fuehrt, setzt die Schnittstelle an einem eigenen MonoBehaviour um. Dieselbe Quelle wie bei den Modulen Steifigkeit, Jacobi und Arbeitsraum.",
+    "Ohne SmartXR.Interaction: den Ordner Controls/ loeschen und die Anzeigen ueber ihre Methoden ansteuern (FrameView.Next, JointAngleView.Toggle).",
+    "Nur mit TCS: tcs/*.json zu den Kapiteln legen, in course.json eintragen, und die beiden Handler aus Course/ neben die passende Ansicht haengen. Sie stehen absichtlich nicht im Prefab -- ein Prefab, das ein Skript aus einer abschaltbaren Assembly nennt, haette ohne TCS ein fehlendes Skript."
+  ]
+}

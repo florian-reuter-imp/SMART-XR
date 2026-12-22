@@ -1,0 +1,34 @@
+{
+  "name": "reactive_fallback_condition_flips",
+  "rule": "ReactiveFallback (reactive_fallback.cpp): ticks all children from the first on every tick. When a child returns RUNNING, every other child is halted (haltChild resets it to IDLE). When an earlier child returns SUCCESS, resetChildren() halts the running child (onHalted) and the node returns SUCCESS.",
+  "xml": "<root BTCPP_format=\"4\" main_tree_to_execute=\"MainTree\"><BehaviorTree ID=\"MainTree\"><ReactiveFallback name=\"Root\"><CheckSignal name=\"Ready?\" signal=\"ready\"/><MoveToJoints name=\"Fetch\" joints=\"0;0;0;0;0\"/></ReactiveFallback></BehaviorTree></root>",
+  "steps": [
+    {
+      "time": 0.0, "motion": "running", "signals": [ { "name": "ready", "value": false } ],
+      "result": "RUNNING", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "RUNNING" },
+        { "name": "Ready?", "status": "IDLE" },
+        { "name": "Fetch", "status": "RUNNING" }
+      ]
+    },
+    {
+      "time": 1.0, "motion": "running", "signals": [],
+      "result": "RUNNING", "motion_halted": false,
+      "nodes": [
+        { "name": "Root", "status": "RUNNING" },
+        { "name": "Ready?", "status": "IDLE" },
+        { "name": "Fetch", "status": "RUNNING" }
+      ]
+    },
+    {
+      "time": 2.0, "motion": "running", "signals": [ { "name": "ready", "value": true } ],
+      "result": "SUCCESS", "motion_halted": true,
+      "nodes": [
+        { "name": "Root", "status": "IDLE" },
+        { "name": "Ready?", "status": "IDLE" },
+        { "name": "Fetch", "status": "IDLE" }
+      ]
+    }
+  ]
+}

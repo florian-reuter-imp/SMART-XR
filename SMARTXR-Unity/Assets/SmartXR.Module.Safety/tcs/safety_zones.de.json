@@ -1,0 +1,111 @@
+{
+  "chapter": "Sicherheitszonen",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Lernziele — Sicherheitszonen",
+        "text": [
+          "Langsam- und Haltezone unterscheiden und wissen, warum es zwei Stufen gibt.",
+          "Verstehen, warum sich überlappende Zonen gezählt und nicht geschaltet werden müssen.",
+          "Wissen, dass „den Roboter bremsen“ je nach Antriebsart etwas Verschiedenes bedeutet.",
+          "Erkennen, warum man mitten in einer Punkt-zu-Punkt-Fahrt nicht einfach bremsen darf."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Zwei Stufen, nicht eine",
+        "text": [
+          "Die Langsamzone bremst, die Haltezone hält an. Warum nicht gleich anhalten?",
+          "Weil ein Roboter, der bei jedem Vorbeigehen stehenbleibt, nicht produziert — und weil ein Mensch, der ihn ständig anhält, irgendwann die Zone umgeht. Eine Sicherheitsmaßnahme, die man umgeht, ist keine.",
+          "Die Abstufung kommt aus der Sache: Abstand und Geschwindigkeit hängen zusammen. Wer weiter weg ist, darf schneller sein, weil der Bremsweg reicht.",
+          "In den Normen zur Zusammenarbeit von Mensch und Roboter heißt dieses Prinzip Geschwindigkeits- und Abstandsüberwachung. Es ist eine von mehreren Betriebsarten — neben dem überwachten Halt, der Handführung und der Leistungs- und Kraftbegrenzung."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Zonen werden gezählt, nicht geschaltet",
+        "text": [
+          "Der naheliegende Weg: Beim Betreten einer Zone einen Schalter setzen, beim Verlassen löschen.",
+          "Das geht schief, sobald sich zwei Zonen überlappen. Man tritt in Zone A ein, dann in Zone B, dann aus A heraus — und der Schalter wird gelöscht, obwohl man noch in B steht.",
+          "Also werden Ein- und Austritte gezählt. Erst wenn der Zähler auf null fällt, ist die Stufe frei.",
+          "Dasselbe gilt für mehrere Personen in derselben Zone. Der Zähler kennt keinen Unterschied zwischen „zwei Zonen, ein Mensch“ und „eine Zone, zwei Menschen“ — und das ist richtig, denn das Verhalten soll in beiden Fällen gleich sein."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "„Bremsen“ bedeutet zweierlei",
+        "text": [
+          "Es gibt zwei Arten, wie ein Gelenk in Bewegung kommt — und sie brauchen verschiedene Bremsen.",
+          "EIGENSTÄNDIGER ANTRIEB: Er bekommt ein Ziel und fährt selbst dorthin, mit seiner eigenen Geschwindigkeit. Wer nur den Sollwert langsamer vorgibt, erreicht nichts — der Antrieb kennt sein Ziel schon und fährt es weiter an. Hier muss man ihm in die Geschwindigkeit greifen.",
+          "SOLLWERTFOLGER: Er geht dorthin, wo ihn jemand je Bild hinstellt. Hier ist „langsamer vorgeben“ genau dasselbe wie „langsamer fahren“ — ein eigener Griff in die Geschwindigkeit wäre doppelt gebremst.",
+          "Ein Sicherheitsbauteil muss deshalb beide Wege gehen: die Bahn bremsen, die immer wirkt, und zusätzlich die Gelenke, die es können. Wer nur einen Weg geht, bremst auf der halben Flotte nichts."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Die Stelle, an der fast alle stolpern",
+        "text": [
+          "Man darf nicht mitten in einer Punkt-zu-Punkt-Fahrt bremsen.",
+          "Bei so einer Fahrt bekommt jede Achse ein Ziel und fährt selbst dorthin. Dass alle gleichzeitig ankommen, hängt an den Geschwindigkeiten, die beim START der Fahrt gesetzt wurden.",
+          "Bremst man mitten darin, laufen die Achsen auseinander — und der Werkzeugpunkt nimmt einen anderen Weg als geplant. In einer Sicherheitszone ist ein unerwarteter Weg das Letzte, was man will.",
+          "Also: bis zum Ende des laufenden Abschnitts in alter Geschwindigkeit, ab dem nächsten Ziel gebremst. Bei einer Linearfahrt und bei Sollwertfolgern gibt es nichts auseinanderzulaufen — dort wird sofort gebremst."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Nach einem Halt bleibt es beim Halt",
+        "text": [
+          "Tritt man aus der Haltezone in die Langsamzone, ist die Haltezone frei — der Roboter dürfte also langsam losfahren.",
+          "Er tut es nicht. Erst wenn beide Zonen frei sind, geht es weiter.",
+          "Der Grund: Wer aus der Haltezone in die Langsamzone tritt, steht immer noch im Weg. Ein Roboter, der genau in diesem Moment anfährt, ist genau das Verhalten, das eine Sicherheitszone verhindern soll.",
+          "Das ist bewusst strenger als nötig. Bei Sicherheit ist die strengere Auslegung die richtige, solange sie erklärbar bleibt — und „er fährt erst, wenn du draußen bist“ ist erklärbar."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Warum man die Zonen hier sieht",
+        "text": [
+          "In der Wirklichkeit sieht man sie nicht. Ein Laserscanner zieht eine Grenze, die unsichtbar ist — und genau deshalb werden Menschen in Zellen überrascht.",
+          "In einer Lehrszene ist die umgekehrte Entscheidung richtig: erst zeigen, damit man den Zusammenhang zwischen Grenze und Verhalten lernt.",
+          "Deshalb lassen sich die Zonen auch ausblenden. Das schaltet sie nicht ab — sie wirken weiter, man sieht sie nur nicht.",
+          "Wer Sichtbarkeit mit Wirksamkeit verwechselt, hat die Zone nicht verstanden. Das einmal am eigenen Leib zu merken, ist mehr wert als eine Folie darüber."
+        ]
+      }
+    },
+    {
+      "id": "slide_008",
+      "type": "SceneAction",
+      "data": {
+        "action": "safety_zone_exploration",
+        "autoAdvance": false,
+        "title": "Selbst ausprobieren — durch die Zonen gehen",
+        "text": [
+          "Lass den Roboter eine Bahn fahren und tritt in die Langsamzone. Achte darauf, dass er nicht sofort langsamer wird, wenn gerade eine Punkt-zu-Punkt-Fahrt läuft — er wartet den Abschnitt ab.",
+          "Dann tritt in die Haltezone. Er bleibt stehen.",
+          "Jetzt der interessante Schritt: Gehe aus der Haltezone zurück in die Langsamzone. Die Haltezone ist frei — aber er fährt nicht los. Erst wenn du beide verlässt, geht es weiter.",
+          "Erledigt ist die Übung, wenn du beide Zonen besetzt hattest und diesen Übergang von Halt nach Langsam einmal gesehen hast."
+        ]
+      }
+    }
+  ]
+}

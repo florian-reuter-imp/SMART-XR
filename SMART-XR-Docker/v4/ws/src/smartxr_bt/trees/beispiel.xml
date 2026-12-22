@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+  Beispielablauf: warten, bis ein Sensor meldet, dass ein Teil da ist,
+  hinfahren, greifen, ablegen, von vorn.
+
+  Dieses Format liest und schreibt BehaviorTree.CPP, und Groot2 kann es
+  oeffnen. Dieselbe Datei entsteht auch, wenn der Ablauf in der
+  Unity-Oberflaeche gebaut wird -- deshalb ist der Editor austauschbar.
+
+  Die Signalnamen sind frei: Wer in Unity einen realvirtual-Sensor an
+  /smartxr/signal/teil_da haengt, erfuellt damit die erste Bedingung. Ohne
+  realvirtual tut es ein Kollisionsbereich, der denselben Namen sendet.
+-->
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Aufnehmen und ablegen">
+      <WaitForSignal name="Auf Teil warten" signal="teil_da" timeout="60.0"/>
+      <MoveToJoints name="Ueber das Teil" joints="0.0;-0.4;0.8;0.0;0.0"/>
+      <MoveToJoints name="Herunter" joints="0.0;-0.2;1.0;0.0;0.0"/>
+      <SetSignal name="Greifer schliessen" signal="greifer" value="true"/>
+      <Wait name="Greifen abwarten" seconds="0.5"/>
+      <MoveToJoints name="Anheben" joints="0.0;-0.4;0.8;0.0;0.0"/>
+      <MoveToJoints name="Zur Ablage" joints="1.2;-0.4;0.8;0.0;0.0"/>
+      <SetSignal name="Greifer oeffnen" signal="greifer" value="false"/>
+      <Wait name="Loslassen abwarten" seconds="0.5"/>
+      <MoveToJoints name="Grundstellung" joints="0.0;0.0;0.0;0.0;0.0"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

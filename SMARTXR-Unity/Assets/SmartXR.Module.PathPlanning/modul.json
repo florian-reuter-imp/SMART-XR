@@ -1,0 +1,97 @@
+{
+  "name": "PathPlanning",
+  "beschreibung": "Zielpunkte zur Laufzeit setzen, greifen, verschieben und loeschen, die Bewegungsart je Punkt waehlen (PTP oder LIN) und die Bahn abfahren. Der Rechenkern (IkPath, IkTarget, IkSolver) liegt im Paket robotkinematics; dieses Modul ist die Bedienschicht darueber. Herkunft: Kevin Maass (HKA IMP), siehe README.",
+  "fassung": "0.1.0",
+  "braucht": {
+    "pakete": [
+      "com.github.hka-imp.robotkinematics",
+      "com.github.hka-imp.xrcontrols",
+      "com.unity.xr.interaction.toolkit",
+      "com.unity.inputsystem",
+      "com.unity.ugui",
+      "com.unity.render-pipelines.universal"
+    ],
+    "assemblies": [
+      "SmartXR.Kinematics",
+      "SmartXR.Kinematics.Drives",
+      "SmartXR.Input",
+      "Unity.InputSystem",
+      "Unity.XR.Interaction.Toolkit",
+      "UnityEngine.UI"
+    ],
+    "optional": [
+      {
+        "paket": "com.github.hka-imp.showcase",
+        "assembly": "SmartXR.PathPlanning.Showcase",
+        "stellt": [
+          "SmartXR.Showcase",
+          "SmartXR.Blocks",
+          "SmartXR.Interaction",
+          "SmartXR.Kinematics.Visuals",
+          "Unity.TextMeshPro"
+        ],
+        "wofuer": "Der Stand 'Path planning' der Schau (PathPlanningStation) und PathBranchPlanner: Zielpunkte setzen, greifen, Bewegungsart waehlen, Bahn starten, Zweige je Punkt. Bis zum 02.12. in ShowcaseIntegration (Assembly-CSharp).",
+        "ohne": "Die Komponenten des Moduls laufen unveraendert in eigenen Szenen; die Schau hat keinen Bahnplanungs-Stand. Die Assembly verschwindet ueber defineConstraints SMARTXR_SHOWCASE und SMARTXR_TMP.",
+        "anmerkung": "Gerufen wird der Stand aus ShowcaseIntegration, damit er seinen Platz im Ring behaelt."
+      }
+    ]
+  },
+  "vertraeglichkeit": {
+    "stufe": 2,
+    "stufe_bedeutet": "bedienend: braucht XRI und das Input System zum Uebersetzen, eine Brille nicht",
+    "stufe_anmerkung": "Zielpunkte werden mit dem XRI-Greifen oder mit der Maus (Karte Bahnbau) bewegt. Am Schreibtisch deckt der XR Interaction Simulator die Brille ab.",
+    "unity": {
+      "entwickelt": "6000.3.11f1",
+      "mindestens": "2023.1",
+      "hoechstens": null,
+      "begruendung": "FindFirstObjectByType und FindObjectsByType (ab 2023.1). XRI 3.x ist der eigentliche Boden der Schnittstellen (Interactors, Interactables)."
+    },
+    "pipeline": {
+      "akzeptiert": [
+        "urp"
+      ],
+      "strategie": "mitgeliefert",
+      "strategie_bedeutet": "Altbestand: Target.prefab bringt zwei URP-Lit-Materialien mit. Gegen die Regel 'kein Material mitliefern'; offen, bis der Zielpunkt seine Materialien zur Laufzeit ueber VisualMaterial anlegt.",
+      "materialien": [
+        "Materials/Target.mat",
+        "Materials/Grey.mat"
+      ]
+    },
+    "farbraum": "beliebig",
+    "koordinaten": {
+      "einheit": "m",
+      "hoch": "y"
+    },
+    "xr": {
+      "braucht": true,
+      "begruendung": "Greifen und Auswaehlen der Zielpunkte laufen ueber XRI (XRGrabInteractable, Interactors). Die Brille selbst ist nicht noetig: Maus und XR Interaction Simulator genuegen."
+    },
+    "eingaben": [
+      {
+        "map": "Bahnbau",
+        "aktion": "Ziehen",
+        "wofuer": "Griff am Verschiebewerkzeug mit der Maus ziehen"
+      },
+      {
+        "map": "Bahnbau",
+        "aktion": "Bezugssystem",
+        "wofuer": "Verschiebewerkzeug zwischen Welt- und Punktrahmen umschalten"
+      },
+      {
+        "map": "Bahnbau",
+        "aktion": "Abwaehlen",
+        "wofuer": "Auswahl aufheben"
+      }
+    ],
+    "inhalt": {}
+  },
+  "prefab": null,
+  "prefab_anmerkung": "Das verdrahtete Feature ist das Prefab IKManager unter SmartXR.Showcase.Integration/Resources; es haengt am Schaustand Bahnplanung und liegt deshalb dort. Hier liegt nur der Zielpunkt (Prefabs/Target.prefab), den RuntimeIKTargetPrefabSpawner erzeugt.",
+  "tcs": [],
+  "einbau": [
+    "Pakete aus braucht.pakete im Projektmanifest eintragen.",
+    "Diesen Ordner nach Assets/ kopieren.",
+    "Einen Manager mit RuntimeIKTargetPrefabSpawner (Target.prefab als Vorlage), RuntimeMoveGizmo und RuntimeInterpolationSelector anlegen und dessen IkPath eintragen; Vorbild ist IKManager.prefab der Schau.",
+    "Die Karte Bahnbau muss im Eingabeasset (SmartXR.inputactions aus xrcontrols) stehen; sonst meldet InputContext die fehlende Aktion."
+  ]
+}

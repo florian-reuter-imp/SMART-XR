@@ -1,0 +1,66 @@
+{
+  "chapter": "Tool Velocity",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Objectives: Tool Velocity",
+        "text": [
+          "Know how the velocity of the tool follows from the joint velocities.",
+          "Tell the velocity arrow from the path.",
+          "Read the arrow: direction, length and what it means when it changes quickly.",
+          "Know why speed limits are stated at the tool and checked at the joints."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "v equals J times q dot",
+        "text": [
+          "The Jacobian maps joint rates to the tool's twist: linear velocity and angular velocity, six numbers from six joint rates.",
+          "It depends on the posture. The same joint rates give a different tool velocity when the arm is stretched than when it is folded.",
+          "The yellow arrow at the station is exactly this linear velocity, drawn at the tool point. It is the value a controller works with as well."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Arrow and path",
+        "text": [
+          "The path is where the tool point goes. The arrow is how fast it goes and in which direction, right now. The arrow is tangent to the path, and its length is the speed.",
+          "The second line at the station is the path itself. Both side by side show the difference between the way and the pace along the way.",
+          "A controller plans the way and then decides the pace. The pace is limited by the joints, the way by the geometry."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Reading the arrow",
+        "text": [
+          "Long arrow: the tool point is fast. Short arrow: it is slow. Where the motion turns around, the arrow shrinks to nothing and comes back pointing the other way.",
+          "The arrow is drawn at the tool point because a velocity belongs to a place. It is tangent to the path there; detached from its point it would mean nothing.",
+          "How quickly the arrow changes is the acceleration. Controllers limit that as well, which is why a planned motion never lets the arrow jump."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Why it matters",
+        "text": [
+          "Safety and process limits are stated at the tool: so many millimetres per second, no more. The motors, however, are at the joints.",
+          "The Jacobian is the bridge in both directions: joint rates to tool velocity, and tool velocity back to the joint rates needed for it.",
+          "Near a singularity that bridge breaks: a finite tool velocity needs joint rates that go to infinity. The Singularities station shows where."
+        ]
+      }
+    }
+  ]
+}

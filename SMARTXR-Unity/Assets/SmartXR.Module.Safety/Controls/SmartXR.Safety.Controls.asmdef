@@ -1,0 +1,25 @@
+{
+    "name": "SmartXR.Safety.Controls",
+    "rootNamespace": "SmartXR.Safety.Controls",
+    "references": [
+        "SmartXR.Safety",
+        "SmartXR.Interaction"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "SMARTXR_XRCONTROLS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.github.hka-imp.xrcontrols",
+            "expression": "",
+            "define": "SMARTXR_XRCONTROLS"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,21 @@
+{
+  "chapter": "Willkommen",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "1. Szene – Roboterkatalog",
+        "text": [
+          "Willkommen im Roboterkatalog von SMART-XR.",
+          "In dieser Szene kannst du eine große Sammlung von URDF-Robotern durchsehen und einzelne Modelle in die Umgebung holen.",
+          "So lassen sich Bauarten vergleichen, der Aufbau betrachten und ein erstes Gefühl für Kinematik und Bewegungsfähigkeit entwickeln.",
+          "Links siehst du außerdem Beispielmodelle, die mit dem OC1-Werkzeug DREAMER entstanden sind. Neben jedem Objekt hängt das zugehörige Bild.",
+          "Rechts steht eine funktionsfähige CNC-Maschine. Hier kannst du sie ansehen; bedienen wirst du sie in der nächsten Szene.",
+          "Diese Szene gibt den Überblick über verschiedene Robotersysteme und zugehörige digitale Modelle, bevor es in den folgenden Szenen ans Mitmachen geht.",
+          "Diese Texte gibt es auf Deutsch und Englisch. Mit F11 oder dem Menue-Knopf am linken Controller wechselst du die Sprache."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Modified for SMART-XR by Hochschule Karlsruhe (HKA), IMP, 2026: position_only_ik set to True, with an explanatory comment. Original: github.com/Pavankv92/lerobot_ws, commit 49686a8, Apache License 2.0.
+arm:
+  kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+  kinematics_solver_search_resolution: 0.0050000000000000001
+  kinematics_solver_timeout: 0.0050000000000000001
+  # Der Arm hat fuenf Gelenke, eine volle 6D-Pose ist damit nicht erreichbar:
+  # KDL meldet sonst fuer fast jedes Ziel -31 (keine Loesung). Mit
+  # position_only_ik loest es nur die Position; die Ausrichtung des Greifers
+  # ergibt sich daraus, statt vorgegeben zu werden.
+  # Wer die Ausrichtung mitbestimmen will, rechnet die Gelenkwinkel in Unity
+  # (SmartXR.Kinematics) und schickt ein Gelenkziel statt einer Pose.
+  position_only_ik: True
+  
+  
+  
+  

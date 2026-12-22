@@ -1,0 +1,288 @@
+{
+  "chapter": "Roboter wählen und Bahn bauen",
+  "blocks": [
+    {
+      "id": "slide_001",
+      "type": "Slide",
+      "data": {
+        "title": "Roboter wählen und Bahn bauen",
+        "text": [
+          "Diese Szene beginnt mit einem Überblick über ihre Funktionen.",
+          "Am Schreibtisch und in der Brille wird gezeigt, wie sich Roboter auswählen und wechseln lassen, wie Zielpunkte entstehen, sich verschieben und löschen lassen, und was die Anzeigen dazu zeigen.",
+          "Dazu gehören vor allem die Gelenkwinkel, der Arbeitsraum und die Schutzbereiche.",
+          "Außerdem kannst du einen vollständigen Bearbeitungsablauf beobachten: Ein Roboter legt eine Turbine in eine CNC-Maschine, sie wird bearbeitet, und er entnimmt sie wieder."
+        ]
+      }
+    },
+    {
+      "id": "slide_002",
+      "type": "Slide",
+      "data": {
+        "title": "Den Roboter programmieren",
+        "text": [
+          "Geradeaus siehst du die Station, an der du selbst einen Roboter programmierst.",
+          "Das ist deine erste Aufgabe. Lies vorher in Ruhe die Hinweise an diesem Tisch. Sobald du zum Mitmachen aufgefordert wirst, kannst du loslegen. Komm danach hierher zurück."
+        ]
+      }
+    },
+    {
+      "id": "slide_003",
+      "type": "Slide",
+      "data": {
+        "title": "Oberfläche – Roboter wählen",
+        "text": [
+          "Zuerst schauen wir uns die Oberfläche an.",
+          "Über das Panel stehen vier Roboter zur Wahl. Nimm den, mit dem du deine Bahn bauen willst. Am Schreibtisch klickst du ihn mit der Maus an, in der Brille wählst du ihn mit dem Controller."
+        ]
+      }
+    },
+    {
+      "id": "slide_004",
+      "type": "Slide",
+      "data": {
+        "title": "Oberfläche – Zielpunkte",
+        "text": [
+          "Neben der Auswahl liegt das Pult für die Zielpunkte.",
+          "Mit „Spawn Target“ entsteht ein neuer Punkt. Diese Punkte bilden die Bahn, die der Roboter später abfährt."
+        ]
+      }
+    },
+    {
+      "id": "slide_005",
+      "type": "Slide",
+      "data": {
+        "title": "Am Schreibtisch ziehen, in der Brille greifen",
+        "text": [
+          "Das Verschieben der Punkte unterscheidet sich je nach Betriebsart.",
+          "Am Schreibtisch schiebst du sie genau über das Achsenkreuz. Manchmal musst du dich dafür bücken und die rote Kugel aus einem anderen Winkel treffen.",
+          "In der Brille greifst du die Punkte einfach und setzt sie frei im Raum ab.",
+          "Nimm dir einen Moment und probiere es aus. Achte dabei darauf, wie die Lage jedes Punktes die spätere Bahn verändert. Danach komm an diesen Tisch zurück.",
+          "Du kannst jetzt zum Roboter gehen."
+        ]
+      }
+    },
+    {
+      "id": "slide_006",
+      "type": "Slide",
+      "data": {
+        "title": "Erreichbarkeit",
+        "text": [
+          "Vielleicht ist dir schon aufgefallen, dass manche Punkte nicht erreicht werden. Falls nicht, schieb einen Punkt weiter vom Roboter weg und komm zurück.",
+          "Dann erscheint die Meldung „Is not reachable“. Diese Grenze zu verstehen gehört zum Kern des Roboterprogrammierens."
+        ]
+      }
+    },
+    {
+      "id": "slide_007",
+      "type": "Slide",
+      "data": {
+        "title": "Arbeitsraum",
+        "text": [
+          "Um den Roboter liegt eine kuppelförmige Fläche.",
+          "Sie zeigt seinen Arbeitsraum, also den Bereich, in dem er sein Werkzeug grundsätzlich hinbringen kann.",
+          "Das gibt dir ein gutes Gefühl dafür, was seine Größe und Geometrie hergeben."
+        ]
+      }
+    },
+    {
+      "id": "slide_008",
+      "type": "Slide",
+      "data": {
+        "title": "Punkte außerhalb",
+        "text": [
+          "Liegt ein Ziel außerhalb dieser Fläche, kommt der Roboter nicht hin.",
+          "Der Grund ist einfach: Er ist schlicht zu klein. Glieder und Gelenke lassen nur einen begrenzten Bewegungsbereich zu."
+        ]
+      }
+    },
+    {
+      "id": "slide_009",
+      "type": "Slide",
+      "data": {
+        "title": "Innerhalb und trotzdem nicht erreichbar",
+        "text": [
+          "Auch innerhalb des Arbeitsraums ist nicht jeder Punkt erreichbar.",
+          "Das überrascht zunächst, ist in der Robotik aber normal.",
+          "Ein Roboter wird nicht nur durch seine Reichweite begrenzt, sondern auch durch die Anordnung seiner Achsen.",
+          "Je nach Bauart liegen manche Punkte zwar in der sichtbaren Fläche, verlangen aber eine Gelenkstellung, die der Roboter nicht einnehmen kann.",
+          "Der Punkt wäre also nah genug, nur lässt sich kein passender Weg der Achsen dorthin finden.",
+          "Der Arbeitsraum ist damit eine gute erste Abschätzung, aber keine Garantie."
+        ]
+      }
+    },
+    {
+      "id": "slide_010",
+      "type": "Slide",
+      "data": {
+        "title": "Ein Gefühl dafür bekommen",
+        "text": [
+          "Mit der Zeit entwickelst du ein Gespür für den Arbeitsraum.",
+          "Brauchst du die Hilfslinie nicht mehr, schalte sie am Pult vor dem Roboter ab. Dann ist die Sicht frei für den Roboter und seine Punkte."
+        ]
+      }
+    },
+    {
+      "id": "slide_011",
+      "type": "Slide",
+      "data": {
+        "title": "Deine eigene Bahn",
+        "text": [
+          "Jetzt bist du dran und baust deine eigene Bahn.",
+          "Erzeuge dafür mehrere Zielpunkte und setze sie nacheinander dorthin, wo der Roboter entlangfahren soll.",
+          "Du kannst auch Schritt für Schritt arbeiten und den nächsten Punkt erst erzeugen, wenn der vorige sitzt. Mehr dazu auf den nächsten Seiten."
+        ]
+      }
+    },
+    {
+      "id": "slide_012",
+      "type": "Slide",
+      "data": {
+        "title": "Reihenfolge der Punkte",
+        "text": [
+          "Setze die Punkte am besten in der Reihenfolge, in der sie angefahren werden sollen.",
+          "Das macht die Bahn beim Bauen verständlicher. Einmal erzeugte Punkte lassen sich später nicht umsortieren — die Reihenfolge vorher zu überlegen lohnt sich also."
+        ]
+      }
+    },
+    {
+      "id": "slide_013",
+      "type": "Slide",
+      "data": {
+        "title": "Wie der Roboter hinfährt",
+        "text": [
+          "Für jeden Punkt kannst du außerdem wählen, wie der Roboter ihn anfährt.",
+          "Es gibt zwei Arten: linear und Punkt-zu-Punkt.",
+          "Linear heißt, das Werkzeug fährt auf gerader Linie von einem Punkt zum nächsten.",
+          "Das ist nützlich, wenn der Weg dazwischen zählt, etwa weil ein Werkzeug kontrolliert durch den Raum geführt werden soll.",
+          "Diese Art hat aber ihre Grenzen. Selbst wenn das Ziel erreichbar ist, muss es der gerade Weg dorthin nicht sein.",
+          "Ein Punkt kann also linear scheitern, weil der Roboter unterwegs keine gültige Stellung halten kann.",
+          "Bei Punkt-zu-Punkt sucht er sich den Weg über seine Gelenke.",
+          "Dann zählt nur das Ankommen, nicht die Form des Weges.",
+          "Deshalb ist diese Art beweglicher und erreicht Ziele, die linear nicht gehen.",
+          "Dafür fährt das Werkzeug womöglich einen Bogen statt einer Geraden."
+        ]
+      }
+    },
+    {
+      "id": "slide_014",
+      "type": "Slide",
+      "data": {
+        "title": "Über den Weg nachdenken",
+        "text": [
+          "Du solltest also immer beides bedenken: das Ziel und den Weg dorthin.",
+          "Ein Ziel kann in der einen Art erreichbar sein und in der anderen nicht — je nach aktueller Stellung des Roboters."
+        ]
+      }
+    },
+    {
+      "id": "slide_015",
+      "type": "Slide",
+      "data": {
+        "title": "Wo du die Art einstellst",
+        "text": [
+          "Zwischen Punkt-zu-Punkt und linear wählst du am Panel an der rechten Wand.",
+          "Dafür wählst du zuerst einen Punkt aus und hältst ihn fest. Dann weist du ihm über die Schaltflächen die gewünschte Art zu."
+        ]
+      }
+    },
+    {
+      "id": "slide_016",
+      "type": "Slide",
+      "data": {
+        "title": "Einen Punkt löschen",
+        "text": [
+          "Hast du zu viele Punkte erzeugt oder willst einen nicht mehr, kannst du ihn löschen.",
+          "Schieb ihn dazu in die Löschzone neben dem Roboter. So wirst du überflüssige Punkte schnell los und schärfst deine Bahn."
+        ]
+      }
+    },
+    {
+      "id": "slide_017",
+      "type": "Slide",
+      "data": {
+        "title": "Die Bewegung starten",
+        "text": [
+          "Sitzen alle Punkte, kannst du die Bewegung starten.",
+          "Drücke „Start Path“ und sieh zu, wie der Roboter deine Bahn abfährt.",
+          "Lass dir Zeit beim Ausprobieren. Geh ruhig näher heran und beobachte die Bewegung aus der Nähe.",
+          "Achte darauf, wie sich der Roboter je nach Bewegungsart und Lage der Punkte anders verhält.",
+          "Probier es jetzt aus. Wenn du fertig bist, komm für den nächsten Schritt an diesen Tisch zurück."
+        ]
+      }
+    },
+    {
+      "id": "slide_018",
+      "type": "Slide",
+      "data": {
+        "title": "Schutzbereiche – 1",
+        "text": [
+          "Jetzt, wo du zurück bist, ist dir vielleicht schon etwas aufgefallen:",
+          "Kommst du dem Roboter näher, wird er langsamer. Kommst du noch näher, bleibt er stehen. Das sind die Schutzbereiche.",
+          "Sie bilden nach, wie Roboter in der Industrie abgesichert werden.",
+          "Dort übernehmen das Lichtschranken, Sicherheitsscanner oder andere abstandsabhängige Einrichtungen.",
+          "Ihre Aufgabe ist, zu erkennen, wenn jemand dem Arbeitsbereich zu nahe kommt, und die Gefahr zu verringern.",
+          "In dieser Szene ist dasselbe Prinzip vereinfacht nachgebaut: Betrittst du den Bereich, wird der Roboter langsamer oder bleibt stehen."
+        ]
+      }
+    },
+    {
+      "id": "slide_019",
+      "type": "Slide",
+      "data": {
+        "title": "Schutzbereiche – 2",
+        "text": [
+          "Steht der Roboter einmal, läuft er nicht sofort wieder an.",
+          "Er fährt erst weiter, wenn du beide Bereiche vollständig verlassen hast. So ist sichergestellt, dass niemand mehr im Weg ist.",
+          "Das soll zeigen, wie Robotersicherheit in Wirklichkeit funktioniert: Ein Roboter folgt nicht nur einer Bahn, er reagiert auch auf Menschen in seinem Arbeitsbereich.",
+          "Falls du das noch nicht beobachtet hast, probier es jetzt.",
+          "Geh auf den fahrenden Roboter zu und schau genau hin.",
+          "Achte darauf, wann er langsamer wird, wann er steht und wann er weiterfahren darf."
+        ]
+      }
+    },
+    {
+      "id": "slide_020",
+      "type": "Slide",
+      "data": {
+        "title": "Gelenkwinkel",
+        "text": [
+          "Sieh dir außerdem die angezeigten Gelenkwinkel an.",
+          "Sie sind immer auf die vorhergehende Achse bezogen.",
+          "Das ist ein wichtiger Punkt: Ein Gelenk dreht sich nicht gegenüber der Welt, sondern gegenüber dem Gelenk davor in der Kette.",
+          "Willst du freie Sicht, kannst du die Anzeige am Panel ein- und ausschalten."
+        ]
+      }
+    },
+    {
+      "id": "slide_021",
+      "type": "Slide",
+      "data": {
+        "title": "Spur des Werkzeugpunkts",
+        "text": [
+          "Zusätzlich lässt sich die Spur des Werkzeugpunkts einblenden.",
+          "Der Werkzeugpunkt ist die Stelle am Ende des Roboters, die der programmierten Bahn folgt.",
+          "Ist die Spur an, siehst du den Weg, den er durch den Raum genommen hat.",
+          "Die Spur zeigt nicht nur die Form der Bewegung. Ihre Farbe ändert sich mit der Geschwindigkeit.",
+          "So siehst du nicht nur, wo der Roboter entlangfuhr, sondern auch wie schnell er an welcher Stelle war.",
+          "Nimm dir auch dafür einen Moment. Beobachte, wie Schutzbereiche, Gelenkwinkel und Spur jeweils etwas anderes über die Bewegung verraten.",
+          "Jetzt kannst du den Roboter ganz allein programmieren."
+        ]
+      }
+    },
+    {
+      "id": "slide_022",
+      "type": "Slide",
+      "data": {
+        "title": "Zusammenfassung – Roboter programmieren",
+        "text": [
+          "1) Roboter auswählen (Maus am Schreibtisch, Controller in der Brille) und in die Szene holen.",
+          "2) Zielpunkte erzeugen, der Reihe nach setzen und die Erreichbarkeit sofort prüfen.",
+          "3) Für jeden Punkt die Bewegungsart wählen: Punkt-zu-Punkt oder linear.",
+          "4) Bahn starten und Bewegung, Spur und Gelenkwinkel beobachten.",
+          "5) Schutzbereiche bremsen den Roboter oder halten ihn an, wenn du zu nah kommst.",
+          "6) Punkte lassen sich jederzeit in der Löschzone entfernen, um die Bahn zu schärfen."
+        ]
+      }
+    }
+  ]
+}

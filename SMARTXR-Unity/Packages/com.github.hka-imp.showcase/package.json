@@ -1,0 +1,23 @@
+{
+  "name": "com.github.hka-imp.showcase",
+  "version": "0.4.0",
+  "displayName": "SMART-XR Schau",
+  "description": "Ein Rundgang, der die Pakete im Betrieb zeigt statt als Bild. Staende stehen auf einem Ring und schauen nach innen; wer vor einen tritt, weckt ihn, und in der Mitte laeuft keiner, damit man zuerst den Ueberblick hat. Die gerechneten Staende entstehen im Code, aufgebaute Inhalte kommen als Objekt aus der Szene und lassen sich herauskopieren. Robotermodelle sind Zubehoer: Ohne sie zeigt jeder Stand ein Skelett, das unmittelbar aus der Kette gezeichnet wird.",
+  "unity": "6000.0",
+  "keywords": [
+    "robotics",
+    "kinematics",
+    "xr",
+    "vr",
+    "teaching",
+    "showcase"
+  ],
+  "author": {
+    "name": "Florian Reuter"
+  },
+  "dependencies": {
+    "com.github.hka-imp.blocks": "0.2.0",
+    "com.github.hka-imp.robotkinematics": "0.6.0",
+    "com.unity.ugui": "2.0.0"
+  }
+}

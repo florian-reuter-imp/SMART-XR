@@ -1,0 +1,113 @@
+SMART-XR
+Copyright 2026 Hochschule Karlsruhe - University of Applied Sciences (HKA),
+Institute of Materials and Processes (IMP)
+
+This product includes software developed at the Institute of Materials and
+Processes, Karlsruhe University of Applied Sciences.
+
+Developed with funding from the MASTER project ("Mixed reality ecosystem for
+teaching robotics in manufacturing") through its second open call. MASTER has
+received funding from the European Union's Horizon Europe research and
+innovation programme under grant agreement No 101093079.
+
+Details and reasoning: docs/Licensing.md
+
+
+Teaching content
+----------------
+The instructional content under
+SMARTXR-Unity/Assets/StreamingAssets/TCS/ and in the tcs/ folders of the
+feature modules is licensed under Creative Commons Attribution 4.0
+International (CC BY 4.0) rather than Apache-2.0. See LICENSE-CONTENT.
+
+
+Third-party components contained in this repository
+---------------------------------------------------
+
+  KUKA KR 10 R1100 sixx robot model
+                               Apache License 2.0 (repository licence;
+                               the package manifest states BSD)
+                               ros-industrial/kuka_experimental,
+                               package kuka_kr10_support
+                               https://github.com/ros-industrial/kuka_experimental
+                               Converted to Unity meshes and a prefab in
+                               SMARTXR-Unity/Packages/com.github.hka-imp.robotmodels
+                               (see NOTICE.md there).
+
+  SO-101 robot model           Apache License 2.0
+                               Design: TheRobotStudio/SO-ARM100
+                               https://github.com/TheRobotStudio/SO-ARM100
+                               ROS description: Pavankv92/lerobot_ws,
+                               commit 49686a8
+                               https://github.com/Pavankv92/lerobot_ws
+                               Converted to Unity meshes and a prefab in
+                               SMARTXR-Unity/Packages/com.github.hka-imp.robotmodels
+                               (see NOTICE.md there).
+
+  lerobot_description,         Apache License 2.0
+  lerobot_controller,          Pavankv92/lerobot_ws, commit 49686a8
+  lerobot_moveit               https://github.com/Pavankv92/lerobot_ws
+                               In SMART-XR-Docker/v4/ws/src, including the
+                               SO-101 STL meshes. Modified for SMART-XR; each
+                               modified file carries a notice, the list is in
+                               docs/Licensing.md.
+
+  ros_tcp_endpoint             Apache License 2.0
+                               Copyright 2020 Unity Technologies
+                               https://github.com/Unity-Technologies/ROS-TCP-Endpoint
+                               In SMART-XR-Docker/v4/ws/src, unchanged
+                               (tag ROS2v0.7.0).
+
+  unity_planner test files     Apache License 2.0 headers of Open Source
+                               Robotics Foundation templates, kept as is.
+
+  TextMesh Pro essential       Unity Companion License
+  resources                    Unity Technologies, part of the uGUI package.
+                               SMARTXR-Unity/Assets/TextMesh Pro
+
+  Liberation Sans font         SIL Open Font License 1.1
+                               Copyright (c) 2010 Google Corporation,
+                               Copyright (c) 2012 Red Hat, Inc.
+                               Licence text next to the font in
+                               SMARTXR-Unity/Assets/TextMesh Pro/Fonts
+
+
+Third-party components fetched, not contained
+---------------------------------------------
+
+  Unity packages               Unity licences, via the Package Manager
+                               (SMARTXR-Unity/Packages/manifest.json).
+
+  ROS-TCP-Connector,           Apache License 2.0, Unity Technologies,
+  URDF-Importer                fetched by the Package Manager from GitHub.
+
+  XR Interaction Toolkit       Unity Companion License. Imported by the user
+  samples                      in the Package Manager.
+
+  XR Hands sample              Unity Package Distribution License. Imported
+                               by the user in the Package Manager.
+
+  urdf_files_dataset           MIT License
+                               Copyright (c) 2023 Daniella Tola
+                               https://github.com/Daniella1/urdf_files_dataset
+                               Optional, cloned by the user. The individual
+                               robot models within the dataset carry their
+                               own licences from their respective sources.
+
+  ROS 2, MoveIt, ros2_control, Installed into the Docker image from the ROS
+  BehaviorTree.CPP             package archive at build time; their own
+                               licences apply (BehaviorTree.CPP: MIT).
+
+  realvirtual Starter          Proprietary, free of charge via the Unity
+                               Asset Store. Optional and not needed for this
+                               release.
+
+
+Methods
+-------
+The closed-form kinematics follows the OPW parametrisation described in
+M. Brandstoetter, A. Angerer, M. Hofbaur, "An Analytical Solution of the
+Inverse Kinematics Problem of Industrial Serial Manipulators with an
+Ortho-parallel Basis and a Spherical Wrist", Proceedings of the Austrian
+Robotics Workshop 2014, pp. 7-11. The implementation in this repository is
+independent of any existing one and follows the derivation in that paper.
